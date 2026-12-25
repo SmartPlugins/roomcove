@@ -1,0 +1,31 @@
+.word { display: inline-block; white-space: nowrap; }
+.glyph { position: relative; display: inline-block; width: .36em; perspective: 4em; text-align: center; }
+.letter { display: inline-block; width: 100%; transform-origin: 50% 65%; }
+.heart { position: absolute; top: 52%; left: 50%; opacity: 0; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-size: .52em; line-height: 1; transform: translate(-50%, -50%) rotateY(-90deg) scale(.65); transform-origin: center; }
+.root[data-running="true"] .letter { animation: live-letter 4.8s ease-in-out 1.2s infinite both; }
+.root[data-running="true"] .heart { animation: live-heart 4.8s ease-in-out 1.2s infinite both; }
+.controls { display: flex; min-height: 44px; margin-top: 8px; }
+@media (max-width: 900px) { .controls { justify-content: center; } }
+@keyframes live-letter {
+  0%, 24% { opacity: 1; transform: rotateY(0deg) rotateZ(0deg) scale(1); }
+  100% { opacity: 1; transform: rotateY(360deg) rotateZ(0deg) scale(1); }
+  32% { opacity: 0; transform: rotateY(90deg) scale(.8); }
+  67% { opacity: 0; transform: rotateY(270deg) scale(.8); }
+  75% { opacity: 1; transform: rotateY(360deg) rotateZ(0deg) scale(1.12); }
+  79% { transform: rotateY(360deg) rotateZ(-5deg) scale(1.06); }
+  83% { transform: rotateY(360deg) rotateZ(4deg) scale(1.03); }
+  88% { transform: rotateY(360deg) rotateZ(0deg) scale(1); }
+}
+@keyframes live-heart {
+  0%, 29%, 75%, 100% { opacity: 0; transform: translate(-50%, -50%) rotateY(-90deg) scale(.65); }
+  38% { opacity: 1; transform: translate(-50%, -50%) rotateY(0deg) rotateZ(0deg) scale(1.16); }
+  43% { transform: translate(-50%, -50%) rotateY(0deg) rotateZ(0deg) scale(1); }
+  48% { transform: translate(-50%, -50%) rotateY(0deg) rotateZ(-7deg) scale(1.08); }
+  52% { transform: translate(-50%, -50%) rotateY(0deg) rotateZ(5deg) scale(1.04); }
+  57%, 64% { opacity: 1; transform: translate(-50%, -50%) rotateY(0deg) rotateZ(0deg) scale(1); }
+  71% { opacity: 0; transform: translate(-50%, -50%) rotateY(90deg) scale(.65); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .root .letter { animation: none !important; opacity: 1; transform: none; }
+  .root .heart { animation: none !important; opacity: 0; }
+}

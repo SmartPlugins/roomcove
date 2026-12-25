@@ -1,0 +1,28 @@
+/* The Show Room and its example pages. The frame around them is in components/room.module.css. */
+.empty { display: grid; gap: 24px; justify-items: center; margin-top: 32px; padding: clamp(24px, 4vw, 40px); border-radius: var(--rc-radius); background: var(--rc-white); box-shadow: var(--rc-shadow-card); text-align: center; font-size: 18px; }
+.note, .caption { margin-top: 16px; text-align: center; font-size: 14px; line-height: 21px; color: var(--text-soft); }
+
+.back { display: inline-block; margin-bottom: 4px; line-height: 44px; font-weight: 500; text-underline-offset: 4px; }
+.example { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; align-items: start; margin-top: 24px; }
+/* The image stays in view while the text beside it scrolls. */
+.view { position: sticky; top: 24px; }
+.details { display: grid; gap: 20px; }
+.card { padding: clamp(20px, 3vw, 28px); background: var(--rc-white); border-radius: var(--rc-radius); box-shadow: var(--rc-shadow-card); }
+.card h2 { max-width: none; font-size: 20px; line-height: 1.3; letter-spacing: 0; }
+.source { font-size: 14px; line-height: 21px; color: var(--text-soft); }
+.card blockquote { margin: 14px 0 0; padding-left: 16px; border-left: 3px solid var(--rc-terracotta); font-size: 18px; line-height: 28px; }
+.budget { margin-top: 12px; font-weight: 600; }
+/* A shadow shows at the top or bottom edge while there is more text that way. */
+.instruction { max-height: 340px; margin-top: 14px; padding: 16px; overflow-y: auto; border-radius: 12px; background: linear-gradient(var(--rc-sand) 40%, transparent) top / 100% 56px local, linear-gradient(transparent, var(--rc-sand) 60%) bottom / 100% 56px local, linear-gradient(rgba(31, 42, 51, .28), transparent) top / 100% 20px, linear-gradient(transparent, rgba(31, 42, 51, .28)) bottom / 100% 20px, var(--rc-sand); background-repeat: no-repeat; font-size: 15px; line-height: 23px; white-space: pre-line; overflow-wrap: anywhere; }
+.outcome { font-size: 15px; line-height: 23px; }
+.outcome h3 { margin: 14px 0 4px; font-size: 15px; }
+.outcome ul { margin: 0; padding-left: 20px; }
+
+.more { display: grid; gap: 20px; justify-items: center; margin-top: 48px; }
+.others { position: static; display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 4px 32px; padding: 0; background: none; box-shadow: none; }
+.others a { font-size: 16px; line-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 900px) {
+  .example { grid-template-columns: minmax(0, 1fr); }
+  .view { position: static; }
+}

@@ -1,0 +1,60 @@
+/*
+ * Wide screens: Previous, the stack, Next, then the room names and Pause in a column.
+ * The card is sized from the window height, so all of it fits without scrolling.
+ */
+.carousel { --card: clamp(240px, min(660px, 100vw - 480px, (100svh - 330px) / .92), 660px); --height: calc(var(--card) * 2 / 3); --tilt: 4deg; display: grid; grid-template: "previous stack next names" 1fr "previous stack next play" 1fr / auto auto auto minmax(170px, 220px); justify-content: center; align-items: center; gap: 12px 24px; margin-top: 20px; }
+
+/* Each card behind sits a little higher and further right. The tilt adds some height too. */
+.stack { grid-area: stack; position: relative; isolation: isolate; width: calc(var(--card) * 1.12); height: calc(var(--height) * 1.2 + var(--card) * tan(var(--tilt))); margin: 0; padding: 0; list-style: none; touch-action: pan-y; user-select: none; }
+.card { position: absolute; left: 0; bottom: calc(var(--card) * tan(var(--tilt)) / 2); z-index: var(--layer); width: var(--card); height: var(--height); transform: translate(calc(var(--slot) * 6%), calc(var(--slot) * -10%)) skewY(var(--tilt)); transition: transform .9s cubic-bezier(.25, 1.15, .45, 1) var(--wait), opacity .35s; }
+.falling { z-index: 0; opacity: 0; transform: translateY(85%) skewY(var(--tilt)); transition: transform .32s cubic-bezier(.5, 0, .9, .6), opacity .14s .18s; pointer-events: none; }
+.over { z-index: 99; }
+.card a { position: absolute; inset: 0; overflow: hidden; border-radius: var(--rc-radius); background: var(--rc-ink); box-shadow: 0 0 0 1px rgba(255, 255, 255, .5), 0 10px 30px rgba(31, 42, 51, .22); color: var(--rc-white); text-decoration: none; }
+.card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* One round goes right, left and back to the middle. It stops short of the Before and After labels. */
+.old { clip-path: inset(0 50% 0 0); animation: uncover 8s ease-in-out infinite paused; }
+.divider { position: absolute; inset: 0; transform: translateX(50%); animation: sweep 8s ease-in-out infinite paused; }
+.divider::before { content: ""; position: absolute; inset: 0 auto 0 -2px; width: 4px; background: var(--rc-white); box-shadow: 0 0 6px rgba(31, 42, 51, .5); }
+.card[data-moving="true"] :is(.old, .divider) { animation-play-state: running; }
+@keyframes uncover { 0%, 100% { clip-path: inset(0 50% 0 0); } 25% { clip-path: inset(0 26% 0 0); } 75% { clip-path: inset(0 74% 0 0); } }
+@keyframes sweep { 0%, 100% { transform: translateX(50%); } 25% { transform: translateX(74%); } 75% { transform: translateX(26%); } }
+
+/* Only the front card is labelled. A falling card keeps its labels until it is gone. */
+.card a > span { transition: opacity .35s; }
+.card[aria-hidden="true"]:not(.over) a > span { opacity: 0; }
+
+.text { position: absolute; inset: auto 0 0; padding: 64px clamp(18px, 3vw, 28px) 20px; background: linear-gradient(transparent, rgba(31, 42, 51, .82) 50%); }
+.text b { display: block; font: 600 clamp(22px, 2.6vw, 30px)/1.25 var(--font-body); }
+.text span { display: block; margin-top: 2px; line-height: 24px; }
+.card a:hover b { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+
+/* Above the stack, so a falling card passes behind them. */
+.carousel button { position: relative; z-index: 1; min-height: 44px; border: 2px solid var(--rc-ink); border-radius: 999px; background: var(--rc-white); color: var(--rc-ink); font: 500 16px/22px var(--font-body); cursor: pointer; transition: background .15s; }
+.carousel button:hover { background: var(--line); }
+.carousel .step { display: grid; place-items: center; width: 60px; height: 60px; background: var(--rc-ink); color: var(--rc-white); }
+.carousel .step:hover { background: var(--rc-teal-deep); }
+.previous { grid-area: previous; }
+.next { grid-area: next; }
+.names { grid-area: names; align-self: end; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.names button { width: 100%; padding: 9px 16px; }
+.carousel .names button[aria-current] { border-color: var(--rc-teal); background: var(--rc-teal); color: var(--rc-white); }
+.play { grid-area: play; align-self: start; }
+.spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 1100px) {
+  .carousel { --card: clamp(240px, min(560px, (100vw - 220px) / 1.12, (100svh - 400px) / .92), 560px); grid-template: "previous stack next" auto "names names names" auto "play play play" auto / auto auto auto; }
+  .names { grid-auto-flow: column; justify-content: center; }
+  .play { place-self: center; }
+}
+@media (max-width: 640px) {
+  .carousel { --card: clamp(240px, min((100vw - 48px) / 1.12, (100svh - 440px) / 1.28), 560px); --height: var(--card); --tilt: 3deg; grid-template: "stack stack stack" auto "previous play next" auto "names names names" auto / auto 1fr auto; justify-items: center; gap: 12px; margin-top: 8px; }
+  .names { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .names button { height: 100%; padding: 6px 8px; border-radius: 16px; font-size: 15px; line-height: 19px; }
+  .carousel .step { width: 52px; height: 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* A card goes straight to its new place, and there is nothing to pause. */
+  .falling { z-index: var(--layer); opacity: 1; transform: translate(calc(var(--slot) * 6%), calc(var(--slot) * -10%)) skewY(var(--tilt)); }
+  .carousel .play { display: none; }
+}

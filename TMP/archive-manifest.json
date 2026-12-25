@@ -1,0 +1,193 @@
+{
+  "date": "2026-12-25",
+  "action": "Archive approved historical branding files; no asset content changes or file deletions",
+  "file_count": 30,
+  "files": [
+    {
+      "original_path": "asset-briefs/briefs-old/brand-animation.md",
+      "archived_path": "TMP/asset-briefs/briefs-old/brand-animation.md",
+      "bytes": 7209,
+      "sha256": "6aa5fdaf4f7924da1510b56f08f1f0af12a3805ffde2d047553c4ff7015d3a9a"
+    },
+    {
+      "original_path": "asset-briefs/briefs-old/favicon.md",
+      "archived_path": "TMP/asset-briefs/briefs-old/favicon.md",
+      "bytes": 1073,
+      "sha256": "a6fe2aeaf269abd24e4326bcd8cbe7343d2373d8870949d90569efcdccdb79d2"
+    },
+    {
+      "original_path": "asset-briefs/briefs-old/hero-image.md",
+      "archived_path": "TMP/asset-briefs/briefs-old/hero-image.md",
+      "bytes": 1151,
+      "sha256": "35840b68069cc699e1dea344dfe33e6664acc10cf981bfc14fde287ffa6d5190"
+    },
+    {
+      "original_path": "asset-briefs/briefs-old/logo-suite-cube.md",
+      "archived_path": "TMP/asset-briefs/briefs-old/logo-suite-cube.md",
+      "bytes": 3698,
+      "sha256": "501fe867efe1b0242ec1e1765703955bb50f12b19947afb741a669f38ed25758"
+    },
+    {
+      "original_path": "asset-briefs/briefs-old/logo-v2.md",
+      "archived_path": "TMP/asset-briefs/briefs-old/logo-v2.md",
+      "bytes": 627,
+      "sha256": "87b77c74fd9b6b81b8f22c6fd0b50af4497619cc597d542a87e1ea380e60f4c0"
+    },
+    {
+      "original_path": "asset-briefs/briefs-old/results-illustration.md",
+      "archived_path": "TMP/asset-briefs/briefs-old/results-illustration.md",
+      "bytes": 1011,
+      "sha256": "0d6c16c04661c8d872bc093497b97800b37728b80fda990c1fd269f547bf1e35"
+    },
+    {
+      "original_path": "asset-briefs/briefs-old/social-share-card.md",
+      "archived_path": "TMP/asset-briefs/briefs-old/social-share-card.md",
+      "bytes": 1011,
+      "sha256": "e4dba6e2a190b409b71d0c2cb74275c76aa8a316151cd2dc3f4e08f1fcbf9e00"
+    },
+    {
+      "original_path": "asset-briefs/briefs-old/tagline-options.md",
+      "archived_path": "TMP/asset-briefs/briefs-old/tagline-options.md",
+      "bytes": 1487,
+      "sha256": "c0cc6bf84679be9af486bf9763e0515b6e958d5ef6f16680eae8f1c7395862ff"
+    },
+    {
+      "original_path": "asset-briefs/prompts/brand-animation-cutouts.md",
+      "archived_path": "TMP/asset-briefs/prompts/brand-animation-cutouts.md",
+      "bytes": 10683,
+      "sha256": "4f34c96bee344f96b7e1518ad46f9052c0bcf319c0c47a0b3d8b0985e6b557b0"
+    },
+    {
+      "original_path": "asset-briefs/prompts/favicon-v1.md",
+      "archived_path": "TMP/asset-briefs/prompts/favicon-v1.md",
+      "bytes": 848,
+      "sha256": "0a350e76473e64ed181d3d39a7d7451bbeb446505d61a0be363b19ccebe0f4a7"
+    },
+    {
+      "original_path": "asset-briefs/prompts/hero-image-v1.md",
+      "archived_path": "TMP/asset-briefs/prompts/hero-image-v1.md",
+      "bytes": 1015,
+      "sha256": "8ae0b8979f2f8d1c4cf1ac9996a62017ef9e0344b99f148ab63852a47155baab"
+    },
+    {
+      "original_path": "asset-briefs/prompts/logo-suite-cube-prompts.md",
+      "archived_path": "TMP/asset-briefs/prompts/logo-suite-cube-prompts.md",
+      "bytes": 2267,
+      "sha256": "c612658e19229add68de7dc10765b32d9e934cc22e95baa4cd0e74dbac16330c"
+    },
+    {
+      "original_path": "asset-briefs/prompts/logo-v2-v1.md",
+      "archived_path": "TMP/asset-briefs/prompts/logo-v2-v1.md",
+      "bytes": 492,
+      "sha256": "23fe8f812dde4d171b2e7d81b2002af3846ea8832ff2cb2264f258236cc43543"
+    },
+    {
+      "original_path": "asset-briefs/prompts/logo-v2-v2.md",
+      "archived_path": "TMP/asset-briefs/prompts/logo-v2-v2.md",
+      "bytes": 492,
+      "sha256": "23fe8f812dde4d171b2e7d81b2002af3846ea8832ff2cb2264f258236cc43543"
+    },
+    {
+      "original_path": "asset-briefs/prompts/results-illustration-v1.md",
+      "archived_path": "TMP/asset-briefs/prompts/results-illustration-v1.md",
+      "bytes": 841,
+      "sha256": "3eaa6eb6597b837a475bcfe8ff33b09c5df6987555e50e13b353b4eda11361b0"
+    },
+    {
+      "original_path": "asset-briefs/prompts/social-share-card-v1.md",
+      "archived_path": "TMP/asset-briefs/prompts/social-share-card-v1.md",
+      "bytes": 1013,
+      "sha256": "51a0f219bec53c40e98427ae1715fd2114afb41aa9b074b0fdb5b47c29c4a4cf"
+    },
+    {
+      "original_path": "brand/logo-cube.svg",
+      "archived_path": "TMP/brand/logo-cube.svg",
+      "bytes": 1280,
+      "sha256": "032fb4931fbef8c000bec0a1d18144f0bebaf2a83fa377ac74a13295ce5285cd"
+    },
+    {
+      "original_path": "brand/logo-cube-mark.svg",
+      "archived_path": "TMP/brand/logo-cube-mark.svg",
+      "bytes": 1570,
+      "sha256": "ce5c209e69a1aff17fbea9b6277e2ceffa800a869e5dc527d05547f7efaeeaeb"
+    },
+    {
+      "original_path": "asset-briefs/outputs/wordmark/previous/roomcove-wordmark-6179aa6e015d.svg",
+      "archived_path": "TMP/asset-briefs/outputs/wordmark/previous/roomcove-wordmark-6179aa6e015d.svg",
+      "bytes": 17483,
+      "sha256": "6179aa6e015d926eb52844eeffe5fa6eb8bd380661af49199350b9a32c64e1c6"
+    },
+    {
+      "original_path": "asset-briefs/outputs/logo-variations/previous/logo-variations-manifest-da42021a625d.json",
+      "archived_path": "TMP/asset-briefs/outputs/logo-variations/previous/logo-variations-manifest-da42021a625d.json",
+      "bytes": 3244,
+      "sha256": "da42021a625dd60905bcfda5932afe5c18ba29dd52b042c4b193b02252ea75fa"
+    },
+    {
+      "original_path": "asset-briefs/outputs/logo-variations/previous/roomcove-logo-horizontal-5221969e737e.svg",
+      "archived_path": "TMP/asset-briefs/outputs/logo-variations/previous/roomcove-logo-horizontal-5221969e737e.svg",
+      "bytes": 500199,
+      "sha256": "5221969e737e0c3bc28852bb3f2f8094c1f61889ffd13dce00445635c6764ba9"
+    },
+    {
+      "original_path": "asset-briefs/outputs/logo-variations/previous/roomcove-logo-horizontal-e09dcc3899e2.png",
+      "archived_path": "TMP/asset-briefs/outputs/logo-variations/previous/roomcove-logo-horizontal-e09dcc3899e2.png",
+      "bytes": 412884,
+      "sha256": "e09dcc3899e22916b4bf290868589f0320d4d57e663ad7069d62efb2c396ed6d"
+    },
+    {
+      "original_path": "asset-briefs/outputs/logo-variations/previous/roomcove-logo-horizontal-preview-01cdb50a4d32.png",
+      "archived_path": "TMP/asset-briefs/outputs/logo-variations/previous/roomcove-logo-horizontal-preview-01cdb50a4d32.png",
+      "bytes": 366790,
+      "sha256": "01cdb50a4d32ff3a09fdfb9f4651cc8703fc12493a8787372b5b2293cf70bd35"
+    },
+    {
+      "original_path": "asset-briefs/outputs/logo-variations/previous/roomcove-logo-horizontal-tagline-101413fe5aab.png",
+      "archived_path": "TMP/asset-briefs/outputs/logo-variations/previous/roomcove-logo-horizontal-tagline-101413fe5aab.png",
+      "bytes": 429445,
+      "sha256": "101413fe5aab70c1ee460a245c7dd5e944730837c203ee540f1aae3ff11a86ef"
+    },
+    {
+      "original_path": "asset-briefs/outputs/logo-variations/previous/roomcove-logo-horizontal-tagline-bdbea044162a.svg",
+      "archived_path": "TMP/asset-briefs/outputs/logo-variations/previous/roomcove-logo-horizontal-tagline-bdbea044162a.svg",
+      "bytes": 507540,
+      "sha256": "bdbea044162a29f1dac00723cf1dbbe6e46bda2f91620e5152cf2b2acad2b84a"
+    },
+    {
+      "original_path": "asset-briefs/outputs/logo-variations/previous/roomcove-logo-horizontal-tagline-preview-19524b4a074d.png",
+      "archived_path": "TMP/asset-briefs/outputs/logo-variations/previous/roomcove-logo-horizontal-tagline-preview-19524b4a074d.png",
+      "bytes": 381118,
+      "sha256": "19524b4a074da1172a3fc917dca1c1b5193cfd6f4fb85db89dd54d78fc95e030"
+    },
+    {
+      "original_path": "asset-briefs/outputs/logo-variations/previous/roomcove-logo-stacked-409a8d0e7b2c.png",
+      "archived_path": "TMP/asset-briefs/outputs/logo-variations/previous/roomcove-logo-stacked-409a8d0e7b2c.png",
+      "bytes": 374215,
+      "sha256": "409a8d0e7b2c6208ec1f697f7482d109aa1d779f123ef1f6f56aa5b5419c3fa4"
+    },
+    {
+      "original_path": "asset-briefs/outputs/logo-variations/previous/roomcove-logo-stacked-ed9bc355dccc.svg",
+      "archived_path": "TMP/asset-briefs/outputs/logo-variations/previous/roomcove-logo-stacked-ed9bc355dccc.svg",
+      "bytes": 500207,
+      "sha256": "ed9bc355dccce09adbf62de7170b4af10d2e26e7d0aa1d2654b22e9cb984e466"
+    },
+    {
+      "original_path": "asset-briefs/outputs/logo-variations/previous/roomcove-logo-stacked-preview-a7cbc6890550.png",
+      "archived_path": "TMP/asset-briefs/outputs/logo-variations/previous/roomcove-logo-stacked-preview-a7cbc6890550.png",
+      "bytes": 327054,
+      "sha256": "a7cbc689055076134369447bffad331c1cf789fa8663dc6974c3723cf090c507"
+    },
+    {
+      "original_path": "asset-briefs/outputs/logo-variations/previous/roomcove-logo-variations-preview-3421c60c9fad.png",
+      "archived_path": "TMP/asset-briefs/outputs/logo-variations/previous/roomcove-logo-variations-preview-3421c60c9fad.png",
+      "bytes": 408104,
+      "sha256": "3421c60c9fad78b1b8db169d535f505d827179955d9cb5185fd9be6b2fd41f82"
+    }
+  ],
+  "updated_documentation": [
+    "asset-briefs/README.md",
+    "docs/brand.md",
+    "asset-briefs/briefs/marks/logo-mark.md",
+    "docs/structure.md"
+  ]
+}

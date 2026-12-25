@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="RoomCove mark">
+  <defs>
+    <linearGradient id="terra" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E0825F"/><stop offset="1" stop-color="#C0604A"/></linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C8A94"/><stop offset="1" stop-color="#2E5560"/></linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7F0E2"/><stop offset="1" stop-color="#EADDC4"/></linearGradient>
+    <linearGradient id="cove" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A4F5A"/><stop offset="1" stop-color="#1F2A33"/></linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFE3B8" stop-opacity="0.9"/><stop offset="1" stop-color="#FFE3B8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <polygon points="120,20 205,68 205,172 120,220 35,172 35,68" fill="#F3EDE4"/>
+  <polygon points="35,68 120,116 120,220 35,172" fill="url(#terra)"/>
+  <polygon points="120,116 205,68 205,172 120,220" fill="url(#teal)"/>
+  <polygon points="120,116 205,172 120,220 35,172" fill="url(#sand)" opacity="0.95"/>
+  <!-- alcove (cove) set into the back corner -->
+  <path d="M96 150 V98 Q96 66 120 66 Q144 66 144 98 V150 Z" fill="url(#cove)"/>
+  <circle cx="120" cy="104" r="30" fill="url(#glow)"/>
+  <!-- AI sparkle inside the alcove -->
+  <path d="M120 84 Q123 102 138 105 Q123 108 120 126 Q117 108 102 105 Q117 102 120 84 Z" fill="#F2A65A"/>
+</svg>

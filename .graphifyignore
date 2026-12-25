@@ -1,0 +1,17 @@
+# Active project sources only; archived and generated files stay out.
+TMP/
+.tmp/
+.agents/
+.codex/
+.git/
+graphify-out/
+asset-briefs/outputs/
+assets/
+brand/fonts/
+hackathon/
+parked/
+**/__pycache__/
+**/.hyperframes/
+**/gsap.min.js
+asset-briefs/motion/*/poster.svg
+asset-briefs/motion/*/*review.png

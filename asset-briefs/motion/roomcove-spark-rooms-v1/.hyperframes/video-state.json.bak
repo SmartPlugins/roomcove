@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "historyId": "ce7e254a-fa82-44fb-af72-11d95182bd08",
+  "currentRevision": "a3698c44-f968-4125-bca8-6a3b7b9986b2",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "7aceedd0bf70429a92b51b3574c17287dd1fad5cf5f820bf4bf2807ba6f44fd8",
+      "content": "C:\\Users\\genia\\.cache\\hyperframes\\history\\ce7e254a-fa82-44fb-af72-11d95182bd08\\blobs\\7a\\7aceedd0bf70429a92b51b3574c17287dd1fad5cf5f820bf4bf2807ba6f44fd8"
+    },
+    "CLAUDE.md": {
+      "hash": "90a2f8510f7b1bd050abdcb843fd702e4618d17ee3209b92e0406c9c5330b1bc",
+      "content": "C:\\Users\\genia\\.cache\\hyperframes\\history\\ce7e254a-fa82-44fb-af72-11d95182bd08\\blobs\\90\\90a2f8510f7b1bd050abdcb843fd702e4618d17ee3209b92e0406c9c5330b1bc"
+    },
+    "build.py": {
+      "hash": "84985ca6e322ce6582976116f2de01881799c00e80d5450ea0875b05efb40354",
+      "content": "C:\\Users\\genia\\.cache\\hyperframes\\history\\ce7e254a-fa82-44fb-af72-11d95182bd08\\blobs\\84\\84985ca6e322ce6582976116f2de01881799c00e80d5450ea0875b05efb40354"
+    },
+    "gsap.min.js": {
+      "hash": "c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280",
+      "content": "C:\\Users\\genia\\.cache\\hyperframes\\history\\ce7e254a-fa82-44fb-af72-11d95182bd08\\blobs\\c1\\c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "C:\\Users\\genia\\.cache\\hyperframes\\history\\ce7e254a-fa82-44fb-af72-11d95182bd08\\blobs\\53\\53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "24642b7112dee2dbb15f1e261f76db2b7cf280dcc38b0294e6092c764002fbae",
+      "content": "C:\\Users\\genia\\.cache\\hyperframes\\history\\ce7e254a-fa82-44fb-af72-11d95182bd08\\blobs\\24\\24642b7112dee2dbb15f1e261f76db2b7cf280dcc38b0294e6092c764002fbae"
+    },
+    "manifest.json": {
+      "hash": "7195bb9075155a10f4e5e079981fc863f1d7aae8467cd58cdf3595fde39ff952",
+      "content": "C:\\Users\\genia\\.cache\\hyperframes\\history\\ce7e254a-fa82-44fb-af72-11d95182bd08\\blobs\\71\\7195bb9075155a10f4e5e079981fc863f1d7aae8467cd58cdf3595fde39ff952"
+    },
+    "meta.json": {
+      "hash": "b6634bf4ce70656daf5fd15f22de966f918d6c320ef78fbdce00758963279f6c",
+      "content": "C:\\Users\\genia\\.cache\\hyperframes\\history\\ce7e254a-fa82-44fb-af72-11d95182bd08\\blobs\\b6\\b6634bf4ce70656daf5fd15f22de966f918d6c320ef78fbdce00758963279f6c"
+    },
+    "package.json": {
+      "hash": "0c98eee0945fa32ca7e81595eddc8ee27c8fe060fe03d70505567613c2a17fac",
+      "content": "C:\\Users\\genia\\.cache\\hyperframes\\history\\ce7e254a-fa82-44fb-af72-11d95182bd08\\blobs\\0c\\0c98eee0945fa32ca7e81595eddc8ee27c8fe060fe03d70505567613c2a17fac"
+    },
+    "poster.svg": {
+      "hash": "4dd3dd91e70fb3a72b2944d1ca9dd7199ec68492d9fccf25674fb7c3c9b63593",
+      "content": "C:\\Users\\genia\\.cache\\hyperframes\\history\\ce7e254a-fa82-44fb-af72-11d95182bd08\\blobs\\4d\\4dd3dd91e70fb3a72b2944d1ca9dd7199ec68492d9fccf25674fb7c3c9b63593"
+    }
+  },
+  "revisions": {
+    "a3698c44-f968-4125-bca8-6a3b7b9986b2": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798229370586,
+      "endedAt": 1798229370645,
+      "files": {
+        "build.py": {
+          "before": "C:\\Users\\genia\\.cache\\hyperframes\\history\\ce7e254a-fa82-44fb-af72-11d95182bd08\\blobs\\d1\\d155931fbe764174f8c8777b20c35529f6abdb7608653fb03042a5a1a29a570d",
+          "after": "C:\\Users\\genia\\.cache\\hyperframes\\history\\ce7e254a-fa82-44fb-af72-11d95182bd08\\blobs\\84\\84985ca6e322ce6582976116f2de01881799c00e80d5450ea0875b05efb40354"
+        },
+        "index.html": {
+          "before": "C:\\Users\\genia\\.cache\\hyperframes\\history\\ce7e254a-fa82-44fb-af72-11d95182bd08\\blobs\\22\\226dc92c449dd61a69fbe94e9d07541fff693a969987c3abadfc75e114cc8813",
+          "after": "C:\\Users\\genia\\.cache\\hyperframes\\history\\ce7e254a-fa82-44fb-af72-11d95182bd08\\blobs\\24\\24642b7112dee2dbb15f1e261f76db2b7cf280dcc38b0294e6092c764002fbae"
+        },
+        "manifest.json": {
+          "before": "C:\\Users\\genia\\.cache\\hyperframes\\history\\ce7e254a-fa82-44fb-af72-11d95182bd08\\blobs\\39\\39660141d0d6f934c6766fd152985b0812aae2676f01d4edca5b47d690e5744e",
+          "after": "C:\\Users\\genia\\.cache\\hyperframes\\history\\ce7e254a-fa82-44fb-af72-11d95182bd08\\blobs\\71\\7195bb9075155a10f4e5e079981fc863f1d7aae8467cd58cdf3595fde39ff952"
+        },
+        "poster.svg": {
+          "before": "C:\\Users\\genia\\.cache\\hyperframes\\history\\ce7e254a-fa82-44fb-af72-11d95182bd08\\blobs\\14\\1409ed6ee67434cf89594ea4f4c79d435239a8de6a849a4e4a21c928ac8d6768",
+          "after": "C:\\Users\\genia\\.cache\\hyperframes\\history\\ce7e254a-fa82-44fb-af72-11d95182bd08\\blobs\\4d\\4dd3dd91e70fb3a72b2944d1ca9dd7199ec68492d9fccf25674fb7c3c9b63593"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "a3698c44-f968-4125-bca8-6a3b7b9986b2",
+      "id": "63f47a09-641a-460d-bdbb-4331c4eb320d"
+    },
+    "revisions": {
+      "a3698c44-f968-4125-bca8-6a3b7b9986b2": [
+        {
+          "id": "63f47a09-641a-460d-bdbb-4331c4eb320d",
+          "scope": "project",
+          "report": "D:\\Code\\SmartPlugins\\repos\\ai-orchestrator\\asset-briefs\\motion\\roomcove-spark-rooms-v1\\.hyperframes\\artifacts\\checks\\63f47a09-641a-460d-bdbb-4331c4eb320d.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "faces": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798229393901,
+          "contentHash": "d2374364e6e6eaa66e883b417a787c8f39e093385cbd18c479df591e25d8a7ad",
+          "revision": "a3698c44-f968-4125-bca8-6a3b7b9986b2",
+          "inputFingerprint": "59d971fb347700778607ec68197098757543ac2c9bc8b17c253d05e34c68af61",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "b3f23f33-34ca-47a6-a3e0-c5b89555f0d7",
+        "scope": "project",
+        "report": "D:\\Code\\SmartPlugins\\repos\\ai-orchestrator\\asset-briefs\\motion\\roomcove-spark-rooms-v1\\.hyperframes\\artifacts\\checks\\b3f23f33-34ca-47a6-a3e0-c5b89555f0d7.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "faces": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1798229090577,
+        "contentHash": "d2374364e6e6eaa66e883b417a787c8f39e093385cbd18c479df591e25d8a7ad",
+        "revision": null,
+        "inputFingerprint": "a67a6f691dcf7be4ce8e15b59223e0096c491caaee57a142fbe6fb68d7f3a6df",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "ac974632-1b60-4791-b3e0-e1a5f10a6a46-3"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "ac974632-1b60-4791-b3e0-e1a5f10a6a46-0",
+        "image": "D:\\Code\\SmartPlugins\\repos\\ai-orchestrator\\asset-briefs\\motion\\roomcove-spark-rooms-v1\\.hyperframes\\artifacts\\snapshots\\856d6acc-bdfd-4986-9a6a-c0f4d6936b09\\frame-00-at-3s.png",
+        "time": 3,
+        "metadata": {
+          "width": 1600,
+          "height": 900,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798229087748,
+        "contentHash": "565389954c7d558e48f0bd18e31bf1e6697884ea9313d9c7e952cc050a477897",
+        "revision": null,
+        "inputFingerprint": "a67a6f691dcf7be4ce8e15b59223e0096c491caaee57a142fbe6fb68d7f3a6df",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "ac974632-1b60-4791-b3e0-e1a5f10a6a46-1",
+        "image": "D:\\Code\\SmartPlugins\\repos\\ai-orchestrator\\asset-briefs\\motion\\roomcove-spark-rooms-v1\\.hyperframes\\artifacts\\snapshots\\856d6acc-bdfd-4986-9a6a-c0f4d6936b09\\frame-01-at-8s.png",
+        "time": 8,
+        "metadata": {
+          "width": 1600,
+          "height": 900,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798229087748,
+        "contentHash": "a8a2740cfa5a3f00700e02d53f8c5f5867e8b4349b9ce5a389cc6f942fdb3592",
+        "revision": null,
+        "inputFingerprint": "a67a6f691dcf7be4ce8e15b59223e0096c491caaee57a142fbe6fb68d7f3a6df",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "ac974632-1b60-4791-b3e0-e1a5f10a6a46-2",
+        "image": "D:\\Code\\SmartPlugins\\repos\\ai-orchestrator\\asset-briefs\\motion\\roomcove-spark-rooms-v1\\.hyperframes\\artifacts\\snapshots\\856d6acc-bdfd-4986-9a6a-c0f4d6936b09\\frame-02-at-14s.png",
+        "time": 14,
+        "metadata": {
+          "width": 1600,
+          "height": 900,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798229087750,
+        "contentHash": "1dec682a429b1e896b1316ff40dd4d196c40ee09a808ef2d4055f743f3fe2e7d",
+        "revision": null,
+        "inputFingerprint": "a67a6f691dcf7be4ce8e15b59223e0096c491caaee57a142fbe6fb68d7f3a6df",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "ac974632-1b60-4791-b3e0-e1a5f10a6a46-3",
+        "image": "D:\\Code\\SmartPlugins\\repos\\ai-orchestrator\\asset-briefs\\motion\\roomcove-spark-rooms-v1\\.hyperframes\\artifacts\\snapshots\\856d6acc-bdfd-4986-9a6a-c0f4d6936b09\\frame-03-at-19.75s.png",
+        "time": 19.75,
+        "metadata": {
+          "width": 1600,
+          "height": 900,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798229087752,
+        "contentHash": "5056e03b9380697c2b02320377b33980d1d987ea386b2397acb3d62742f65323",
+        "revision": null,
+        "inputFingerprint": "a67a6f691dcf7be4ce8e15b59223e0096c491caaee57a142fbe6fb68d7f3a6df",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "renders": {
+    "latest": {
+      "id": "3c4252ed-ade0-4fce-989c-566ccbcac26f",
+      "completedAt": 1798229418619,
+      "output": "D:\\Code\\SmartPlugins\\repos\\ai-orchestrator\\web\\public\\brand\\spark-rooms.mp4",
+      "status": "completed",
+      "revision": "a3698c44-f968-4125-bca8-6a3b7b9986b2"
+    },
+    "retainedRevisions": [
+      "a3698c44-f968-4125-bca8-6a3b7b9986b2"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

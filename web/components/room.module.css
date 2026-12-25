@@ -1,0 +1,84 @@
+/* The room form and the saved room page. Colours come from globals.css. */
+.page { position: relative; display: flex; flex-direction: column; min-height: 100svh; background: radial-gradient(ellipse at top right, rgb(58 111 121 / 7%), transparent 60%), var(--rc-sand); }
+.main { width: 100%; max-width: 720px; margin: 0 auto; padding: clamp(24px, 4vw, 48px) 24px clamp(48px, 8vw, 96px); }
+.main h1 { max-width: 24ch; font-size: clamp(30px, 4vw, 44px); }
+.main.wide { max-width: 1160px; }
+.sample { width: fit-content; margin-bottom: 16px; padding: 8px 16px; border-radius: 999px; background: var(--rc-ink); color: var(--rc-white); font-size: 14px; font-weight: 600; line-height: 20px; }
+.intro { margin-top: 12px; font-size: 18px; color: var(--text-lead); }
+
+.form { display: grid; gap: 28px; margin-top: 32px; padding: clamp(20px, 5vw, 40px); background: var(--rc-white); border-radius: var(--rc-radius); box-shadow: var(--rc-shadow-card); }
+.field { display: grid; gap: 8px; align-content: start; }
+.field > label, .label, .sizes summary { font-weight: 600; }
+.main small { font-size: 14px; font-weight: 400; color: var(--text-soft); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+
+.main input:not([type="radio"], [type="checkbox"], [type="file"]), .main select, .main textarea { width: 100%; min-height: 48px; padding: 11px 14px; border: 1px solid var(--line-input); border-radius: var(--rc-radius-sm); background: var(--rc-white); color: var(--rc-ink); font: 400 16px/24px var(--font-body); }
+.main textarea { display: block; resize: vertical; }
+.main ::placeholder { color: var(--text-soft); opacity: 1; }
+.main [aria-invalid="true"] { border-color: var(--error) !important; box-shadow: 0 0 0 1px var(--error); }
+.error { color: var(--error); font-size: 15px; line-height: 22px; }
+.hint, .status { font-size: 14px; line-height: 21px; color: var(--text-soft); }
+.status:empty, .error:empty { display: none; }
+
+.money { position: relative; }
+.money span { position: absolute; left: 14px; top: 12px; line-height: 24px; color: var(--text-soft); }
+.main .money input { padding-left: 30px; }
+
+.secondary { display: inline-flex; align-items: center; justify-content: center; max-width: 100%; min-height: 44px; padding: 10px 20px; border: 1px solid var(--rc-ink); border-radius: 999px; background: var(--rc-white); color: var(--rc-ink); font: 500 16px/22px var(--font-body); text-align: center; cursor: pointer; }
+.secondary:hover { background: var(--rc-sand); }
+.main button:disabled { opacity: .55; cursor: default; transform: none; }
+
+.photo { display: grid; gap: 16px; justify-items: center; padding: 20px; border: 1px dashed var(--line-input); border-radius: var(--rc-radius); text-align: center; }
+.photo img { display: block; max-width: 100%; max-height: 420px; border-radius: 12px; }
+.photoButtons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.photoButtons label { position: relative; }
+.photoButtons label:focus-within { outline: 3px solid var(--rc-teal); outline-offset: 3px; }
+.photoButtons label:has([aria-invalid="true"]) { border-color: var(--error); }
+.hiddenInput { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+/* Only phones and tablets have a camera button; elsewhere it would open the same file window. */
+.camera { display: none; }
+@media (pointer: coarse) { .camera { display: inline-flex; } }
+
+.items { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.items li { display: flex; align-items: center; max-width: 100%; padding-left: 16px; border-radius: 22px; background: var(--rc-sand); }
+.items span { overflow-wrap: anywhere; }
+.remove { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--rc-ink); font: 400 22px/1 var(--font-body); cursor: pointer; }
+.remove:hover { background: var(--line-card); }
+.addRow { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
+
+.sizes { border-block: 1px solid var(--line-card); }
+.sizes summary { padding: 14px 0; cursor: pointer; }
+.sizes[open] { padding-bottom: 24px; }
+.units { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0 0 12px; padding: 0; border: 0; }
+.units legend { padding: 0; }
+.units label { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.units input { width: 20px; height: 20px; margin: 0; accent-color: var(--rc-teal); }
+.walls { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 14px; }
+.wallRow { display: grid; grid-template-columns: 1.4fr 1fr 44px; gap: 4px 10px; align-items: center; }
+.wallRow label { font-size: 14px; }
+.wallRow label:nth-of-type(2) { grid-column: 2 / 4; }
+.sizes .field { margin-top: 24px; }
+.main input.short { max-width: 180px; }
+
+.actions { display: grid; gap: 14px; justify-items: center; text-align: center; }
+
+/* The saved room */
+.saved { display: grid; gap: 28px; margin-top: 32px; }
+.saved > img { display: block; max-width: 100%; max-height: 70svh; width: auto; height: auto; margin: 0 auto; border-radius: var(--rc-radius); box-shadow: var(--rc-shadow-card); }
+.answers { margin: 0; padding: 8px clamp(20px, 5vw, 32px); background: var(--rc-white); border-radius: var(--rc-radius); box-shadow: var(--rc-shadow-card); }
+.answers > div { display: grid; grid-template-columns: 10em 1fr; gap: 2px 20px; padding: 14px 0; }
+.answers > div + div { border-top: 1px solid var(--line-card); }
+.answers dt { color: var(--text-soft); }
+.answers dd { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+.links { display: flex; justify-content: center; }
+.empty { display: grid; justify-items: center; gap: 24px; margin-top: 32px; text-align: center; }
+.confirmation { display: flex; align-items: center; gap: 24px; margin-top: 32px; padding: 20px 24px; border: 1px solid var(--line-card); border-radius: var(--rc-radius); background: var(--rc-white); }
+.confirmation img { flex: none; width: 128px; }
+.confirmation h2 { max-width: none; font-size: 20px; line-height: 1.3; letter-spacing: 0; }
+.confirmation p { margin-top: 8px; color: var(--text-soft); }
+
+@media (max-width: 560px) {
+  .pair, .answers > div { grid-template-columns: minmax(0, 1fr); }
+  .form { margin-inline: -8px; }
+  .confirmation { flex-direction: column; text-align: center; }
+}

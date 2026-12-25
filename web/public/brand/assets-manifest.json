@@ -1,0 +1,95 @@
+{
+  "assets": [
+    {
+      "id": "logo.horizontal",
+      "source": "asset-briefs/outputs/logo-variations/roomcove-logo-horizontal.svg",
+      "destination": "public/brand/roomcove-logo-horizontal.svg",
+      "bytes": 500340,
+      "sha256": "f616f9aaaf331a4aaeee9d8b657383e722cf985d424d6446a738a4dcf2e64482"
+    },
+    {
+      "id": "logo.horizontalTagline",
+      "source": "asset-briefs/outputs/logo-variations/roomcove-logo-horizontal-tagline.svg",
+      "destination": "public/brand/roomcove-logo-horizontal-tagline.svg",
+      "bytes": 507681,
+      "sha256": "b1d9b59790eb70f5207f154a2d2ec5c17ddbdb7011c536c47e28f8bbe2aeefe4"
+    },
+    {
+      "id": "motion.brandReveal",
+      "source": "asset-briefs/outputs/animation/heart-loop-v1/roomcove-brand-reveal-heart-loop.webm",
+      "destination": "public/brand/roomcove-brand-reveal-heart-loop.webm",
+      "bytes": 3313260,
+      "sha256": "79e7bfba8f45e22691e0bfe121db355596193e424b3262200322acacf9eebae7"
+    },
+    {
+      "id": "motion.poster",
+      "source": "asset-briefs/outputs/animation/heart-loop-v1/poster.png",
+      "destination": "public/brand/roomcove-brand-poster.png",
+      "bytes": 453745,
+      "sha256": "1323e04e9a52d43aab17a9e5fd7190103c6b0b7f1fdbad13c70b8b3ddc80707d"
+    },
+    {
+      "id": "motion.headerHeart",
+      "source": "asset-briefs/outputs/animation/header-heart-v1/roomcove-header-heart.webm",
+      "destination": "public/brand/roomcove-header-heart.webm",
+      "bytes": 139224,
+      "sha256": "71ce0ab658a56574af92809712add001642d6cf653bbc43484367a1b90b69a05"
+    },
+    {
+      "id": "hero.desktop",
+      "source": "asset-briefs/outputs/hero/roomcove-hero-desktop.webp",
+      "destination": "public/brand/roomcove-hero-desktop.webp",
+      "bytes": 200884,
+      "sha256": "0c89fd3d7c5837fbf9f9e49034aea465d0d0ce803d19d5c29c937ffc45625d5a"
+    },
+    {
+      "id": "hero.mobile",
+      "source": "asset-briefs/outputs/hero/roomcove-hero-mobile.webp",
+      "destination": "public/brand/roomcove-hero-mobile.webp",
+      "bytes": 158928,
+      "sha256": "e77328c28d0c790b888bf2ed718cd538fdef3ec5bb9861fcf020888773f48214"
+    },
+    {
+      "id": "state.empty",
+      "source": "asset-briefs/outputs/results/roomcove-results-empty.webp",
+      "destination": "public/brand/roomcove-results-empty.webp",
+      "bytes": 124624,
+      "sha256": "3343474e5d8cc82f98d808fd4d09f91e41561fa293b6a3e6686cc4fccde3977c"
+    },
+    {
+      "id": "state.saved",
+      "source": "asset-briefs/outputs/results/roomcove-plan-saved.webp",
+      "destination": "public/brand/roomcove-plan-saved.webp",
+      "bytes": 137730,
+      "sha256": "aefa1197db05c6e7845890d5074dc4a584627d50b8a1eadf2591f25788d25a7f"
+    },
+    {
+      "id": "icon.favicon",
+      "source": "asset-briefs/outputs/icons/favicon.ico",
+      "destination": "app/favicon.ico",
+      "bytes": 5106,
+      "sha256": "c94b13a51ce077f7350c309a85906c43bdd3682970909a1699cc5b95b8b0cd8b"
+    },
+    {
+      "id": "icon.apple",
+      "source": "asset-briefs/outputs/icons/apple-touch-icon.png",
+      "destination": "app/apple-icon.png",
+      "bytes": 18619,
+      "sha256": "9baf06264fb4d20a549744664bd558298aef42227f8546bed7230e8754f609d4"
+    },
+    {
+      "id": "icon.192",
+      "source": "asset-briefs/outputs/icons/icon-192.png",
+      "destination": "app/icon1.png",
+      "bytes": 20655,
+      "sha256": "257da76ec23ba81191e47c8dd05ada9330e085fb6d9c5b4cc0953c5e2dcb409b"
+    },
+    {
+      "id": "icon.512",
+      "source": "asset-briefs/outputs/icons/icon-512.png",
+      "destination": "app/icon2.png",
+      "bytes": 127255,
+      "sha256": "4e921bc2a572056d4626826e258ca9e3629c7a3e088af345b9de7338283b8454"
+    }
+  ]
+}

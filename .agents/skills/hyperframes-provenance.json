@@ -1,0 +1,104 @@
+{
+  "source": "Installed Hyperframes plugin cache",
+  "plugin_version": "0.1.2",
+  "scope": "project-local",
+  "installed_on": "2026-12-25",
+  "npm_cli_metadata": {
+    "package": "hyperframes",
+    "version": "0.10.72",
+    "node": ">=22.19.0",
+    "runtime_installed": false
+  },
+  "skills": [
+    {
+      "name": "hyperframes",
+      "files": {
+        "data-in-motion.md": "22084b4460a8f815d923b972a908f937c1e573bbbc7a865f6f2979ec2ae7ff15",
+        "house-style.md": "e0719895b369d7ee5203850250e605b3a1c15dbe43a367dd54e396f2b439f838",
+        "patterns.md": "9a31458068668a168ee3f4180e06fb2d5768afe1f84b8878f5c56c72e4ab7253",
+        "SKILL.md": "ce7dbbc9229a8fbf3e0dea8724bd8bbf8b059c031ac8be717a283a246b5355d8",
+        "visual-styles.md": "d173663b4342d830e46c5cc14a1ffafe6dbc6daca0702b0a451db3ce914693cc",
+        "agents/openai.yaml": "efd2f921a3c0844e0adaa44deeb59599585ac33a8fdf288de5347983e89e1cd2",
+        "palettes/bold-energetic.md": "17bc6b7889302151b4e5c84c0c6a33df676647078011d9decb2b68810e3baa7f",
+        "palettes/clean-corporate.md": "d0c8c86838abb77985609629afe600d0ca365eccd835820f309959e8a85cba9d",
+        "palettes/dark-premium.md": "abfecbf7e8dca3b674376590a0467aac3e13b2135022ae4ec519c4b27c2303b1",
+        "palettes/jewel-rich.md": "17c8f7506469f66bca4e27ef78c19f0bcbf250f88fe840e3043816b7041c4fc5",
+        "palettes/monochrome.md": "fe8586f6d70707098859063bdef34d68084f02cf7d5aaa436d4c9915a7ae3748",
+        "palettes/nature-earth.md": "9710549b17487787fef3c7cb459cfd6e4ac28c1593bf471fcf55a3b4e546beed",
+        "palettes/neon-electric.md": "35225bf8d2cd37223e88e0bc59b0a96bc8adeda7225389b3df97b675cfd33dfb",
+        "palettes/pastel-soft.md": "ed4e25bb5f4953c002e55a53320249621437e03b5a11d43e3c1bd32c869b6d95",
+        "palettes/warm-editorial.md": "c467ee3cc0bbf4b2bedccc8106e18293b8a06dbac8f092b10300492da0e0559a",
+        "references/audio-reactive.md": "f0d83c24fa40d42a74f972ccf3b5254d7706cb063d16b8b41f87dc668a418f49",
+        "references/captions.md": "9e35e0d8618e392906a0c542571af9f070350a17007c8449c69ff31384f3b195",
+        "references/css-patterns.md": "39c4af128cdd3ed9d1be652a88c3e4d01cb0daf744dfde3db7197014cd1a38d8",
+        "references/dynamic-techniques.md": "f48f666acb270daf2ac57fede5efc96ff3f168fa4f41db611de0310452e6d7e3",
+        "references/motion-principles.md": "68f4ba410addc4c07347025ed688029d69cf71c37cc2c5da4788600ccd5d756c",
+        "references/transcript-guide.md": "e52bf99b88d5d75cb715376edc67dc86e824d54ede65815b1aa6f7582a1b166c",
+        "references/transitions.md": "302fab350697e210a763ba7e3b2acbde9aadac37bd49cb9814a12e60983294ce",
+        "references/tts.md": "9f7f8faa49e95cf8fbc373b722c57e61f689b3760a38e67c7aeeb36f3b05de28",
+        "references/typography.md": "d0ef1c5666a5b7a5f2af0c5701d17e63017eafc07499830c6616ccdcb21befc8",
+        "scripts/animation-map.mjs": "6840bf5c08b8b1eab234dec3e19fe6988abdb53d2ad98560f8da05f4c6cca74f",
+        "scripts/contrast-report.mjs": "84c9cdec6242845c625af041d8fe94d48fdde89b77ea32ec241af99deda03ad1",
+        "references/transitions/catalog.md": "557b5b30be7b68f95d8481209b1a2f0a0e1df23f65de9b08f86697d0e6159a54",
+        "references/transitions/css-3d.md": "e1c3888dd0a2d4b36d25200c1e5ef9038649ae63953865e4b2c4c40fb028d7dd",
+        "references/transitions/css-blur.md": "fd3eef889a517e1dd985ca816f36f1abfb43420a4b664d4fcc453554cdf561f9",
+        "references/transitions/css-cover.md": "ba4e5926791c9e6a0a069e20afc91324acb018903f43b4b3f2866d9654f5b7eb",
+        "references/transitions/css-destruction.md": "7cce7bbd9ebc64176c9ff4fe40ec97273c9c171524d89f853c0651e713949361",
+        "references/transitions/css-dissolve.md": "47c11ca0a715675c2788aa4a162a652b5dc5f1773b058ea93e9907af56a4eb7c",
+        "references/transitions/css-distortion.md": "7140650692926959bd5459ca5c478a9b4f137cc76fb92b9138e3b0d353677c06",
+        "references/transitions/css-grid.md": "c62b17058aa7ba42d34df29436b6b4233e47ff2b72f2c7ce0963c75bdec45144",
+        "references/transitions/css-light.md": "53f0422d3f6dd2584a30501f84e4f09c9b515f605d51ed264a2061567dda15db",
+        "references/transitions/css-mechanical.md": "4fed48fa659a4b215a996beeea619d244e6c893700178b1f969c17f2ee0a8612",
+        "references/transitions/css-other.md": "2156e4fcc3b42cba9e0d9e268944269057fb48ff15fc1983e3ff9386fa2a8cf8",
+        "references/transitions/css-push.md": "d526a9612483472de4d865ae27061c98842a5155973dd0cec37fac4998dc1b97",
+        "references/transitions/css-radial.md": "5d8f20de439e3f2c8d45df11c8acbe31dc1b9342e2d54bbe66b451cf81ca0a1b",
+        "references/transitions/css-scale.md": "3c0cb33d6c844a7265379225f3241d8964afcc908ee757a1ebfb1700a5320ea7"
+      }
+    },
+    {
+      "name": "gsap",
+      "files": {
+        "SKILL.md": "730476ba02cc56c8a59b3e4a897801923f463289cd386bccb56d01833be4441f",
+        "agents/openai.yaml": "f2caa72170ada902c73f013f24d6018a143ddd9afd6dc8ae805f4292d621c35e",
+        "references/effects.md": "e4a3e157c746963d341d7fb9a5a721ff5952b51a52a1d79843a749a8de8b6693",
+        "scripts/extract-audio-data.py": "7709b60d42730fc93a348c205ab565158d240b70051d109fcc844b215d56fa4f"
+      }
+    },
+    {
+      "name": "hyperframes-cli",
+      "files": {
+        "SKILL.md": "253ff75cd896b2290e5247c4ec63fc1341ac14d891fd5fb06ba04e59e49e4ab5",
+        "agents/openai.yaml": "b5af096b2d61abeefd0e545f62666a3c11bfa99f910c4c51a2214a84151ae238"
+      }
+    },
+    {
+      "name": "hyperframes-registry",
+      "files": {
+        "SKILL.md": "0248bfb9968d53ea8f9e4b5f7f5a8eb9e72f21108022580f7eba2fba7e26b234",
+        "agents/openai.yaml": "69962305f52ed1be03af946e787366ccd838ac2af95890e3c86a52a8b979be21",
+        "examples/add-block.md": "0e3353755c4ef55e53570d1266a4a43b2c5aef9bbe41276430e38cfa6580b83a",
+        "examples/add-component.md": "d06992d31eec617a91f5c34630c9274c52dd07898bd24f10a869d0d1cab5af29",
+        "references/demo-html-pattern.md": "dfc50cd33eff2c2be75437786fc3e851ab0085f7d453fb35b3380ecf9a6e9f04",
+        "references/discovery.md": "fdc924e4b9103d66880317e75bdc54e842713460ed64a7fd74d891b4b64097d5",
+        "references/install-locations.md": "83793e7d6aeea9a751755e4bd23ea48182ff9af082287b98a1192343d2571dd1",
+        "references/wiring-blocks.md": "c2045d3f31772d211bb92668264402a5c21d208870fa64398481212a645c9eb9",
+        "references/wiring-components.md": "fbde46726debef9d61286ae54b3b2491e0df51e87416c1b059106bb076a346ce"
+      }
+    },
+    {
+      "name": "website-to-hyperframes",
+      "files": {
+        "SKILL.md": "482afa42349ff391de892565334b17f68f7d52f4f32e5266c05065b574c860ee",
+        "agents/openai.yaml": "abf85ccb34b9cad591eef7541f752443b16757ff825d7d62ccc10dcb35d06b3f",
+        "references/step-1-capture.md": "b9da43ac0f111d2b09e480ce854b7beb4d52d1e41bc61fc378284f9759b783d7",
+        "references/step-2-design.md": "24e39091967de105429460c4f1579ede13f41e6999b59c942434eff401ae6c8a",
+        "references/step-3-script.md": "84c50d1ca4757020dfaf8c6319bed60c137575b68d678442176dfeb0ed941f11",
+        "references/step-4-storyboard.md": "b3ffb11d1d2d838bd14eb08544117c25451f7ecf349250b99ffe6e8d81380fe2",
+        "references/step-5-vo.md": "e9c1f4c05da36f2b9e0bc86b3f8f6460c036f140aab9a6e5c9ca42a21f15dc0f",
+        "references/step-6-build.md": "4b497e94ea9c8b4f8ffe35ad93fcfabe537112ae19c390a5362c784145589b52",
+        "references/step-7-validate.md": "d4ab8d3693454336a714a61fe9e1d864e5974eb4870e37668580bc59c15eabb1",
+        "references/techniques.md": "8485b1d29efda243ac197feb5f60f77b38cc75e4a19dbd56b7b4bf172587e261"
+      }
+    }
+  ]
+}

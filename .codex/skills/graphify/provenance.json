@@ -1,0 +1,16 @@
+{
+  "runtime_version": "0.9.84",
+  "source": "https://github.com/Graphify-Labs/graphify",
+  "installation": "graphify install --platform codex --project",
+  "files": {
+    ".codex/skills/graphify/SKILL.md": "48f636c8b48dbfe91f20a0ef5b92cf9abe069b72afe7c21e410adbaacf15f830",
+    ".codex/skills/graphify/references/add-watch.md": "1e77351815547334c7e030f018dba513b303d397bf73d11fac47df03ace3b3f4",
+    ".codex/skills/graphify/references/exports.md": "ee47fae477f106d8aed38798c58493b5a7f060a0d9d2581ce6132302827bc14b",
+    ".codex/skills/graphify/references/extraction-spec.md": "32d7decad42d58129c6694ea4e4ce1f72a531bc5161827d2095787e9448735e9",
+    ".codex/skills/graphify/references/github-and-merge.md": "e5ebd90c7686f50363ff7a535556bc2f596d4c47ec1e6c8b95e11e36a0dfea2b",
+    ".codex/skills/graphify/references/hooks.md": "b9a4e9f66813c6fc720589f1071d1a03c95756ab7101447e14e57291fe7844e5",
+    ".codex/skills/graphify/references/query.md": "e563ddcb1e155aa230f107e5ef9380bc1249c5cd8241128de7ed8a7bd9c20cf5",
+    ".codex/skills/graphify/references/transcribe.md": "676a1e39aa6d43cdfcc416ec56616e36f7bad74066a82bd33a9485515b9a865c",
+    ".codex/skills/graphify/references/update.md": "fc28570b2dacbc397728c9f10dbc5532c028c1f1a3df67ea0242fccdb61b4af9"
+  }
+}

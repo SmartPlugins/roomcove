@@ -1,0 +1,55 @@
+/* The brief, options and result pages. Shared parts are in room.module.css. */
+.summary { padding: clamp(20px, 5vw, 32px); background: var(--rc-white); border-radius: var(--rc-radius); box-shadow: var(--rc-shadow-card); }
+.summary > p:first-child { font-size: 20px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.summary h2, .option h2 { font-size: 17px; line-height: 24px; letter-spacing: 0; }
+.summary h2 { margin-top: 20px; }
+.summary ul { margin: 6px 0 16px; padding-left: 20px; }
+.flush { margin-top: 0 !important; }
+
+.briefItems { margin: 0; padding: 0; border: 0; }
+.briefItems legend { padding: 0 0 8px; font-weight: 600; }
+.briefItems ul { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 10px; }
+.briefItems li { display: grid; grid-template-columns: 1fr auto 44px; gap: 4px 14px; align-items: center; }
+.briefItems label, .pick { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.briefItems input[type="checkbox"], .changes input, .pick input { flex: none; width: 22px !important; height: 22px; min-height: 0 !important; margin: 0; padding: 0 !important; accent-color: var(--rc-teal); }
+
+.options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 32px; }
+.option { display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 2px solid transparent; border-radius: var(--rc-radius); background: var(--rc-white); box-shadow: var(--rc-shadow-card); }
+.picked { border-color: var(--rc-teal); }
+.pick b { display: block; font-size: 20px; font-weight: 600; line-height: 26px; }
+.pick small, .changes small { display: block; }
+
+.changes { list-style: none; margin: 0; padding: 0; }
+.changes li { border-top: 1px solid var(--line-card); }
+.changes li > * { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding: 12px 0; }
+.changes label { cursor: pointer; }
+.changes b { font-weight: 600; }
+.changes span:nth-last-child(2) { flex: 1; overflow-wrap: anywhere; }
+.changes span:last-child { font-weight: 600; white-space: nowrap; }
+.notes { margin: 0; padding: 14px 16px 14px 32px; border-radius: 12px; background: var(--rc-sand); font-size: 15px; line-height: 22px; overflow-wrap: anywhere; }
+.total, .left { display: flex; justify-content: space-between; gap: 16px; }
+.total { margin-top: auto; padding-top: 14px; border-top: 2px solid var(--rc-ink); font-size: 18px; }
+.left b { white-space: nowrap; }
+.create { margin: 32px 0; }
+.create > p:first-child { font-size: 18px; font-weight: 600; }
+
+.result { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 32px; }
+.result > div > p { margin-top: 12px; text-align: center; }
+/* Sideways drags move the slider; up and down still scrolls the page. */
+.slider { position: relative; width: 100%; margin: 0 auto; overflow: hidden; border-radius: var(--rc-radius); box-shadow: var(--rc-shadow-card); cursor: ew-resize; touch-action: pan-y; user-select: none; }
+.slider img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
+.slider input { position: absolute; inset: 0; width: 100% !important; opacity: 0; pointer-events: none; }
+.slider:has(:focus-visible) { outline: 3px solid var(--rc-teal); outline-offset: 3px; }
+.before, .after { position: absolute; top: 12px; padding: 4px 12px; border-radius: 999px; background: rgba(31, 42, 51, .82); color: var(--rc-white); font-size: 14px; line-height: 20px; }
+.before { left: 12px; }
+.after { right: 12px; }
+.handle { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: var(--rc-white); box-shadow: 0 0 6px rgba(31, 42, 51, .5); }
+.handle::after { content: "↔"; position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--rc-white); color: var(--rc-ink); font-size: 20px; transform: translate(-50%, -50%); box-shadow: var(--rc-shadow-card); }
+
+@media (max-width: 900px) {
+  .options, .result { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .briefItems li { grid-template-columns: 1fr 44px; }
+  .briefItems li > input { grid-column: 1 / 3; }
+}

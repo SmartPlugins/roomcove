@@ -1,0 +1,44 @@
+/* RoomCove design tokens. Import in the site or app stylesheet. */
+:root {
+  /* Core */
+  --rc-ink: #1F2A33;
+  --rc-sand: #F3EDE4;
+  --rc-cream: #F7F0E2;
+  --rc-slate: #6B7780;
+  --rc-white: #FFFFFF;
+
+  /* Accents from the mark */
+  --rc-terracotta: #C9735A;
+  --rc-coral: #E0825F;
+  --rc-teal: #3A6F79;
+  --rc-teal-deep: #2E5560;
+  --rc-amber: #F2A65A;
+
+  /* Gradients */
+  --rc-grad-wall: linear-gradient(135deg, #E0825F 0%, #C0604A 100%);
+  --rc-grad-teal: linear-gradient(135deg, #4C8A94 0%, #2E5560 100%);
+  --rc-grad-sand: linear-gradient(135deg, #F7F0E2 0%, #EADDC4 100%);
+  --rc-grad-hero: radial-gradient(circle at 20% 10%, #FBE7D6 0%, #F3EDE4 45%, #DDE8EA 100%);
+  --rc-grad-cta: linear-gradient(135deg, #E0825F 0%, #C0604A 100%);
+
+  /* Glow and shadow */
+  --rc-glow-amber: 0 0 40px rgba(242, 166, 90, 0.45);
+  --rc-glow-terra: 0 10px 30px rgba(201, 115, 90, 0.35);
+  --rc-shadow-card: 0 4px 18px rgba(31, 42, 51, 0.10);
+
+  /* Type */
+  /* Load the actual brand fonts before rendering; outline text for final logo exports. */
+  --rc-font-wordmark: "Eagle Lake";
+  --rc-font-tagline: "Baumans";
+  --rc-font: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --rc-radius: 18px;
+  --rc-radius-sm: 10px;
+}
+
+body { font-family: var(--rc-font); color: var(--rc-ink); background: var(--rc-sand); }
+.rc-button { background: var(--rc-grad-cta); color: var(--rc-white); border-radius: 999px; padding: 14px 26px; font-weight: 600; box-shadow: var(--rc-glow-terra); border: 0; }
+.rc-card { background: var(--rc-white); border-radius: var(--rc-radius); box-shadow: var(--rc-shadow-card); padding: 24px; }
+.rc-hero { background: var(--rc-grad-hero); }
+.rc-accent-glow { box-shadow: var(--rc-glow-amber); }
+.rc-wordmark { font-family: var(--rc-font-wordmark); font-weight: 400; }
+.rc-tagline { font-family: var(--rc-font-tagline); font-weight: 400; }

@@ -1,0 +1,31 @@
+# Generated brand assets, except the files that committed documents show or link to
+/asset-briefs/outputs/**
+!/asset-briefs/outputs/**/
+!/asset-briefs/outputs/README.md
+!/asset-briefs/outputs/index.html
+!/asset-briefs/outputs/generation-record.md
+!/asset-briefs/outputs/animation/roomcove-brand-reveal.gif
+
+# Temporary tools, private notes and generated graph
+/.tmp/
+/parked/
+/graphify-out/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies and build output
+node_modules/
+dist/
+
+# System files
+.DS_Store
+Thumbs.db

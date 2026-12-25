@@ -1,0 +1,7 @@
+.tabs { display: flex; width: fit-content; margin: 0 auto 16px; padding: 4px; border-radius: 999px; background: var(--line-card); }
+.tabs button { min-width: 92px; min-height: 44px; padding: 10px 20px; border: 0; border-radius: 999px; background: none; color: var(--rc-ink); font: 500 16px/24px var(--font-body); cursor: pointer; transition: background .15s; }
+.tabs button:hover { background: var(--line); }
+.tabs button[aria-selected="true"] { background: var(--rc-ink); color: var(--rc-white); }
+.view { margin: 0 auto; border-radius: var(--rc-radius); }
+/* The same width and proportions as the slider. */
+.photo { display: block; width: 100%; border-radius: var(--rc-radius); box-shadow: var(--rc-shadow-card); }

@@ -1,0 +1,21 @@
+{
+  "status": "Illustrated concept study integrated into local landing page; ready for creative review",
+  "reference": "https://superdesign.dev/library/serene-find-my-dream",
+  "interpretation": "Restrained cinematic pacing adapted to original RoomCove architectural illustration, rather than stock footage",
+  "runtime": { "hyperframes": "0.10.72", "node": "24.6.0", "gsap": "3.14.2", "ffmpeg": "9.1" },
+  "render": { "width": 1600, "height": 900, "seconds": 20, "fps": 24, "quality": "standard", "codec": "H.264", "audio_streams": 0, "background": "intentional opaque sand" },
+  "checks": {
+    "hyperframes_check": "Passed: zero lint, runtime, layout, and motion errors; silent-film warning accepted for decorative website background",
+    "typescript": "Passed: npx tsc --noEmit in web",
+    "eslint": "Passed: npm run lint in web",
+    "visual_review": "Reviewed decoded 14-second frame and live desktop 1440x900 / mobile 390x844 screenshots; corrected absolute SVG coordinates after first review",
+    "browser": "No page errors; pause works; mobile has no horizontal overflow; reduced motion removes video and controls",
+    "animation_map": "Attempted; unavailable because project-local helper cannot resolve @hyperframes/producer. Full CLI motion check passed instead."
+  },
+  "limitations": [
+    "Illustrated motion study, not a photorealistic camera journey",
+    "Mobile uses a center crop focused on the bedroom",
+    "No byte-identical repeat-render verification performed",
+    "Hyperframes init also refreshed global Hyperframes skills through its default scaffold behavior; project-local skills remain authoritative"
+  ]
+}

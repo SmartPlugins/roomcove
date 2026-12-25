@@ -1,0 +1,21 @@
+{
+  "concept": "A spark of possibility",
+  "duration_seconds": 20,
+  "size": [
+    1600,
+    900
+  ],
+  "audio": false,
+  "artwork": "Original procedural SVG; no generated or stock media",
+  "palette_source": "DESIGN.md",
+  "beats": {
+    "living": 2,
+    "bedroom": 6.8,
+    "work": 11.6,
+    "return": 17
+  },
+  "outputs": {
+    "index.html": "24642b7112dee2dbb15f1e261f76db2b7cf280dcc38b0294e6092c764002fbae",
+    "poster.svg": "4dd3dd91e70fb3a72b2944d1ca9dd7199ec68492d9fccf25674fb7c3c9b63593"
+  }
+}

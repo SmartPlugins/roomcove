@@ -1,0 +1,266 @@
+{
+  "name": "roomcove-image-generation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "room-image",
+        "responseMode": "responseNode",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "id": "5ed74ae2-bd52-4f48-9a77-ab1b7b7d8d92",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -448,
+        -48
+      ],
+      "webhookId": "22faaa17-704d-450c-9ff8-231846b00c21",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "sXgG8AZMXbiX7M0N",
+          "name": "RoomCove:X-Webhook-Secret"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "s2",
+              "name": "imageModel",
+              "value": "gemini-2.5-flash-image",
+              "type": "string"
+            },
+            {
+              "id": "s3",
+              "name": "dailyLimit",
+              "value": 30,
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "5e8e7d23-bfb7-46ee-b984-681e79ee5cc7",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -224,
+        -48
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const imageType = (photo) => {\n  const head = Buffer.from(photo.slice(0, 24), 'base64');\n  const hex = head.toString('hex');\n  const ascii = (start, end) => head.toString('ascii', start, end);\n  if (hex.startsWith('ffd8ff')) return 'image/jpeg';\n  if (hex.startsWith('89504e47')) return 'image/png';\n  if (ascii(0, 4) === 'RIFF' && ascii(8, 12) === 'WEBP') return 'image/webp';\n  if (ascii(4, 8) === 'ftyp') {\n    const brand = ascii(8, 12);\n    if (['heic', 'heix', 'hevc', 'hevx'].includes(brand)) return 'image/heic';\n    if (['mif1', 'msf1'].includes(brand)) return 'image/heif';\n  }\n  return null;\n};\nconst body = $input.first().json.body ?? {};\nconst mimeType = typeof body.photo === 'string' ? imageType(body.photo) : null;\nif (!mimeType) {\n  return [{ json: { error: 'invalid_request', status: 400, message: 'Send a JPEG, PNG, WebP, HEIC or HEIF photo.' } }];\n}\nif (typeof body.instruction !== 'string') {\n  return [{ json: { error: 'invalid_request', status: 400, message: 'Send the instruction.' } }];\n}\nreturn [{ json: { photo: body.photo, mimeType, width: body.width, height: body.height, instruction: body.instruction, seed: body.seed, brief: body.brief ?? null } }];\n"
+      },
+      "id": "932547b7-0eaf-4493-b4f3-1973102b9ec8",
+      "name": "Check Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        -48
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "if ($input.first().json.error) {\n  return $input.all();\n}\nconst staticData = $getWorkflowStaticData('global');\nconst today = new Date().toISOString().slice(0, 10);\nif (staticData.day !== today) {\n  staticData.day = today;\n  staticData.count = 0;\n}\nconst limit = Number($('Settings').first().json.dailyLimit);\nif (!(staticData.count < limit)) {\n  return [{ json: { error: 'rate_limited', status: 429, message: 'The daily limit for room images has been reached. Please try again tomorrow.' } }];\n}\nstaticData.count += 1;\nreturn $input.all();"
+      },
+      "id": "c3000000-0001-4000-8000-000000000001",
+      "name": "Rate Limit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        -48
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.error !== undefined }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d4000000-0001-4000-8000-000000000001",
+      "name": "Is Error",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        -48
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://generativelanguage.googleapis.com/v1beta/models/' + $('Settings').first().json.imageModel + ':generateContent' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ contents: [{ parts: [{ text: $json.instruction }, { inlineData: { mimeType: $json.mimeType, data: $json.photo } }] }], generationConfig: { responseModalities: ['TEXT', 'IMAGE'] } }) }}",
+        "options": {
+          "timeout": 230000
+        }
+      },
+      "id": "61ef9dfc-aaa9-4239-8d57-703bfb6e2927",
+      "name": "Image Model",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        672,
+        -48
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UEl3QJE0LOURDpIn",
+          "name": "RoomCove:X-Google-API-Key"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const reply = $input.first().json;\nconst modelError = { error: 'model_error', status: 502, message: 'The image could not be generated. Please try again in a moment.' };\nif (reply.error) {\n  return [{ json: modelError }];\n}\nconst parts = reply.candidates?.[0]?.content?.parts ?? [];\nconst image = parts.find((part) => part.inlineData)?.inlineData?.data ?? null;\nif (!image) {\n  return [{ json: modelError }];\n}\nreturn [{ json: { image, model: $('Settings').first().json.imageModel, seed: $('Check Request').first().json.seed ?? null, costUsd: null, status: 200 } }];"
+      },
+      "id": "ea3d40bd-eae9-42b9-9981-4f2e28bcce32",
+      "name": "Map Reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        -48
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": "={{ $json.status ?? 200 }}"
+        }
+      },
+      "id": "34e63b12-3bc7-47b6-939f-5459a9056f5d",
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1120,
+        -48
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Check Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Request": {
+      "main": [
+        [
+          {
+            "node": "Rate Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rate Limit": {
+      "main": [
+        [
+          {
+            "node": "Is Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Error": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Image Model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Image Model": {
+      "main": [
+        [
+          {
+            "node": "Map Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map Reply": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" role="img" aria-label="RoomCove">
+  <defs>
+    <linearGradient id="cove" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A4F5A"/><stop offset="1" stop-color="#1F2A33"/></linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFE3B8" stop-opacity="0.9"/><stop offset="1" stop-color="#FFE3B8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g transform="translate(140,30) scale(0.9)">
+    <polygon points="120,20 205,68 205,172 120,220 35,172 35,68" fill="#F3EDE4"/>
+    <polygon points="35,68 120,116 120,220 35,172" fill="#C9735A"/>
+    <polygon points="120,116 205,68 205,172 120,220" fill="#3A6F79"/>
+    <polygon points="120,116 205,172 120,220 35,172" fill="#F7F0E2"/>
+    <path d="M96 150 V98 Q96 66 120 66 Q144 66 144 98 V150 Z" fill="url(#cove)"/>
+    <circle cx="120" cy="104" r="30" fill="url(#glow)"/>
+    <path d="M120 84 Q123 102 138 105 Q123 108 120 126 Q117 108 102 105 Q117 102 120 84 Z" fill="#F2A65A"/>
+  </g>
+  <!-- Load Eagle Lake before rendering; outline approved text for distributed assets. -->
+  <text x="260" y="268" text-anchor="middle" font-family="Eagle Lake" font-size="56" font-weight="400" fill="#1F2A33">RoomCove</text>
+</svg>
