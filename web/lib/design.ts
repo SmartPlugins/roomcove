@@ -14,8 +14,8 @@ export type Design = {
 
 export type Choice = { optionId: OptionId; /** Ranks of the items the visitor kept ticked. */ kept: number[] };
 
-/** Saved with each image, so a result can be traced and compared. */
-export type Redesign = Choice & { model: string; seed: number | null; instruction: string; costUsd: number | null; createdAt: string };
+/** Saved with each image, so a result can be traced and compared. seconds is missing on results saved before it was recorded. */
+export type Redesign = Choice & { model: string; seed: number | null; instruction: string; costUsd: number | null; seconds?: number; createdAt: string };
 
 export const OPTION_NAMES: Record<OptionId, string> = { quick: "Quick refresh", balanced: "Balanced", full: "Full budget" };
 

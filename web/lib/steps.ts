@@ -66,8 +66,10 @@ export async function makeRedesign(room: Room, input: unknown, context: StepCont
   return paidStep(room, "image", context, async () => {
     const instruction = buildEditInstruction(design.brief, chosen.option);
     const photo = await photoOf(room, store);
+    const started = Date.now();
     const { bytes, model, seed, costUsd } = await ai.editor.edit({ photo, ...room.photo, instruction, brief: design.brief, seed: Math.floor(Math.random() * 2 ** 31) });
-    const redesign = { ...chosen.choice, model, seed, instruction, costUsd, createdAt: new Date().toISOString() };
+    const seconds = Math.round((Date.now() - started) / 100) / 10;
+    const redesign = { ...chosen.choice, model, seed, instruction, costUsd, seconds, createdAt: new Date().toISOString() };
     return store.saveDesign(room.id, room.revision, { ...design, redesign }, bytes);
   });
 }

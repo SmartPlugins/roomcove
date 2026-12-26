@@ -6,7 +6,8 @@ import { randomBytes } from "node:crypto";
 import { createBflEditor } from "./ai/bfl.ts";
 import { bflKey, oneMinKey } from "./ai/keys.ts";
 import { createN8nEditor, n8nSettings } from "./ai/n8n.ts";
-import { createOneMinEditor, createOneMinReader, createOneMinWriter } from "./ai/one-min.ts";
+import { createN8nBriefReader, n8nBriefSettings } from "./ai/n8n-brief.ts";
+import { createOneMinEditor, createOneMinWriter } from "./ai/one-min.ts";
 import { createSampleProviders, sampleModeIsOn } from "./ai/sample.ts";
 import { failure } from "./room-request.ts";
 import type { Room } from "./room.ts";
@@ -40,11 +41,14 @@ function getProviders(): Providers | null {
   if (sampleMode()) return { sample: true, ...createSampleProviders() };
   const oneMin = oneMinKey();
   if (!oneMin) return null;
+  // The brief comes from the n8n brief workflow, which holds the brief rules. Without its address, redesigns stay off.
+  const brief = n8nBriefSettings(process.env);
+  if (!brief) return null;
   const n8n = n8nSettings(process.env);
-  // When an n8n webhook is set, the image step goes through it. The brief and options still use 1min.AI.
+  // When an n8n webhook is set, the image step goes through it. The options still use 1min.AI.
   const editor = n8n ? createN8nEditor(n8n) : imageEditor(oneMin);
   if (!editor) return null;
-  return { sample: false, reader: createOneMinReader(oneMin), writer: createOneMinWriter(oneMin), editor };
+  return { sample: false, reader: createN8nBriefReader(brief), writer: createOneMinWriter(oneMin), editor };
 }
 
 function imageEditor(oneMin: string): ImageEditor | null {

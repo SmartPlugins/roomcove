@@ -124,7 +124,7 @@ export function ShowRoomCarousel({ rooms }: { rooms: RoomCard[] }) {
         {rooms.map(({ id, title, summary, before, after }, index) => {
           const slot = slotOf(index);
           const front = slot === 0;
-          const place = { "--slot": Math.min(slot, 2), "--layer": count - slot, "--wait": falling.cards.length > 0 ? `${0.2 + slot * 0.1}s` : "0s" } as CSSProperties;
+          const place = { "--slot": Math.min(slot, 4), "--layer": count - slot, "--wait": falling.cards.length > 0 ? `${0.2 + slot * 0.1}s` : "0s" } as CSSProperties;
           const fall = falling.cards.includes(index) && `${styles.falling} ${falling.forward ? styles.over : ""}`;
           return (
             <li key={id} className={`${styles.card} ${fall || ""}`} style={place} aria-hidden={!front} data-moving={front && moving}>

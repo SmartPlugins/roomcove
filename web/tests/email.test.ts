@@ -54,7 +54,10 @@ test("the payload has both pictures and leaves the brief out unless asked for", 
     ],
   );
   assert.equal(payload.brief, null);
-  assert.deepEqual(payload.option, { name: "Quick refresh", summary: "Fresh paint" });
+  assert.equal(payload.option?.name, "Quick refresh");
+  assert.equal(payload.option?.summary, "Fresh paint");
+  assert.ok(Array.isArray(payload.option?.changes) && payload.option.changes.length > 0, "the changes are listed");
+  assert.equal(typeof payload.option?.total, "string", "the total is shown");
 
   const withBrief = emailPayload(room, { ...request, includeBrief: true }, pictures);
   assert.deepEqual(withBrief.brief, room.design?.brief);

@@ -1,4 +1,11 @@
-.tabs { display: flex; width: fit-content; margin: 0 auto 16px; padding: 4px; border-radius: 999px; background: var(--line-card); }
+.controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-bottom: 16px; }
+.size { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 2px solid var(--rc-ink); border-radius: 999px; background: var(--rc-white); color: var(--rc-ink); cursor: pointer; }
+/* Enlarged: the picture covers the screen, dimmed behind it. Escape or Shrink closes it. */
+.expanded { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 120px 24px 24px; background: rgb(31 42 51 / 90%); overflow: auto; }
+.expanded .size { border-color: var(--rc-white); background: var(--rc-ink); color: var(--rc-white); }
+.expanded .view { width: 100%; }
+.size:hover { background: var(--line); }
+.tabs { display: flex; width: fit-content; margin: 0; padding: 4px; border-radius: 999px; background: var(--line-card); }
 .tabs button { min-width: 92px; min-height: 44px; padding: 10px 20px; border: 0; border-radius: 999px; background: none; color: var(--rc-ink); font: 500 16px/24px var(--font-body); cursor: pointer; transition: background .15s; }
 .tabs button:hover { background: var(--line); }
 .tabs button[aria-selected="true"] { background: var(--rc-ink); color: var(--rc-white); }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AboutBackdrop } from "@/components/AboutBackdrop";
 import { BrandMotion } from "@/components/BrandMotion";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -14,10 +13,9 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className={styles.page}>
-      <SiteHeader animateLogo={false} />
+      <SiteHeader />
       <main id="main-content" tabIndex={-1}>
         <section className={styles.hero} aria-labelledby="about-title">
-          <AboutBackdrop />
           <div className={styles.heroContent}>
             <div className={styles.introduction}>
               <p className={styles.eyebrow}>About RoomCove</p>

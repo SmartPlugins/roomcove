@@ -2,8 +2,11 @@
 // payload; an n8n webhook sends the email. The contract is in docs/tech/n8n-image-automation.md.
 
 import { applyChoice, OPTION_NAMES, type Design } from "./design.ts";
+import { formatCents, toCents } from "./money.ts";
+import { totalCents } from "./plan.ts";
 import { secureWebhookUrl } from "./ai/n8n.ts";
 import { isRecord, type FieldErrors, type Room } from "./room.ts";
+import type { PlannedOption } from "./plan.ts";
 
 export const NAME_LIMIT = 80;
 const EMAIL_LIMIT = 254;
@@ -45,9 +48,17 @@ export function emailPayload(room: Room, request: EmailRequest, pictures: { befo
     to: { name: request.name, email: request.email },
     subject: "Your RoomCove room design",
     images: [picture("before.jpg", pictures.before), picture("after.jpg", pictures.after)],
-    option: chosen ? { name: OPTION_NAMES[chosen.option.id], summary: chosen.option.summary } : null,
+    option: chosen ? emailOption(chosen.option, design) : null,
     brief: request.includeBrief ? (design?.brief ?? null) : null,
   };
+}
+
+/** The chosen option as the email shows it: its name, summary, each change with its price, and the total. */
+function emailOption(option: PlannedOption, design: Design | undefined) {
+  const names = Object.fromEntries((design?.brief?.room?.items ?? []).map((item) => [item.id, item.name]));
+  const items = option.items.map(({ title, reason, cost_usd }) => ({ title, reason, price: formatCents(toCents(cost_usd)) }));
+  const moves = option.moves.map(({ item_id, to, reason }) => ({ title: `Move the ${names[item_id] ?? "item"} ${to}`, reason, price: "Free" }));
+  return { name: OPTION_NAMES[option.id], summary: option.summary, changes: [...items, ...moves], total: formatCents(totalCents(option.items)) };
 }
 
 function picture(name: string, bytes: Uint8Array) {

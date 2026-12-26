@@ -12,7 +12,8 @@
     "assets:check": "node scripts/sync-brand-assets.mjs --check",
     "test": "node --test \"tests/*.test.ts\"",
     "compare": "node --env-file-if-exists=.env.local scripts/compare-images.mjs",
-    "show-room-image": "node scripts/show-room-image.mjs"
+    "show-room-image": "node scripts/show-room-image.mjs",
+    "show-room-reply": "node scripts/show-room-reply.mjs"
   },
   "dependencies": {
     "heic-to": "^1.6.7",

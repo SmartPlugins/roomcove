@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { BeforeAfter } from "@/components/BeforeAfter";
+import { ExampleViewer } from "@/components/ExampleViewer";
 import { Changes } from "@/components/Changes";
 import { BrandIllustration } from "@/components/BrandIllustration";
 import { EmailForm } from "@/components/EmailForm";
@@ -13,6 +13,7 @@ import { applyChoice, OPTION_NAMES } from "@/lib/design";
 import { formatCents, toCents } from "@/lib/money";
 import { totalCents } from "@/lib/plan";
 import { findDesign } from "../find-design";
+import { SHOWROOM_SHOW_TECHPANEL } from "@/lib/show-room";
 
 export default async function ResultPage({ params }: PageProps<"/room/[id]/result">) {
   const room = await findDesign(params);
@@ -28,7 +29,7 @@ export default async function ResultPage({ params }: PageProps<"/room/[id]/resul
     <RoomPage wide step={4} title="Your room, reimagined" intro={`${OPTION_NAMES[option.id]}: ${option.summary}`} sample={sample && SAMPLE_RESULT}>
       <div className={design.result}>
         <div>
-          <BeforeAfter before={`/room/${room.id}/photo?v=${version}`} after={`/room/${room.id}/redesign?v=${version}`} {...room.photo} />
+          <ExampleViewer title="Your room" before={`/room/${room.id}/photo?v=${version}`} after={`/room/${room.id}/redesign?v=${version}`} width={room.photo.width} height={room.photo.height} beforeAlt="Your room now" afterAlt="Your room redesigned" />
           <p className={styles.hint}>This image is an impression, not a drawing to scale.</p>
         </div>
         <section className={design.option} aria-labelledby="changes">
@@ -62,6 +63,15 @@ export default async function ResultPage({ params }: PageProps<"/room/[id]/resul
         </StepButton>
         <p className={styles.hint}>Try again makes a new image of the same changes. It counts as one of today&apos;s redesigns.</p>
       </div>
+      {SHOWROOM_SHOW_TECHPANEL && (
+        <section className={design.option} aria-labelledby="brief">
+          <h2 id="brief">The brief</h2>
+          <p className={styles.hint}>The brief we received, the input to the image generator. Shown only when SHOWROOM_SHOW_TECHPANEL=on is set in the environment.</p>
+          <div role="region" aria-labelledby="brief" tabIndex={0} style={{ whiteSpace: "pre-wrap", fontSize: 13, lineHeight: "19px" }}>
+            {JSON.stringify(brief, null, 2)}
+          </div>
+        </section>
+      )}
     </RoomPage>
   );
 }

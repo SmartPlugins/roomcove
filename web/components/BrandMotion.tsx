@@ -3,13 +3,12 @@
 import Image from "next/image";
 import { MotionButton } from "./MotionButton";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { hasFastConnection, type ConnectionHint } from "@/lib/motion";
+import { useMotionPreference } from "./useMotionPreference";
 
 const HERO_FINISHED = "roomcove:brand-reveal-finished";
 const seen = new Set<string>();
 type Variant = "hero" | "header" | "about";
 type Playback = "idle" | "loading" | "playing" | "paused" | "ended" | "failed";
-type Connection = EventTarget & ConnectionHint;
 
 function hasPlayed(key: string) {
   try { return seen.has(key) || sessionStorage.getItem(key) === "played"; }
@@ -19,31 +18,6 @@ function hasPlayed(key: string) {
 function remember(key: string) {
   seen.add(key);
   try { sessionStorage.setItem(key, "played"); } catch { /* In-memory fallback. */ }
-}
-
-function useMotionPreference(variant: Variant) {
-  const [preference, setPreference] = useState({ allowed: false, automatic: false });
-  useEffect(() => {
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const desktop = matchMedia("(min-width: 1201px)");
-    const connection = (navigator as Navigator & { connection?: Connection }).connection;
-    const update = () => {
-      const allowed = !reduced.matches && (variant !== "header" || desktop.matches) &&
-        Boolean(document.createElement("video").canPlayType('video/webm; codecs="vp9"'));
-      const saving = connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType ?? "");
-      setPreference({ allowed, automatic: allowed && !saving && (variant !== "about" || hasFastConnection(connection)) });
-    };
-    update();
-    reduced.addEventListener("change", update);
-    desktop.addEventListener("change", update);
-    connection?.addEventListener("change", update);
-    return () => {
-      reduced.removeEventListener("change", update);
-      desktop.removeEventListener("change", update);
-      connection?.removeEventListener("change", update);
-    };
-  }, [variant]);
-  return preference;
 }
 
 /** Enhances an always-present static identity with optional video playback. */

@@ -49,3 +49,13 @@ Output folder: `asset-briefs/outputs/animation/`.
 ## Acceptance
 
 All seven beats present in order; readable outlines at the beginning; no initial tagline; recognizable spark emergence and shake; all 27 characters released then correctly arranged; no missing surfaces; smooth architectural color reveal; final Eagle Lake/Baumans lettering and gradients match the static target. Check frame counts, final-frame RGBA equality for the lossless master, 75-frame still hold, alpha on light/dark surfaces, and a nonjarring GIF reset. A failed alpha export must not be labeled transparent.
+
+## Current web derivative: pacing and outline revision
+
+The user requested shorter perceived pauses around spark emergence and letter spill, and slightly thicker initial room/wordmark outlines until color begins. `tools/build_reveal_v2.py` exports this revision to `outputs/animation/heart-loop-v2/`; the original master and `heart-loop-v1` remain available.
+
+- Spark emergence starts at 0.85 seconds; release/spin starts near 2.1 seconds. Gentle deterministic seeking keeps scattered glyphs moving before organization. Color begins at 5.9 seconds and the exact static lockup resolves at 10.5 seconds.
+- Room outline stroke increases from 2.4 to 3.2 source pixels; wordmark outline stroke increases from 13 to 18 source units. Original colored typography and geometry remain unchanged.
+- Duration stays 13 seconds / 390 frames at 30 fps. The existing two finite i/heart turns after resolve remain, targeting the i in Live (sentence index 24). This derivative retains the user's earlier replacement of the master's final still hold.
+- GIF uses a shared palette and 25 fps / 40 ms sampling. Its binary-alpha version shows the emerging spark through scale growth at full coverage; WebM keeps smooth opacity. Measured early stored holds are at most 280 ms, and every stored frame during letter spill/organization before color is 40 ms.
+- Decoded WebM alpha, all 27 glyphs, exact lossless resolve/final pixels, and GIF duration were checked. The package manifest and `qa/checks.json` record the checks. Web asset sync selects this WebM; GIF remains a portable review/presentation derivative.

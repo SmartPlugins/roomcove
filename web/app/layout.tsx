@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { SiteBackground } from "@/components/SiteBackground";
 
 // A smaller copy of brand/fonts/inter: Latin and Latin Extended, weights 400 to 600.
 const inter = localFont({
@@ -33,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${baumans.variable}`}
       data-scroll-behavior="smooth"
     >
-      <body>{children}</body>
+      <body><SiteBackground />{children}</body>
     </html>
   );
 }

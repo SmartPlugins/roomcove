@@ -10,8 +10,8 @@ const check = process.argv.includes("--check");
 const selections = [
   ["logo.horizontal", "logo-variations/roomcove-logo-horizontal.svg", "public/brand/roomcove-logo-horizontal.svg"],
   ["logo.horizontalTagline", "logo-variations/roomcove-logo-horizontal-tagline.svg", "public/brand/roomcove-logo-horizontal-tagline.svg"],
-  ["motion.brandReveal", "animation/heart-loop-v1/roomcove-brand-reveal-heart-loop.webm", "public/brand/roomcove-brand-reveal-heart-loop.webm"],
-  ["motion.poster", "animation/heart-loop-v1/poster.png", "public/brand/roomcove-brand-poster.png"],
+  ["motion.brandReveal", "animation/heart-loop-v2/roomcove-brand-reveal-heart-loop.webm", "public/brand/roomcove-brand-reveal-heart-loop.webm"],
+  ["motion.poster", "animation/heart-loop-v2/poster.png", "public/brand/roomcove-brand-poster.png"],
   ["motion.headerHeart", "animation/header-heart-v1/roomcove-header-heart.webm", "public/brand/roomcove-header-heart.webm"],
   ["hero.desktop", "hero/roomcove-hero-desktop.webp", "public/brand/roomcove-hero-desktop.webp"],
   ["hero.mobile", "hero/roomcove-hero-mobile.webp", "public/brand/roomcove-hero-mobile.webp"],

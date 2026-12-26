@@ -1,6 +1,8 @@
 // The rooms in the Show Room. To add one, add an entry here and make its
 // images with `npm run show-room-image` (see README.md).
 
+import type { RoomBrief } from "./ai/types.ts";
+
 export type ShowRoomResult = {
   /** The AI model that made the image, as visitors should read it. */
   model: string;
@@ -33,9 +35,14 @@ export type ShowRoomExample = {
   budgetUsd?: number;
   /** Exactly the text that was sent to the AI to make the result. */
   instruction: string;
+  /** The brief from the brief step, the input to the image generator. Shown on the page for the build. */
+  brief?: RoomBrief;
   /** Only for a real image made by AI from this instruction, once checked. Never a sample. */
   result: ShowRoomResult;
 };
+
+/** Shows the technical panel (the brief) on the example pages and the Room Studio result page, for the build only. On when SHOWROOM_SHOW_TECHPANEL is set to on or true in the environment (for example in .env.local). */
+export const SHOWROOM_SHOW_TECHPANEL = ["on", "true"].includes(process.env.SHOWROOM_SHOW_TECHPANEL ?? "");
 
 export const SHOW_ROOM: ShowRoomExample[] = [
   {
@@ -49,34 +56,33 @@ export const SHOW_ROOM: ShowRoomExample[] = [
     words: "Finish this kitchen. Paint the walls a warm white, and add teal cabinet doors, a pale stone worktop with a sink, and a hood over the duct.",
     instruction: `Edit image 1, a photo of a real kitchen. The result is a photo of the same room, taken from the same spot with the same lens, framing and daylight.
 
-Keep in exactly the same position, size and shape as in image 1: the walls, ceiling, floor area, the wide grey-framed window in the back wall, the open doorway to the hall in the left wall, the L-shaped run of base cabinets along the back and right walls, with the same number and width of openings and the worktop height and the sink cut-out below the window. Only the surfaces named below get a new finish.
+Keep in exactly the same position, size and shape as in image 1: the walls, ceiling, floor area, the wide grey-framed window in the back wall, the open doorway to the hall in the left wall, the L-shaped run of base cabinets along the back and right walls, with the same number and width of openings, the worktop height and the sink cut-out below the window and the bare ceiling with its hanging wires. Only the surfaces named below get a new finish.
 
 Make these changes:
 1. The bare plaster walls: finished smooth and painted warm white (#F3EDE4), with every wall, corner and opening on the same line as before and plain white covers on the open sockets.
-2. Cabinet doors: flat fronts in muted teal (#3A6F79) with slim brass handles, one for each existing opening, placed on the existing base cabinet frames.
+2. Cabinet doors: flat fronts in muted teal (#3A6F79) with one slim brass handle each, covering every existing opening, including the one below the sink, placed on the existing base cabinet frames.
 3. Worktop: pale stone (#E4DDD2), the same shape and height as the existing one, with a sink and brass tap, placed on top of the existing base cabinets, with the sink in the cut-out below the window.
 4. Cooker hood: plain white, about as wide as two cabinet doors, placed on the right wall where the metal duct comes down, covering the duct.
 
 Overall feel: warm, in the room's current style. New pieces match the room's existing grey window frame and pale concrete floor.
 
-Everything not listed looks the same as in image 1. New furniture is realistic in size, rests on the floor, and has shadows that match the daylight from the back window.`,
+Apart from the changes above, everything looks the same as in image 1. The ceiling keeps its finish, visible wires and pipes stay, and the room has the same number of switches, sockets, lights, doors and drawers. New furniture has the stated size, colour and position, is realistic in size, rests on the floor, and has shadows that match the daylight from the back window.`,
     result: {
       model: "Nano Banana 3",
-      alt: "The same kitchen with warm white walls, teal cabinets, a pale stone worktop with a brass tap, and a white hood",
+      alt: "The same kitchen with warm white walls, teal cabinets with brass handles, a pale stone worktop with a sink and brass tap, and a white unit on the right wall",
       changed: [
-        "Walls finished smooth and painted warm white",
-        "Teal doors with brass handles on the cabinets",
+        "Walls painted warm white",
+        "Teal cabinet doors with brass handles",
         "A pale stone worktop with a sink and brass tap",
-        "A white cooker hood in place of the duct",
+        "A white unit on the right wall in place of the duct",
       ],
       stayed: [
         "The window and the doorway",
         "The cabinet layout",
-        "The concrete floor",
+        "The concrete floor and the ceiling with its hanging wire",
       ],
       issues: [
-        "It added a light switch by the doorway and a stack of drawers",
-        "It painted the ceiling and removed the loose ceiling wires",
+        "The white unit reaches up toward the ceiling, which is taller than a cooker hood",
       ],
       checkedOn: "2026-12-25",
     },
@@ -160,6 +166,90 @@ Everything not listed looks the same as in image 1. New furniture is realistic i
       ],
       issues: [],
       checkedOn: "2026-12-25",
+    },
+  },
+  {
+    id: "media-room",
+    title: "Media room",
+    summary: "Add theatre seating, a projector and a wine cabinet, and darken the screen wall.",
+    published: false,
+    width: 1280,
+    height: 720,
+    alt: "Empty concrete room with black-framed windows, now a media room with three reclining seats facing a screen",
+    words: "This will be a media room with a projector and sound system. Darken the screen wall, and add a wine cabinet with storage and theatre seating.",
+    instruction: `Edit image 1, a photo of a real media room. The result is a photo of the same room, taken from the same spot with the same lens, framing and daylight.
+
+Keep exactly as in image 1: the walls, ceiling, floor area and the windows, doors and built-in fixtures.
+
+Make these changes:
+1. Theatre seating: two or three reclining dark fabric seats in a row, placed facing the screen, on the floor.
+2. Projector and sound system: ceiling projector and slim speakers on the side walls, placed on the ceiling and side walls facing the seating.
+3. Wine cabinet and storage: dark wood cabinet with wine racks and closed doors, placed against a wall beside the screen.
+4. Darker screen wall: deep charcoal paint on the wall with the screen, placed behind the seating.
+
+Overall feel: cosy, in a modern style. New pieces match the room's existing dark, cosy tones, dark wood and soft fabric.
+
+Apart from the changes above, everything looks the same as in image 1. The ceiling keeps its finish, visible wires and pipes stay, and the room has the same number of switches, sockets, lights, doors and drawers. New furniture has the stated size, colour and position, is realistic in size, rests on the floor, and has shadows that match the low, warm light.`,
+    result: {
+      model: "Nano Banana 3",
+      alt: "The same room with three reclining seats facing a large screen on a charcoal wall, a ceiling projector and a wine cabinet",
+      changed: [
+        "Three reclining seats facing the screen",
+        "A large screen on a charcoal wall with a ceiling projector",
+        "A walnut wine cabinet with racks",
+        "Small speakers on the side walls",
+      ],
+      stayed: [
+        "The black-framed windows and doors",
+        "The exposed beams and concrete floor",
+        "The built-in shelves on the right",
+      ],
+      issues: [
+        "The charcoal covers more of the back wall than we asked for",
+        "The speakers are small",
+      ],
+      checkedOn: "2026-12-26",
+    },
+  },
+  {
+    id: "blush-living-room",
+    title: "Blush living room",
+    summary: "Paint the walls blush pink, and add a sand rug, orange cushions and a floor lamp.",
+    published: false,
+    width: 1280,
+    height: 714,
+    alt: "Light living room with a grey sofa, a round oak table and a floor lamp, now with blush pink walls and a sand rug",
+    words: "Paint the walls a soft blush pink, and add a sand-coloured rug, terracotta cushions on the sofa and a slim brass floor lamp.",
+    instruction: `Edit image 1, a photo of a real living room. The result is a photo of the same room, taken from the same spot with the same lens, framing and daylight.
+
+Keep exactly as in image 1: the walls, ceiling, floor area and the windows, doors and built-in fixtures.
+
+Make these changes:
+1. Wall paint: soft blush pink (#E8C9BC) on the main walls, placed on all walls, keeping the windows, doors and built-in fixtures.
+2. Flat-weave wool rug: warm sand (#D9C4A3), placed on the floor in the centre of the room.
+3. Slim brass floor lamp: cream shade, about shoulder height, placed in an empty corner.
+4. Two cushions: terracotta fabric (#C9735A), placed on the main seat.
+
+Overall feel: warm, in the room's current style. New pieces match the room's existing light, airy tones, light oak and soft fabric.
+
+Apart from the changes above, everything looks the same as in image 1. The ceiling keeps its finish, visible wires and pipes stay, and the room has the same number of switches, sockets, lights, doors and drawers. New furniture has the stated size, colour and position, is realistic in size, rests on the floor, and has shadows that match the bright daylight.`,
+    result: {
+      model: "Nano Banana 3",
+      alt: "The same living room with blush pink walls, a sand rug, orange cushions on the grey sofa and a floor lamp",
+      changed: [
+        "Walls painted soft blush pink",
+        "A sand-coloured flat-weave rug",
+        "Terracotta cushions on the sofa",
+        "A slim brass floor lamp in the corner",
+      ],
+      stayed: [
+        "The layout, windows and shelving",
+        "The ceiling light fitting and wires",
+      ],
+      issues: [
+        "The pink is strong on the right-hand wall, so it may be too bold",
+      ],
+      checkedOn: "2026-12-26",
     },
   },
 ];

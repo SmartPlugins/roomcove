@@ -3,10 +3,12 @@
 .note, .caption { margin-top: 16px; text-align: center; font-size: 14px; line-height: 21px; color: var(--text-soft); }
 
 .back { display: inline-block; margin-bottom: 4px; line-height: 44px; font-weight: 500; text-underline-offset: 4px; }
-.example { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; align-items: start; margin-top: 24px; }
-/* The image stays in view while the text beside it scrolls. */
-.view { position: sticky; top: 24px; }
-.details { display: grid; gap: 20px; }
+.sections { display: grid; gap: 16px; margin-top: 8px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+.single { display: grid; }
+/* The global section padding is for the home page; here the sections are spaced by .sections. */
+.view { min-width: 0; padding: 0; }
+.view .caption { margin-top: 8px; }
 .card { padding: clamp(20px, 3vw, 28px); background: var(--rc-white); border-radius: var(--rc-radius); box-shadow: var(--rc-shadow-card); }
 .card h2 { max-width: none; font-size: 20px; line-height: 1.3; letter-spacing: 0; }
 .source { font-size: 14px; line-height: 21px; color: var(--text-soft); }
@@ -15,6 +17,7 @@
 /* A shadow shows at the top or bottom edge while there is more text that way. */
 .instruction { max-height: 340px; margin-top: 14px; padding: 16px; overflow-y: auto; border-radius: 12px; background: linear-gradient(var(--rc-sand) 40%, transparent) top / 100% 56px local, linear-gradient(transparent, var(--rc-sand) 60%) bottom / 100% 56px local, linear-gradient(rgba(31, 42, 51, .28), transparent) top / 100% 20px, linear-gradient(transparent, rgba(31, 42, 51, .28)) bottom / 100% 20px, var(--rc-sand); background-repeat: no-repeat; font-size: 15px; line-height: 23px; white-space: pre-line; overflow-wrap: anywhere; }
 .outcome { font-size: 15px; line-height: 23px; }
+.brief { white-space: pre-wrap; font-size: 13px; line-height: 19px; }
 .outcome h3 { margin: 14px 0 4px; font-size: 15px; }
 .outcome ul { margin: 0; padding-left: 20px; }
 
@@ -23,6 +26,5 @@
 .others a { font-size: 16px; line-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
 
 @media (max-width: 900px) {
-  .example { grid-template-columns: minmax(0, 1fr); }
-  .view { position: static; }
+  .pair { grid-template-columns: minmax(0, 1fr); }
 }

@@ -80,7 +80,7 @@ To change the app's image model, edit `IMAGE_MODEL` in `lib/settings.ts`. FLUX d
 
 ## Compare the image models
 
-Put room photos in `test-photos` (ignored by git), then run:
+Put room photos in a folder per test case inside `test-photos` (ignored by git), such as `test-photos/showcase-kitchen/`. Photos directly in `test-photos` still work. Then run:
 
 ```bash
 npm run compare
