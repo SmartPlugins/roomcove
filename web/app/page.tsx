@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import Image from "next/image";
 import { LandingTagline } from "@/components/LandingTagline";
+import { HomeMarginLogo } from "@/components/HomeMarginLogo";
 import { visibleExamples } from "@/lib/show-room";
 
 const planItems = [
@@ -18,6 +19,7 @@ export default function Home() {
   return (
     <div className="home">
       <SiteHeader />
+      <HomeMarginLogo />
       <div className="hero" id="home">
         <HeroBackdrop />
         <main id="main-content" className="lead">

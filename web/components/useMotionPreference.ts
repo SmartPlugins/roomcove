@@ -49,10 +49,10 @@ function start() {
   };
 }
 
-export function useMotionPreference(variant: "hero" | "header" | "about" | "background") {
+export function useMotionPreference(variant: "hero" | "header" | "about" | "background" | "margin") {
   const preference = useSyncExternalStore(subscribe, () => snapshot, () => initial);
   const allowed = !preference.reduced && (variant === "background" ? preference.mp4 : preference.webm) &&
     (variant !== "header" || preference.desktop);
-  const automatic = allowed && (variant === "about" || variant === "background" ? preference.fast : !preference.saving);
+  const automatic = allowed && (variant === "about" || variant === "background" || variant === "margin" ? preference.fast : !preference.saving);
   return { allowed, automatic };
 }
