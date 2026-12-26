@@ -1,7 +1,6 @@
 // The rooms in the Show Room. To add one, add an entry here and make its
 // images with `npm run show-room-image` (see README.md).
 
-import type { RoomBrief } from "./ai/types.ts";
 
 export type ShowRoomResult = {
   /** The AI model that made the image, as visitors should read it. */
@@ -36,7 +35,8 @@ export type ShowRoomExample = {
   /** Exactly the text that was sent to the AI to make the result. */
   instruction: string;
   /** The brief from the brief step, the input to the image generator. Shown on the page for the build. */
-  brief?: RoomBrief;
+  /** The brief the workflow returned for this room: the room, its fixed parts, the changes and the look. */
+  brief?: Record<string, unknown>;
   /** Only for a real image made by AI from this instruction, once checked. Never a sample. */
   result: ShowRoomResult;
 };
@@ -47,6 +47,37 @@ export const SHOWROOM_SHOW_TECHPANEL = ["on", "true"].includes(process.env.SHOWR
 export const SHOW_ROOM: ShowRoomExample[] = [
   {
     id: "kitchen",
+    brief: {
+      "type": "kitchen",
+      "fixed": [
+        "a sliding window centrally positioned on the back wall",
+        "a doorway on the left wall leading to another room",
+        "unfinished plaster walls and floor throughout the room",
+        "built-in base cabinet carcasses along the back and right walls",
+        "exposed plumbing pipes under the central section of the back base cabinets",
+        "exposed electrical wiring on the left and right walls",
+        "a vertical duct pipe on the right wall near the ceiling",
+        "a ceiling light wire hanging in the center of the ceiling"
+      ],
+      "items": [],
+      "look": {
+        "colours": [
+          "gray #808080",
+          "concrete #9A9A9A"
+        ],
+        "materials": [
+          "concrete",
+          "plaster",
+          "wood"
+        ],
+        "light": "natural daylight coming from the window on the back wall"
+      },
+      "avoid": [],
+      "assumptions": [
+        "the room is currently under construction and unfinished",
+        "there are no movable items present in the room"
+      ]
+    },
     title: "Teal kitchen",
     summary: "Finish the walls, and add teal cabinets and a pale stone worktop.",
     published: true,
@@ -89,6 +120,32 @@ Apart from the changes above, everything looks the same as in image 1. The ceili
   },
   {
     id: "living-room",
+    brief: {
+      "type": "living room",
+      "fixed": [
+        "large glass sliding door and window on the left wall with dark frames",
+        "rough unfinished concrete ceiling with visible panel seams",
+        "built-in wall shelving unit with multiple shelves on the back wall"
+      ],
+      "items": [],
+      "look": {
+        "colours": [
+          "grey #808080",
+          "beige #D2B48C"
+        ],
+        "materials": [
+          "concrete",
+          "glass",
+          "metal"
+        ],
+        "light": "bright natural daylight comes from the left side"
+      },
+      "avoid": [],
+      "assumptions": [
+        "the walls and floor are unfinished concrete requiring finishing as per visitor ideas",
+        "there are no movable items currently in the room"
+      ]
+    },
     title: "Warm living room",
     summary: "Finish the walls, and add a cream sofa and a round oak table.",
     published: true,
@@ -131,6 +188,34 @@ Everything not listed looks the same as in image 1. New furniture is realistic i
   },
   {
     id: "bedroom",
+    brief: {
+      "type": "bedroom",
+      "fixed": [
+        "a white built-in wardrobe in the corner between the walls",
+        "two tall multi-pane windows with black railings on the right wall",
+        "a smooth white ceiling with a single recessed light fixture on the upper right"
+      ],
+      "items": [],
+      "look": {
+        "colours": [
+          "warm white walls #F5F5F0",
+          "light wood flooring #D4B895",
+          "pure white built-in wardrobe #FFFFFF"
+        ],
+        "materials": [
+          "painted drywall",
+          "light wood flooring",
+          "glass windows",
+          "painted wood wardrobe"
+        ],
+        "light": "soft natural daylight coming from the windows on the right"
+      },
+      "avoid": [],
+      "assumptions": [
+        "the room is empty except for the built-in wardrobe",
+        "flooring material is engineered wood or laminate"
+      ]
+    },
     title: "Calm bedroom",
     summary: "Add an oak bed, a bedside table and a terracotta rug.",
     published: true,
@@ -170,6 +255,40 @@ Everything not listed looks the same as in image 1. New furniture is realistic i
   },
   {
     id: "media-room",
+    brief: {
+      "type": "other",
+      "fixed": [
+        "a large glass double door with black metal frame on the left wall",
+        "a doorway leading to a hallway on the right side of the main wall",
+        "a built-in shelving unit and lower cabinet structure on the far right wall",
+        "a dark wooden door visible down the hallway on the right",
+        "recessed spotlights in the ceiling",
+        "four exposed wooden ceiling beams running across the width of the room",
+        "plastered concrete ceiling with a matte finish",
+        "electrical outlets placed at intervals along the base of the walls"
+      ],
+      "items": [],
+      "look": {
+        "colours": [
+          "light grey #D3D3D3",
+          "dark brown #4A3B32",
+          "black #1C1C1C"
+        ],
+        "materials": [
+          "concrete #D3D3D3",
+          "wood #8B5A2B",
+          "glass #FFFFFF",
+          "metal #1C1C1C"
+        ],
+        "light": "natural daylight coming from the left side through the glass door"
+      },
+      "avoid": [],
+      "assumptions": [
+        "the room is currently unfurnished except for built-in fixtures",
+        "the floor is made of concrete matching the walls",
+        "the exact dimensions of the room and items are unknown from the photo"
+      ]
+    },
     title: "Media room",
     summary: "Add theatre seating, a projector and a wine cabinet, and darken the screen wall.",
     published: true,
@@ -213,6 +332,100 @@ Apart from the changes above, everything looks the same as in image 1. The ceili
   },
   {
     id: "blush-living-room",
+    brief: {
+      "type": "living room",
+      "fixed": [
+        "white walls surrounding the room",
+        "white ceiling with a smooth finish",
+        "light wood flooring",
+        "air conditioning unit mounted on the upper left wall",
+        "air conditioning unit mounted on the upper right back wall",
+        "doorway opening on the left wall",
+        "doorway opening on the right back wall leading to another room",
+        "large glass sliding door and windows at the back wall with white sheer curtains",
+        "intercom mounted on the right wall"
+      ],
+      "items": [
+        {
+          "name": "light grey sofa with wooden legs, approx. 220 cm wide",
+          "must_stay": null
+        },
+        {
+          "name": "dark blue throw pillow on the sofa, approx. 45 cm wide",
+          "must_stay": null
+        },
+        {
+          "name": "teal throw pillow on the sofa, approx. 45 cm wide",
+          "must_stay": null
+        },
+        {
+          "name": "beige throw pillow on the sofa, approx. 50 cm wide",
+          "must_stay": null
+        },
+        {
+          "name": "grey throw pillow on the sofa, approx. 50 cm wide",
+          "must_stay": null
+        },
+        {
+          "name": "knitted beige throw blanket draped over the sofa",
+          "must_stay": null
+        },
+        {
+          "name": "round wooden coffee table, approx. 90 cm diameter",
+          "must_stay": null
+        },
+        {
+          "name": "small potted plants and candles on the coffee table",
+          "must_stay": null
+        },
+        {
+          "name": "area rug with muted green and beige abstract pattern, approx. 200x300 cm",
+          "must_stay": null
+        },
+        {
+          "name": "large fiddle-leaf fig plant in a terracotta pot near the back window, approx. 180 cm tall",
+          "must_stay": null
+        },
+        {
+          "name": "wooden dining table with several wooden chairs in the background area, approx. 160 cm long",
+          "must_stay": null
+        },
+        {
+          "name": "wooden open bookshelf against the right wall, approx. 100 cm wide",
+          "must_stay": null
+        },
+        {
+          "name": "books and decorative bowls on the bookshelf",
+          "must_stay": null
+        },
+        {
+          "name": "black multi-arm ceiling chandelier with brass shades, centered",
+          "must_stay": null
+        }
+      ],
+      "look": {
+        "colours": [
+          "white",
+          "light wood",
+          "grey",
+          "muted green",
+          "blue",
+          "black"
+        ],
+        "materials": [
+          "wood",
+          "fabric",
+          "glass",
+          "metal",
+          "ceramic"
+        ],
+        "light": "bright natural daylight coming from the large back window"
+      },
+      "avoid": [],
+      "assumptions": [
+        "exact dimensions of furniture are estimated visually from the photo"
+      ]
+    },
     title: "Blush living room",
     summary: "Paint the walls blush pink, and add a sand rug, orange cushions and a floor lamp.",
     published: true,
