@@ -52,7 +52,7 @@ const DEFAULT_ROOM = {
 };
 
 const chosenPhotos = listOption("photos");
-const photos = (await findPhotos()).filter((file) => !chosenPhotos || chosenPhotos.includes(file));
+const photos = (await findPhotos()).filter((file) => !chosenPhotos || chosenPhotos.includes(file) || chosenPhotos.includes(path.basename(file)));
 const only = listOption("only")?.map((name) => name.toLowerCase());
 const wanted = MODELS.filter(({ direct }) => !direct || process.argv.includes("--include-flux-direct")).filter(({ name }) => !only || only.some((part) => name.toLowerCase().includes(part)));
 const models = wanted.filter(({ keyName }) => process.env[keyName]);
@@ -106,8 +106,12 @@ function listOption(name) {
   return option?.slice(name.length + 3).split(",").map((part) => part.trim()).filter(Boolean);
 }
 
+/** Photos in test-photos and in its subfolders, one level down, such as showcase-kitchen/sofa.jpg. */
 async function findPhotos() {
-  const files = await readdir(photoFolder).catch(() => []);
+  const entries = await readdir(photoFolder, { withFileTypes: true }).catch(() => []);
+  const folders = entries.filter((entry) => entry.isDirectory()).map((entry) => entry.name);
+  const groups = await Promise.all(folders.map(async (folder) => (await readdir(path.join(photoFolder, folder))).map((name) => path.join(folder, name))));
+  const files = [...entries.filter((entry) => entry.isFile()).map((entry) => entry.name), ...groups.flat()];
   for (const file of files.filter((name) => /\.hei[cf]$/i.test(name))) console.log(`Skipping ${file}: save it as a JPG first.`);
   return files.filter((name) => /\.(jpe?g|png|webp)$/i.test(name)).sort();
 }
@@ -175,7 +179,7 @@ async function preparePhoto(file) {
 }
 
 async function readRoom(file) {
-  const settings = path.join(photoFolder, `${path.parse(file).name}.json`);
+  const settings = path.join(photoFolder, path.dirname(file), `${path.parse(file).name}.json`);
   const contents = await readFile(settings, "utf8").catch(() => "{}");
   return { ...DEFAULT_ROOM, ...JSON.parse(contents) };
 }

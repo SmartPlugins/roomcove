@@ -16,14 +16,14 @@
     },
     {
       "id": "motion.brandReveal",
-      "source": "asset-briefs/outputs/animation/heart-loop-v1/roomcove-brand-reveal-heart-loop.webm",
+      "source": "asset-briefs/outputs/animation/heart-loop-v2/roomcove-brand-reveal-heart-loop.webm",
       "destination": "public/brand/roomcove-brand-reveal-heart-loop.webm",
-      "bytes": 3313260,
-      "sha256": "79e7bfba8f45e22691e0bfe121db355596193e424b3262200322acacf9eebae7"
+      "bytes": 4064961,
+      "sha256": "b04b12b20f638808ce832e72b3015a8bea8d39d7d1e037f7b25c24edeeba39ba"
     },
     {
       "id": "motion.poster",
-      "source": "asset-briefs/outputs/animation/heart-loop-v1/poster.png",
+      "source": "asset-briefs/outputs/animation/heart-loop-v2/poster.png",
       "destination": "public/brand/roomcove-brand-poster.png",
       "bytes": 453745,
       "sha256": "1323e04e9a52d43aab17a9e5fd7190103c6b0b7f1fdbad13c70b8b3ddc80707d"

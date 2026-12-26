@@ -57,7 +57,7 @@ The result page can email the visitor their images. The app checks the name and 
     { "name": "before.jpg", "type": "image/jpeg", "base64": "<original room photo>" },
     { "name": "after.jpg", "type": "image/png", "base64": "<redesigned image>" }
   ],
-  "option": { "name": "Quick refresh", "summary": "<option summary>" },
+  "option": { "name": "Quick refresh", "summary": "<option summary>", "changes": [{ "title": "<change>", "reason": "<why>", "price": "$62" }], "total": "$240" },
   "brief": null
 }
 ```

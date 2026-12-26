@@ -4,10 +4,10 @@
 import { useState, type MouseEvent, type PointerEvent } from "react";
 import design from "./design.module.css";
 
-type BeforeAfterProps = { before: string; after: string; width: number; height: number; beforeAlt?: string; afterAlt?: string; label?: string };
+type BeforeAfterProps = { before: string; after: string; width: number; height: number; beforeAlt?: string; afterAlt?: string; label?: string; /** The most height it takes, as a share of the screen height. */ maxHeight?: number };
 
 /** Drag anywhere on the picture, or use the arrow keys. Both images fill the same box, so they line up. */
-export function BeforeAfter({ before, after, width, height, beforeAlt = "Your room now", afterAlt = "Your room redesigned", label = "Compare before and after" }: BeforeAfterProps) {
+export function BeforeAfter({ before, after, width, height, beforeAlt = "Your room now", afterAlt = "Your room redesigned", label = "Compare before and after", maxHeight = 75 }: BeforeAfterProps) {
   const [position, setPosition] = useState(50);
 
   function follow(event: PointerEvent<HTMLDivElement>) {
@@ -21,7 +21,7 @@ export function BeforeAfter({ before, after, width, height, beforeAlt = "Your ro
   const focusSlider = (event: MouseEvent<HTMLDivElement>) => event.currentTarget.querySelector("input")?.focus({ preventScroll: true });
 
   return (
-    <div className={design.slider} style={{ aspectRatio: `${width} / ${height}`, maxWidth: `calc(75svh * ${width / height})` }} onPointerDown={follow} onPointerMove={follow} onClick={focusSlider}>
+    <div className={design.slider} style={{ aspectRatio: `${width} / ${height}`, maxWidth: `calc(${maxHeight}svh * ${width / height})` }} onPointerDown={follow} onPointerMove={follow} onClick={focusSlider}>
       <img src={after} alt={afterAlt} draggable={false} />
       <img src={before} alt={beforeAlt} draggable={false} style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }} />
       <span className={design.before}>Before</span>

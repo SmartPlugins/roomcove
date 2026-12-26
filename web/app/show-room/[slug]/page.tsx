@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ExampleViewer } from "@/components/ExampleViewer";
 import { RoomPage } from "@/components/RoomPage";
 import { formatCents, toCents } from "@/lib/money";
-import { imageAddress, visibleExamples } from "@/lib/show-room";
+import { imageAddress, SHOW_AI_REPLY, visibleExamples } from "@/lib/show-room";
 import styles from "../show-room.module.css";
 
 // Any other address, such as an unpublished example in production, answers 404.
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/show-room/[slug]"
 
 export default async function ExamplePage({ params }: PageProps<"/show-room/[slug]">) {
   const { example, previous, next } = await findExample(params);
-  const { id, title, published, width, height, alt, words, budgetUsd, instruction, result } = example;
+  const { id, title, published, width, height, alt, words, budgetUsd, instruction, aiReply, result } = example;
   return (
     <RoomPage
       wide
@@ -32,27 +32,18 @@ export default async function ExamplePage({ params }: PageProps<"/show-room/[slu
         </Link>
       }
     >
-      <div className={styles.example}>
-        <div className={styles.view}>
-          <ExampleViewer title={title} before={imageAddress(example, "before")} after={imageAddress(example, "after")} width={width} height={height} beforeAlt={alt} afterAlt={result.alt} />
+      <div className={styles.sections}>
+        <section className={styles.view} aria-label="The picture">
+          <ExampleViewer title={title} before={imageAddress(example, "before")} after={imageAddress(example, "after")} width={width} height={height} beforeAlt={alt} afterAlt={result.alt} fitHeight={80} />
           <p className={styles.caption}>Made by AI with {result.model}. An impression, not a drawing to scale.</p>
-        </div>
+        </section>
 
-        <div className={styles.details}>
+        <div className={styles.pair}>
           <section className={styles.card} aria-labelledby="request">
             <h2 id="request">The request</h2>
             <p className={styles.source}>Example request written by RoomCove</p>
             <blockquote>{words}</blockquote>
             {budgetUsd !== undefined && <p className={styles.budget}>Budget: {formatCents(toCents(budgetUsd))}</p>}
-          </section>
-
-          <section className={styles.card} aria-labelledby="instruction">
-            <h2 id="instruction">What RoomCove sent to the AI</h2>
-            <p className={styles.source}>The exact instruction, sent with the photo</p>
-            {/* Focusable, so the arrow keys can scroll it. */}
-            <div className={styles.instruction} role="region" aria-labelledby="instruction" tabIndex={0}>
-              {instruction}
-            </div>
           </section>
 
           <section className={`${styles.card} ${styles.outcome}`} aria-labelledby="outcome">
@@ -64,8 +55,30 @@ export default async function ExamplePage({ params }: PageProps<"/show-room/[slu
             <h3>What the AI got wrong</h3>
             {result.issues.length > 0 ? <List items={result.issues} /> : <p>Nothing that we spotted.</p>}
           </section>
-          {!published && <p className={styles.source}>Not published yet: only people running the app in development can see this room.</p>}
         </div>
+
+        <div className={SHOW_AI_REPLY ? styles.pair : styles.single}>
+          <section className={styles.card} aria-labelledby="instruction">
+            <h2 id="instruction">What RoomCove sent to the AI</h2>
+            <p className={styles.source}>The exact instruction, sent with the photo</p>
+            {/* Focusable, so the arrow keys can scroll it. */}
+            <div className={styles.instruction} role="region" aria-labelledby="instruction" tabIndex={0}>
+              {instruction}
+            </div>
+          </section>
+
+          {SHOW_AI_REPLY && (
+            <section className={styles.card} aria-labelledby="reply">
+              <h2 id="reply">What the AI sent back</h2>
+              <p className={styles.source}>Technical view, for the build. Hide it with SHOW_AI_REPLY in lib/show-room.ts.</p>
+              <div className={styles.instruction} role="region" aria-labelledby="reply" tabIndex={0}>
+                {aiReply ?? "Not saved for this room yet."}
+              </div>
+            </section>
+          )}
+        </div>
+
+        {!published && <p className={styles.source}>Not published yet: only people running the app in development can see this room.</p>}
       </div>
 
       <div className={styles.more}>

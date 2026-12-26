@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { BeforeAfter } from "@/components/BeforeAfter";
+import { ExampleViewer } from "@/components/ExampleViewer";
 import { Changes } from "@/components/Changes";
 import { BrandIllustration } from "@/components/BrandIllustration";
 import { EmailForm } from "@/components/EmailForm";
@@ -28,7 +28,7 @@ export default async function ResultPage({ params }: PageProps<"/room/[id]/resul
     <RoomPage wide step={4} title="Your room, reimagined" intro={`${OPTION_NAMES[option.id]}: ${option.summary}`} sample={sample && SAMPLE_RESULT}>
       <div className={design.result}>
         <div>
-          <BeforeAfter before={`/room/${room.id}/photo?v=${version}`} after={`/room/${room.id}/redesign?v=${version}`} {...room.photo} />
+          <ExampleViewer title="Your room" before={`/room/${room.id}/photo?v=${version}`} after={`/room/${room.id}/redesign?v=${version}`} width={room.photo.width} height={room.photo.height} beforeAlt="Your room now" afterAlt="Your room redesigned" />
           <p className={styles.hint}>This image is an impression, not a drawing to scale.</p>
         </div>
         <section className={design.option} aria-labelledby="changes">

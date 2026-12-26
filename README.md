@@ -2,7 +2,7 @@
 
 # RoomCove
 
-**Your room, reimagined. Live it!**
+> **Your room, reimagined. Live it!**
 
 Imagine seeing your room not as it is, but as it could be. The spark of an idea. The clarity of a plan. The confidence to move forward.
 
