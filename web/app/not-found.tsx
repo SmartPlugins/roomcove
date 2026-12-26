@@ -8,7 +8,7 @@ export default function NotFound() {
     <RoomPage title="We couldn't find this page" intro="Check the address, or start with a room of your own.">
       <div className={styles.empty}>
         <BrandIllustration state="empty" />
-        <Link className="button big" href="/start">Start my room</Link>
+        <Link className="button big" href="/start">Room Studio</Link>
       </div>
     </RoomPage>
   );

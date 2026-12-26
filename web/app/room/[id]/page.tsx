@@ -14,7 +14,7 @@ export default async function SavedRoomPage({ params }: PageProps<"/room/[id]">)
   const current = design?.sample === sample ? design : undefined;
 
   return (
-    <RoomPage title="Your room is saved" intro="Keep this page's link to come back to it. Anyone with the link can see this room." sample={sample && "Sample mode: the next steps show made-up results, no AI used"}>
+    <RoomPage studio title="Your room is saved" intro="Keep this page's link to come back to it. Anyone with the link can see this room." sample={sample && "Sample result, no AI used"}>
       <div className={styles.saved}>
         {/* eslint-disable-next-line @next/next/no-img-element -- a private photo must not go through the image optimiser */}
         <img src={`/room/${id}/photo?v=${Date.parse(updatedAt)}`} width={photo.width} height={photo.height} alt="Your room" />
@@ -33,7 +33,7 @@ export default async function SavedRoomPage({ params }: PageProps<"/room/[id]">)
             </Link>
           ) : (
             <StepButton url={`/api/rooms/${id}/brief`} next={`/room/${id}/brief`} working="Looking at your room…">
-              Make my room brief
+              See the brief
             </StepButton>
           )}
         </div>

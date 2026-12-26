@@ -20,7 +20,7 @@ export default function ShowRoomPage() {
           <BrandIllustration state="empty" />
           <p>Our first examples are coming soon.</p>
           <Link className="button big" href="/start">
-            Start my room
+            Room Studio
           </Link>
         </div>
       ) : (

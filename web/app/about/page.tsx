@@ -75,7 +75,7 @@ export default function AboutPage() {
             </ol>
             <div className={styles.invitation}>
               <p>You don&apos;t need someone else&apos;s home. Start with the possibilities in yours.</p>
-              <Link className="button big" href="/start">Start my room</Link>
+              <Link className="button big" href="/start">Room Studio</Link>
               <small>Costs are estimates to help you plan.</small>
             </div>
           </div>
