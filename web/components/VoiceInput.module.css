@@ -153,6 +153,84 @@
   color: var(--text-soft);
 }
 
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.start,
+.stop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font: 500 16px/22px var(--font-body);
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.start {
+  border: 1px solid var(--rc-ink);
+  background: var(--rc-ink);
+  color: var(--rc-white);
+}
+
+.stop {
+  border: 1px solid var(--rc-ink);
+  background: var(--rc-white);
+  color: var(--rc-ink);
+}
+
+.headActions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--rc-ink);
+  cursor: pointer;
+}
+
+.iconButton:hover {
+  background: var(--rc-sand);
+}
+
+.iconButton:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  background: transparent;
+}
+
+.start:disabled,
+.stop:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
 .speak p {
   margin: 0;
   font-size: 15px;
