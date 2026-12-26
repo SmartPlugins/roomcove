@@ -4,16 +4,26 @@ import { transcribeClip } from "@/lib/ai/smallest";
 import { AiError } from "@/lib/ai/types";
 import type { SpokenForm } from "@/lib/ai/speech-form";
 import { ipLimitRefusal } from "@/lib/ip-limit";
+import { sampleMode } from "@/lib/server-context";
 
 export const maxDuration = 120;
 
 const MAX_AUDIO_BYTES = 10 * 1024 * 1024;
 const NO_STORE = { "Cache-Control": "no-store" };
+/** What sample mode answers with. No audio is sent anywhere. */
+const SAMPLE_FORM: SpokenForm = { budgetUsd: 5000, roomType: "living room", style: "scandinavian", mood: "calm", ideas: "Sample result, no AI used" };
 
 /** Takes one spoken clip and answers with the form fields it could hear. Anything unmatched goes to ideas. */
 export async function POST(request: Request) {
   const refusal = await ipLimitRefusal(request, "text");
   if (refusal) return refusal;
+
+  // With sample mode on, nothing is sent to an outside service. The form gets a made-up answer instead.
+  if (sampleMode()) {
+    const form = await request.formData().catch(() => null);
+    if (!form?.get("audio")) return fail("No recording was received.", 400);
+    return Response.json({ form: SAMPLE_FORM }, { headers: NO_STORE });
+  }
 
   const smallest = smallestKey();
   const onemin = oneMinKey();

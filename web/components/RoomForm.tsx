@@ -23,7 +23,8 @@ type Draft = {
   ceilingHeight: string;
 };
 
-export function RoomForm({ room }: { room?: Pick<Room, "id" | "answers"> }) {
+/** voiceEnabled is set by the page from whether the Smallest AI key is configured. Without it, the speak control is hidden. */
+export function RoomForm({ room, voiceEnabled = false }: { room?: Pick<Room, "id" | "answers">; voiceEnabled?: boolean }) {
   const [draft, setDraft] = useState(() => toDraft(room?.answers));
   const [newItem, setNewItem] = useState("");
   const [photo, setPhoto] = useState<Blob | null>(null);
@@ -143,18 +144,20 @@ export function RoomForm({ room }: { room?: Pick<Room, "id" | "answers"> }) {
       </div>
 
       <div className={styles.actions}>
-        <SpeakForm
-          onFill={(spoken) =>
-            setDraft((current) => ({
-              ...current,
-              ...(spoken.budgetUsd !== null ? { budget: String(spoken.budgetUsd) } : {}),
-              ...(spoken.roomType ? { roomType: spoken.roomType } : {}),
-              ...(spoken.style ? { style: spoken.style } : {}),
-              ...(spoken.mood ? { mood: spoken.mood } : {}),
-              ideas: [current.ideas, spoken.ideas].filter(Boolean).join(" "),
-            }))
-          }
-        />
+        {voiceEnabled && (
+          <SpeakForm
+            onFill={(spoken) =>
+              setDraft((current) => ({
+                ...current,
+                ...(spoken.budgetUsd !== null ? { budget: String(spoken.budgetUsd) } : {}),
+                ...(spoken.roomType ? { roomType: spoken.roomType } : {}),
+                ...(spoken.style ? { style: spoken.style } : {}),
+                ...(spoken.mood ? { mood: spoken.mood } : {}),
+                ideas: [current.ideas, spoken.ideas].filter(Boolean).join(" "),
+              }))
+            }
+          />
+        )}
         <button className="button big" type="submit" disabled={saving || preparing}>
           {saving ? "Saving…" : "Save my room"}
         </button>
