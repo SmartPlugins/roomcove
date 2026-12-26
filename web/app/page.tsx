@@ -16,10 +16,10 @@ const planItems = [
 
 export default function Home() {
   return (
-    <>
+    <div className="home">
+      <SiteHeader />
       <div className="hero" id="home">
         <HeroBackdrop />
-        <SiteHeader />
         <main id="main-content" className="lead">
           <LandingTagline />
           <p className="rise d1">
@@ -27,7 +27,7 @@ export default function Home() {
             <span>See your own room redesigned, with a costed plan to make it real.</span>
           </p>
           <Link className="button big rise d2" href="/start">
-            Start my room
+            Room Studio
           </Link>
           {visibleExamples().length > 0 && (
             <Link className="see rise d2" href="/show-room">
@@ -119,15 +119,19 @@ export default function Home() {
           <div>
             <p>Most inspiration shows you someone else&apos;s home. RoomCove starts with yours: the same walls, windows and light, and the things you want to keep.</p>
             <p>It finds the spark between the room you have and the one you can picture, then gives you a plan you can afford.</p>
-            <p><Link href="/about">Read the RoomCove story</Link></p>
-            <Link className="button big" href="/start">
-              Start my room
-            </Link>
+            <div className="about-actions">
+              <Link className="button big" href="/start">
+                Room Studio
+              </Link>
+              <Link className="outline" href="/about">
+                Room Cove story
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
       <SiteFooter />
-    </>
+    </div>
   );
 }

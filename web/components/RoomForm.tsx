@@ -73,7 +73,8 @@ export function RoomForm({ room }: { room?: Pick<Room, "id" | "answers"> }) {
   }
 
   return (
-    <form ref={form} className={styles.form} onSubmit={save} noValidate>
+    <form ref={form} className={`${styles.form} ${styles.roomForm}`} onSubmit={save} noValidate>
+      <div className={styles.photoColumn}>
       <PhotoField
         savedUrl={room && `/room/${room.id}/photo`}
         error={errors.photo}
@@ -83,7 +84,9 @@ export function RoomForm({ room }: { room?: Pick<Room, "id" | "answers"> }) {
           setErrors((current) => Object.fromEntries(Object.entries(current).filter(([field]) => field !== "photo")));
         }}
       />
+      </div>
 
+      <div className={styles.fieldColumn}>
       <Field id="budget" label="Budget in US dollars" error={errors.budgetUsd}>
         <div className={styles.money}>
           <span aria-hidden="true">$</span>
@@ -123,6 +126,8 @@ export function RoomForm({ room }: { room?: Pick<Room, "id" | "answers"> }) {
           }
         }}
       />
+
+      </div>
 
       <div className={styles.actions}>
         <button className="button big" type="submit" disabled={saving || preparing}>

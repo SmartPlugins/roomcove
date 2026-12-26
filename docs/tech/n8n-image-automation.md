@@ -41,7 +41,30 @@ Any other status is a failure. The app shows the visitor a general message, coun
 ## Not yet decided
 
 - The brief and options steps still use 1min.AI. Moving the briefing into n8n would need its own contract.
-- Sending the images by email is a later automation.
+- Email delivery has its own webhook, described below. Its workflow is not built or pushed yet.
+
+## Email the redesign
+
+The result page can email the visitor their images. The app checks the name and address, then calls the webhook in `N8N_EMAIL_WEBHOOK_URL` (same https rule and `X-Webhook-Secret` as above). The feature stays hidden when the setting is empty, and sample results can't be emailed.
+
+`POST` with `Content-Type: application/json`:
+
+```json
+{
+  "to": { "name": "Sam", "email": "sam@example.test" },
+  "subject": "Your RoomCove room design",
+  "images": [
+    { "name": "before.jpg", "type": "image/jpeg", "base64": "<original room photo>" },
+    { "name": "after.jpg", "type": "image/png", "base64": "<redesigned image>" }
+  ],
+  "option": { "name": "Quick refresh", "summary": "<option summary>" },
+  "brief": null
+}
+```
+
+- `brief` is the full room brief only when the visitor ticks "Include the brief", otherwise `null`.
+- The workflow answers `200` when the email is sent. Any other status shows the visitor a general message.
+- Tests: `web/tests/email.test.ts`.
 - The workflow lives in `workflows/image-generation/workflow.json` and is pushed with `workflows/push.mjs`. It is a template: set the image model URL and key in n8n before use. Not yet pushed to a live n8n.
 
 ## Checks

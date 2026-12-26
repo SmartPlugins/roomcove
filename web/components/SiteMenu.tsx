@@ -38,7 +38,7 @@ export function SiteMenu({ showRoom }: { showRoom: boolean }) {
       </nav>
       <div className="end">
         <Link className="button small" href="/start">
-          Start my room
+          Room Studio
         </Link>
         <button
           ref={menuButton}

@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import { BeforeAfter } from "@/components/BeforeAfter";
 import { Changes } from "@/components/Changes";
 import { BrandIllustration } from "@/components/BrandIllustration";
+import { EmailForm } from "@/components/EmailForm";
+import { emailSettings } from "@/lib/email";
 import { RoomPage, SAMPLE_RESULT } from "@/components/RoomPage";
 import { StepButton } from "@/components/StepButton";
 import styles from "@/components/room.module.css";
@@ -23,7 +25,7 @@ export default async function ResultPage({ params }: PageProps<"/room/[id]/resul
   const version = Date.parse(redesign.createdAt);
 
   return (
-    <RoomPage wide title="Your room, reimagined" intro={`${OPTION_NAMES[option.id]}: ${option.summary}`} sample={sample && SAMPLE_RESULT}>
+    <RoomPage wide step={4} title="Your room, reimagined" intro={`${OPTION_NAMES[option.id]}: ${option.summary}`} sample={sample && SAMPLE_RESULT}>
       <div className={design.result}>
         <div>
           <BeforeAfter before={`/room/${room.id}/photo?v=${version}`} after={`/room/${room.id}/redesign?v=${version}`} {...room.photo} />
@@ -43,6 +45,7 @@ export default async function ResultPage({ params }: PageProps<"/room/[id]/resul
           <p className={styles.hint}>Costs are estimates, not shop prices.</p>
         </section>
       </div>
+      {!sample && emailSettings(process.env) && <EmailForm id={room.id} />}
       <div className={styles.confirmation}>
         <BrandIllustration state="saved" />
         <div>

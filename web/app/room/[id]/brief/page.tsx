@@ -11,7 +11,7 @@ export default async function BriefPage({ params }: PageProps<"/room/[id]/brief"
   const { id, design: { brief, sample, options } } = await findDesign(params);
 
   return (
-    <RoomPage title="Is this right?" intro="This is what we understood from your photo and your answers. Correct anything we got wrong." sample={sample && SAMPLE_RESULT}>
+    <RoomPage wide step={2} title="Is this right?" intro="This is what we understood from your photo and your answers. Correct anything we got wrong. Next, you'll pick one of three options, each within your budget." sample={sample && SAMPLE_RESULT}>
       <div className={styles.saved}>
         <section className={design.summary} aria-label="Your room brief in short">
           <p>{summarise(brief)}</p>

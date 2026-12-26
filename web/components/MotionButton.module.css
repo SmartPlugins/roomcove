@@ -1,4 +1,5 @@
 .button.button { display: inline-grid; place-items: center; flex: 0 0 44px; width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; border: 1px solid var(--rc-teal); border-radius: 50%; background: rgb(247 240 226 / 86%); color: var(--rc-ink); cursor: pointer; text-decoration: none; transition: background .15s, border-color .15s; }
 .button.button:hover { background: var(--rc-sand); border-color: var(--rc-terracotta); }
 .button.button:active { background: var(--line); }
+.button.button[aria-pressed="true"] { background: var(--rc-teal); border-color: var(--rc-teal); color: var(--rc-white); }
 .button svg { display: block; }

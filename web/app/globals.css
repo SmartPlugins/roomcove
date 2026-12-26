@@ -32,11 +32,21 @@ p { margin: 0; }
 .backdrop { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(180deg, #FBF7F0 0, #FAF3EA 42%, #F3E2D2 66%, #E5B9A2 100%); }
 .room-backdrop { background: var(--rc-sand); }
 .room-backdrop picture { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* Preserve the whole room width, including the cove used as the reveal's anchor. */
-.room-backdrop img { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; }
-.hero > .site-header { background: rgb(243 237 228 / 92%); }
+/* Preserve the room width. Wide monitors pin the image to the top rather than
+   cropping the cove above the viewport; taller screens keep it bottom-aligned. */
+.room-backdrop img { position: absolute; left: 0; top: max(0px, calc(100% - 56.25vw)); width: 100%; height: auto; }
+/* The Room Studio button and the Room Cove story button, side by side on the home page */
+.about-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 24px; }
+.about .about-actions .big { margin-top: 0; }
+.outline { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border: 1px solid var(--rc-ink); border-radius: 999px; background: var(--rc-white); color: var(--rc-ink); font: 500 18px/24px var(--font-body); text-decoration: none; transition: transform .15s, background .15s; }
+.outline:hover { background: var(--rc-sand); transform: scale(1.03); }
 
-.site-header { position: relative; width: 100%; max-width: 1280px; margin: 0 auto; padding: 16px 32px; min-height: 104px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 20px; align-items: center; }
+/* The home page keeps its header at the top while you scroll. The other pages scroll with it. */
+/* Soft, uneven corners: a large curve top left and bottom right, a slight edge top right and bottom left. */
+/* Glass header on every page, pinned at the top while you scroll. */
+.site-header { background: rgb(243 237 228 / 62%); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); border: 1.5px solid rgb(255 255 255 / 75%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 90%), inset 0 -1px 0 rgb(255 255 255 / 25%), 0 8px 28px rgb(31 42 51 / 12%); border-radius: 40px 12px 40px 12px; }
+
+.site-header { position: sticky; top: 0; z-index: 20; width: 100%; max-width: 1280px; margin: 0 auto; padding: 16px 32px; min-height: 104px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 20px; align-items: center; }
 .mark { position: relative; justify-self: start; display: block; }
 .mark > picture { display: block; }
 .mark img { display: block; width: 220px; max-width: 100%; height: auto; }
@@ -50,7 +60,9 @@ p { margin: 0; }
 .brand-reveal[data-playing="true"] > .brand-reveal-poster { opacity: 0; }
 .brand-reveal-controls { display: flex; flex-wrap: wrap; gap: 8px; min-height: 44px; margin-top: 8px; }
 .glass-panel { border: 1px solid rgb(247 240 226 / 78%); border-right-color: rgb(58 111 121 / 34%); border-bottom-color: rgb(201 115 90 / 40%); border-radius: var(--rc-radius); background: var(--glass-fill, linear-gradient(135deg, rgb(247 240 226 / 18%), rgb(224 130 95 / 6%) 55%, rgb(58 111 121 / 10%))); box-shadow: inset 0 1px 0 rgb(255 255 255 / 55%), 0 12px 36px rgb(31 42 51 / 10%); -webkit-backdrop-filter: blur(5px) saturate(1.08); backdrop-filter: blur(5px) saturate(1.08); }
-.landing-reveal { --reveal-width: clamp(360px, 32vw, 530px); position: absolute; z-index: 1; width: var(--reveal-width); padding: 16px; right: max(16px, calc(8.44vw - (var(--reveal-width) * .19) - 10px)); top: max(140px, calc(100% - 41.875vw - (var(--reveal-width) * .1195) - 13px)); }
+/* Map Cove's center in the 2444x735 lockup onto (1465,230) in the
+   1600x900 room, using the same image origin even on ultrawide displays. */
+.landing-reveal { --reveal-width: clamp(360px, 32vw, 530px); position: absolute; z-index: 1; width: var(--reveal-width); padding: 16px; right: max(16px, calc(8.44vw - (var(--reveal-width) * .19) - 10px)); top: calc(max(14.375vw, calc(100% - 41.875vw)) - (var(--reveal-width) * .1195) - 13px); }
 .landing-reveal .brand-reveal { width: 100%; max-width: none; margin: 0; }
 .landing-reveal .brand-reveal-controls { justify-content: center; }
 nav { display: flex; gap: 40px; }
@@ -67,7 +79,8 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decor
 .menu svg { display: block; }
 
 .lead { max-width: 1280px; margin: auto; text-align: left; padding: clamp(64px, 9svh, 112px) 32px 80px; }
-h1 { margin: 0; font: 600 clamp(32px, 4.4vw, 52px)/1.14 var(--font-body); letter-spacing: -.025em; overflow-wrap: anywhere; text-wrap: balance; }
+/* Page titles use the tagline font, so every page's title matches the landing tagline. */
+h1 { margin: 0; font: 400 clamp(32px, 4.4vw, 52px)/1.14 var(--font-tagline); letter-spacing: -.01em; overflow-wrap: anywhere; text-wrap: balance; }
 h1 > span { white-space: nowrap; }
 .lead h1 { max-width: 36%; font: 400 clamp(36px, 4vw, 58px)/1.12 var(--font-tagline); letter-spacing: -.01em; }
 .lead h1 > span { display: block; white-space: normal; }
@@ -109,7 +122,7 @@ h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.3; font-weight: 600; }
 .site-footer { margin-top: auto; padding: 28px max(5vw, 24px); border-top: 1px solid var(--line); background: var(--rc-sand); }
 .site-footer .in { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; justify-content: space-between; }
 .site-footer .mark { max-width: 100%; }
-.site-footer .mark img { width: 360px; }
+.site-footer .mark img { width: 180px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 4px 28px; }
 .footer-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; text-underline-offset: 4px; }
 .brand-illustration { display: block; width: min(100%, 280px); height: auto; }
@@ -121,6 +134,7 @@ h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.3; font-weight: 600; }
 }
 
 @media (max-width: 900px) {
+  .room-backdrop img { top: auto; bottom: 0; }
   .hero { min-height: max(100svh, calc(680px + 95vw)); }
   .lead { padding: 32px 24px 64px; text-align: center; }
   .glass-panel { --glass-fill: linear-gradient(135deg, rgb(247 240 226 / 42%), rgb(242 166 90 / 12%), rgb(58 111 121 / 12%)); }

@@ -46,12 +46,13 @@ function useMotionPreference(variant: Variant) {
   return preference;
 }
 
-/** Enhances an always-present static identity with finite, optional video playback. */
+/** Enhances an always-present static identity with optional video playback. */
 export function BrandMotion({ variant }: { variant: Variant }) {
   const { allowed, automatic } = useMotionPreference(variant);
   const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(false);
   const [status, setStatus] = useState<Playback>("idle");
+  const [repeat, setRepeat] = useState(variant !== "header");
   const root = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const wanted = useRef(false);
@@ -118,7 +119,7 @@ export function BrandMotion({ variant }: { variant: Variant }) {
     };
     const tryStart = () => {
       if (!ready || attempted.current || document.hidden || !inView()) return;
-      if (hasPlayed(key)) { attempted.current = true; setStatus("ended"); signalFinished(); }
+      if (hasPlayed(key) && !repeat) { attempted.current = true; setStatus("ended"); signalFinished(); }
       else begin();
     };
     const readySoon = () => {
@@ -137,7 +138,7 @@ export function BrandMotion({ variant }: { variant: Variant }) {
       window.removeEventListener(HERO_FINISHED, readySoon);
       document.removeEventListener("visibilitychange", tryStart);
     };
-  }, [automatic, variant, key, begin, signalFinished]);
+  }, [automatic, variant, key, repeat, begin, signalFinished]);
 
   useEffect(() => {
     if (!root.current) return;
@@ -182,6 +183,11 @@ export function BrandMotion({ variant }: { variant: Variant }) {
     } else begin();
   }
 
+  function toggleRepeat() {
+    setRepeat(!repeat);
+    if (!repeat && status !== "playing" && status !== "loading" && status !== "paused") begin();
+  }
+
   const label = status === "playing" || status === "loading" ? "Pause animation" :
     status === "paused" ? "Resume animation" : status === "ended" ? "Replay animation" : "Play animation";
 
@@ -193,12 +199,13 @@ export function BrandMotion({ variant }: { variant: Variant }) {
       {mounted && allowed && (
         <video ref={video} id={hero ? "brand-reveal-video" : undefined} className="brand-motion-video"
           src={hero ? "/brand/roomcove-brand-reveal-heart-loop.webm" : "/brand/roomcove-header-heart.webm"}
-          width={2444} height={735} muted playsInline preload="auto" aria-hidden="true" tabIndex={-1}
+          width={2444} height={735} muted loop={hero && repeat} playsInline preload="auto" aria-hidden="true" tabIndex={-1}
           onLoadedData={verifyAlpha} onPlaying={playing} onEnded={() => finish("ended")} onError={() => finish("failed")} />
       )}
       {hero && <div className="brand-reveal-controls">
         {allowed && status !== "failed" && <MotionButton icon={status === "playing" || status === "loading" ? "pause" : status === "ended" ? "replay" : "play"} label={label} onClick={toggle} aria-controls={mounted ? "brand-reveal-video" : undefined} />}
-        {allowed && mounted && <MotionButton icon="stop" label="Show static logo" onClick={() => finish("ended")} />}
+        {allowed && status !== "failed" && <MotionButton icon={repeat ? "repeat" : "repeatOne"} label={repeat ? "Turn off auto-repeat (play once)" : "Turn on auto-repeat"} aria-pressed={repeat} onClick={toggleRepeat} />}
+        {allowed && mounted && <MotionButton icon="stop" label="Show static logo" onClick={() => { setRepeat(false); finish("ended"); }} />}
       </div>}
     </div>
   );

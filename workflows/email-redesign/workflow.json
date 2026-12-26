@@ -1,0 +1,204 @@
+{
+  "name": "roomcove-email-redesign",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "room-email",
+        "responseMode": "responseNode",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "id": "a1000000-0001-4000-8000-000000000001",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -448,
+        -48
+      ],
+      "webhookId": "8d2c6f1e-3b7a-4f5e-9c10-5a6b7c8d9e01",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "sXgG8AZMXbiX7M0N",
+          "name": "RoomCove:X-Webhook-Secret"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const esc = (value) => String(value ?? '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);\nconst fail = (status, message) => [{ json: { error: 'invalid_request', status, message } }];\nconst body = $input.first().json.body ?? {};\nconst to = body.to ?? {};\nconst email = typeof to.email === 'string' ? to.email.trim() : '';\nconst name = typeof to.name === 'string' ? to.name.trim() : '';\nif (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || email.length > 254) return fail(422, 'Check this email address.');\nif (!name || name.length > 80) return fail(422, 'Add your name.');\nif (!Array.isArray(body.images) || body.images.length !== 2) return fail(422, 'Send the before and after images.');\nconst binary = {};\nfor (const [index, image] of body.images.entries()) {\n  if (typeof image?.name !== 'string' || typeof image?.base64 !== 'string') return fail(422, 'Send the before and after images.');\n  binary['image' + index] = await this.helpers.prepareBinaryData(Buffer.from(image.base64, 'base64'), image.name, image.type);\n}\nconst option = body.option ?? null;\nconst brief = body.brief ?? null;\nconst lines = [];\nlines.push('<p>Hi ' + esc(name) + ',</p>');\nlines.push('<p>Here are your room images. The first picture is your room now, the second is the redesign.</p>');\nif (option) lines.push('<h2>' + esc(option.name) + '</h2><p>' + esc(option.summary) + '</p>');\nif (brief) {\n  const room = brief.room ?? {};\n  const goals = brief.goals ?? {};\n  const assumptions = Array.isArray(brief.assumptions) ? brief.assumptions : [];\n  lines.push('<h2>Your brief</h2><ul>');\n  lines.push('<li>Room: ' + esc(room.type) + '</li>');\n  lines.push('<li>Style: ' + esc(goals.style) + '</li>');\n  lines.push('<li>Mood: ' + esc(goals.mood) + '</li>');\n  lines.push('<li>Budget: $' + esc(brief.budget_usd) + '</li>');\n  lines.push('</ul>');\n  if (assumptions.length > 0) lines.push('<h3>What we assumed</h3><ul>' + assumptions.map((item) => '<li>' + esc(item) + '</li>').join('') + '</ul>');\n}\nreturn [{ json: { to: email, subject: 'Your RoomCove room design', html: lines.join('\\n') }, binary }];"
+      },
+      "id": "a1000000-0001-4000-8000-000000000002",
+      "name": "Prepare Email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -224,
+        -48
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.error !== undefined }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1000000-0001-4000-8000-000000000003",
+      "name": "Is Error",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        -48
+      ]
+    },
+    {
+      "id": "a1000000-0001-4000-8000-000000000004",
+      "name": "Send Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        224,
+        80
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailType": "html",
+        "message": "={{ $json.html }}",
+        "options": {
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "image0,image1"
+              }
+            ]
+          }
+        }
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "FG8JDsHj82rsqWxO",
+          "name": "Gmail account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true } }}",
+        "options": {}
+      },
+      "id": "a1000000-0001-4000-8000-000000000005",
+      "name": "Respond OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        -48
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.error === 'invalid_request' ? { error: $json.error, message: $json.message } : { error: 'send_failed', message: 'We could not send the email. Try again in a little while.' } }}",
+        "options": {
+          "responseCode": "={{ $json.error === 'invalid_request' ? $json.status : 502 }}"
+        }
+      },
+      "id": "a1000000-0001-4000-8000-000000000006",
+      "name": "Respond Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        -208
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Prepare Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Email": {
+      "main": [
+        [
+          {
+            "node": "Is Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Error": {
+      "main": [
+        [
+          {
+            "node": "Respond Error",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Email": {
+      "main": [
+        [
+          {
+            "node": "Respond OK",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

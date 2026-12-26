@@ -10,14 +10,21 @@ const LIMIT_MS = 240_000;
 
 export type N8nSettings = { url: string; secret: string | null };
 
-/** Reads the webhook address. Only https, or http for a local n8n on this machine. */
-export function n8nSettings(env: Record<string, string | undefined>): N8nSettings | null {
-  const url = env.N8N_IMAGE_WEBHOOK_URL?.trim();
+/** Reads a webhook address. Only https, or http for a local n8n on this machine. */
+export function secureWebhookUrl(value: string | undefined): string | null {
+  const url = value?.trim();
   if (!url || !URL.canParse(url)) return null;
   const parsed = new URL(url);
   const local = ["localhost", "127.0.0.1"].includes(parsed.hostname);
   if (parsed.protocol !== "https:" && !(parsed.protocol === "http:" && local)) return null;
-  return { url: parsed.href, secret: env.N8N_WEBHOOK_SECRET?.trim() || null };
+  return parsed.href;
+}
+
+/** Reads the image webhook address and its optional secret. */
+export function n8nSettings(env: Record<string, string | undefined>): N8nSettings | null {
+  const url = secureWebhookUrl(env.N8N_IMAGE_WEBHOOK_URL);
+  if (!url) return null;
+  return { url, secret: env.N8N_WEBHOOK_SECRET?.trim() || null };
 }
 
 export function createN8nEditor(settings: N8nSettings, network: Network = realNetwork): ImageEditor {
