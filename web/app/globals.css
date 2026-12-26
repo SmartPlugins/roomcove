@@ -65,6 +65,20 @@ p { margin: 0; }
 .landing-reveal { --reveal-width: clamp(360px, 32vw, 530px); position: absolute; z-index: 1; width: var(--reveal-width); padding: 16px; right: max(16px, calc(8.44vw - (var(--reveal-width) * .19) - 10px)); top: calc(max(14.375vw, calc(100% - 41.875vw)) - (var(--reveal-width) * .1195) - 13px); }
 .landing-reveal .brand-reveal { width: 100%; max-width: none; margin: 0; }
 .landing-reveal .brand-reveal-controls { justify-content: center; }
+/* On spacious displays, center the logo in the left gutter of the 1280px page.
+   Keep the fixed player outside the hero's stacking context so it stays visible
+   while scrolling through the remaining sections. Match HomeMarginLogo's query. */
+.home-margin-logo { display: none; }
+@media (min-width: 2304px) and (min-height: 720px) {
+  .home .landing-reveal { display: none; }
+  .home-margin-logo {
+    display: block; position: fixed; z-index: 10;
+    left: calc((100vw - 1280px) / 4); top: 50%; transform: translate(-50%, -50%);
+    width: clamp(320px, calc((100vw - 1280px) / 2 - 160px), 440px); padding: 24px;
+  }
+  .home-margin-logo .brand-reveal { width: 100%; max-width: none; margin: 0; }
+  .home-margin-logo .brand-reveal-controls { justify-content: center; }
+}
 nav { display: flex; gap: 40px; }
 nav a { font-weight: 500; font-size: 14px; line-height: 44px; text-decoration: none; white-space: nowrap; }
 nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; text-decoration-color: var(--rc-terracotta); }

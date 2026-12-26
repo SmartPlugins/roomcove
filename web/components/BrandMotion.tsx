@@ -7,7 +7,7 @@ import { useMotionPreference } from "./useMotionPreference";
 
 const HERO_FINISHED = "roomcove:brand-reveal-finished";
 const seen = new Set<string>();
-type Variant = "hero" | "header" | "about";
+type Variant = "hero" | "header" | "about" | "margin";
 type Playback = "idle" | "loading" | "playing" | "paused" | "ended" | "failed";
 
 function hasPlayed(key: string) {

@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { DEFAULT_STYLE, label, LIMITS, MOODS, ROOM_TYPES, STYLES, validateAnswers, type Answers, type FieldErrors, type Room, type Units } from "@/lib/room";
+import { parseSpokenNumber } from "@/lib/voice-answers";
 import { MustStayField } from "./MustStayField";
+import { DictationField } from "./VoiceInput";
+import { SpeakForm } from "./SpeakForm";
 import { PhotoField } from "./PhotoField";
 import { WallsField, type WallDraft } from "./WallsField";
 import styles from "./room.module.css";
@@ -88,10 +91,18 @@ export function RoomForm({ room }: { room?: Pick<Room, "id" | "answers"> }) {
 
       <div className={styles.fieldColumn}>
       <Field id="budget" label="Budget in US dollars" error={errors.budgetUsd}>
-        <div className={styles.money}>
-          <span aria-hidden="true">$</span>
-          <input {...fieldProps("budget", errors.budgetUsd)} inputMode="decimal" autoComplete="off" required value={draft.budget} onChange={(event) => change({ budget: event.target.value })} />
-        </div>
+        <DictationField
+          label="budget"
+          onText={(text) => {
+            const amount = parseSpokenNumber(text);
+            if (amount) change({ budget: amount });
+          }}
+        >
+          <div className={styles.money}>
+            <span aria-hidden="true">$</span>
+            <input {...fieldProps("budget", errors.budgetUsd)} inputMode="decimal" autoComplete="off" required value={draft.budget} onChange={(event) => change({ budget: event.target.value })} />
+          </div>
+        </DictationField>
       </Field>
 
       <div className={styles.pair}>
@@ -108,7 +119,9 @@ export function RoomForm({ room }: { room?: Pick<Room, "id" | "answers"> }) {
       </Field>
 
       <Field id="ideas" label="What would you like to change?" optional error={errors.ideas}>
-        <textarea {...fieldProps("ideas", errors.ideas)} rows={5} maxLength={LIMITS.ideas} placeholder="For example: cosier in the evening, with more storage" value={draft.ideas} onChange={(event) => change({ ideas: event.target.value })} />
+        <DictationField label="change notes" onText={(text) => setDraft((current) => ({ ...current, ideas: current.ideas ? `${current.ideas} ${text}` : text }))}>
+          <textarea {...fieldProps("ideas", errors.ideas)} rows={5} maxLength={LIMITS.ideas} placeholder="For example: cosier in the evening, with more storage" value={draft.ideas} onChange={(event) => change({ ideas: event.target.value })} />
+        </DictationField>
       </Field>
 
       <MustStayField items={draft.mustStay} newItem={newItem} error={errors.mustStay} onItems={(mustStay) => change({ mustStay })} onNewItem={setNewItem} />
@@ -130,6 +143,18 @@ export function RoomForm({ room }: { room?: Pick<Room, "id" | "answers"> }) {
       </div>
 
       <div className={styles.actions}>
+        <SpeakForm
+          onFill={(spoken) =>
+            setDraft((current) => ({
+              ...current,
+              ...(spoken.budgetUsd !== null ? { budget: String(spoken.budgetUsd) } : {}),
+              ...(spoken.roomType ? { roomType: spoken.roomType } : {}),
+              ...(spoken.style ? { style: spoken.style } : {}),
+              ...(spoken.mood ? { mood: spoken.mood } : {}),
+              ideas: [current.ideas, spoken.ideas].filter(Boolean).join(" "),
+            }))
+          }
+        />
         <button className="button big" type="submit" disabled={saving || preparing}>
           {saving ? "Saving…" : "Save my room"}
         </button>

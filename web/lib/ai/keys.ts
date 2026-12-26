@@ -5,3 +5,4 @@ import "server-only";
 
 export const oneMinKey = () => process.env.ONEMIN_API_KEY || null;
 export const bflKey = () => process.env.BFL_API_KEY || null;
+export const smallestKey = () => process.env.SMALLEST_API_KEY || null;

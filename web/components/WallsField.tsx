@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { LIMITS, type FieldErrors, type Units } from "@/lib/room";
+import { parseSpokenNumber } from "@/lib/voice-answers";
 import { FieldError, fieldProps } from "./RoomForm";
+import { DictationField } from "./VoiceInput";
 import styles from "./room.module.css";
 
 export type WallDraft = { key: number; name: string; length: string };
@@ -55,8 +57,18 @@ export function WallsField({ units, walls, ceilingHeight, errors, onChange }: Pr
               <div className={styles.wallRow}>
                 <label htmlFor={nameId}>Name</label>
                 <label htmlFor={lengthId}>Length ({units})</label>
-                <input {...fieldProps(nameId, nameError)} autoComplete="off" maxLength={LIMITS.wallName} value={wall.name} onChange={(event) => changeWall(wall.key, { name: event.target.value })} />
-                <input {...fieldProps(lengthId, lengthError)} inputMode="decimal" autoComplete="off" value={wall.length} onChange={(event) => changeWall(wall.key, { length: event.target.value })} />
+                <DictationField label={`${name} name`} onText={(text) => changeWall(wall.key, { name: text })}>
+                  <input {...fieldProps(nameId, nameError)} autoComplete="off" maxLength={LIMITS.wallName} value={wall.name} onChange={(event) => changeWall(wall.key, { name: event.target.value })} />
+                </DictationField>
+                <DictationField
+                  label={`${name} length`}
+                  onText={(text) => {
+                    const length = parseSpokenNumber(text);
+                    if (length) changeWall(wall.key, { length });
+                  }}
+                >
+                  <input {...fieldProps(lengthId, lengthError)} inputMode="decimal" autoComplete="off" value={wall.length} onChange={(event) => changeWall(wall.key, { length: event.target.value })} />
+                </DictationField>
                 <button className={styles.remove} type="button" aria-label={`Remove ${name}`} onClick={() => onChange({ walls: walls.filter(({ key }) => key !== wall.key) })}>
                   ×
                 </button>
@@ -74,7 +86,15 @@ export function WallsField({ units, walls, ceilingHeight, errors, onChange }: Pr
 
       <div className={styles.field}>
         <label htmlFor="ceiling">Ceiling height ({units})</label>
-        <input {...fieldProps("ceiling", errors.ceilingHeight)} className={styles.short} inputMode="decimal" autoComplete="off" value={ceilingHeight} onChange={(event) => onChange({ ceilingHeight: event.target.value })} />
+        <DictationField
+          label="ceiling height"
+          onText={(text) => {
+            const height = parseSpokenNumber(text);
+            if (height) onChange({ ceilingHeight: height });
+          }}
+        >
+          <input {...fieldProps("ceiling", errors.ceilingHeight)} className={styles.short} inputMode="decimal" autoComplete="off" value={ceilingHeight} onChange={(event) => onChange({ ceilingHeight: event.target.value })} />
+        </DictationField>
         <FieldError id="ceiling" error={errors.ceilingHeight} />
       </div>
     </details>

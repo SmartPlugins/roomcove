@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { LIMITS } from "@/lib/room";
 import { FieldError, fieldProps } from "./RoomForm";
+import { DictationField } from "./VoiceInput";
 import styles from "./room.module.css";
 
 type Props = {
@@ -46,21 +47,23 @@ export function MustStayField({ items, newItem, error, onItems, onNewItem }: Pro
         </ul>
       )}
       <div className={styles.addRow}>
-        <input
-          ref={input}
-          {...fieldProps("must-stay", error)}
-          autoComplete="off"
-          enterKeyHint="done"
-          maxLength={LIMITS.mustStayLength}
-          placeholder="For example: the grey sofa"
-          value={newItem}
-          onChange={(event) => onNewItem(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
-            event.preventDefault();
-            add();
-          }}
-        />
+        <DictationField label="what must stay" onText={(text) => onNewItem(newItem.trim() ? `${newItem} ${text}` : text)}>
+          <input
+            ref={input}
+            {...fieldProps("must-stay", error)}
+            autoComplete="off"
+            enterKeyHint="done"
+            maxLength={LIMITS.mustStayLength}
+            placeholder="For example: the grey sofa"
+            value={newItem}
+            onChange={(event) => onNewItem(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
+              event.preventDefault();
+              add();
+            }}
+          />
+        </DictationField>
         <button className={styles.secondary} type="button" disabled={items.length >= LIMITS.mustStayItems} onClick={add}>
           Add
         </button>

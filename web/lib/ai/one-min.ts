@@ -5,6 +5,7 @@ import type { Answers } from "../room.ts";
 import { briefPrompt, parseBrief } from "./brief.ts";
 import { dig, download, realNetwork, requestJson, type Network } from "./http.ts";
 import { narrowerPrompt, optionsPrompt, parseNarrower, parseOptions } from "./options.ts";
+import { parseSpokenForm, spokenFormPrompt } from "./speech-form.ts";
 import type { Checked } from "./reply.ts";
 import { AiError, type ImageEditor, type OptionWriter, type RoomReader } from "./types.ts";
 
@@ -34,6 +35,14 @@ export function createOneMinWriter(key: string, network: Network = realNetwork):
       return client.ask((problems) => optionsPrompt(brief, problems), (reply) => parseOptions(reply, brief), { images: [image] });
     },
     findNarrower: (brief, items) => client.ask(() => narrowerPrompt(brief, items), (reply) => parseNarrower(reply, brief, items.length), { attempts: 1 }),
+  };
+}
+
+/** Text only, so no photo is uploaded. Used to turn a spoken description into form answers. */
+export function createOneMinExtractor(key: string, network: Network = realNetwork) {
+  const client = createClient(key, network);
+  return {
+    extract: (transcript: string) => client.ask((problems) => spokenFormPrompt(transcript, problems), parseSpokenForm, {}),
   };
 }
 
