@@ -17,6 +17,7 @@
 /* A shadow shows at the top or bottom edge while there is more text that way. */
 .instruction { max-height: 340px; margin-top: 14px; padding: 16px; overflow-y: auto; border-radius: 12px; background: linear-gradient(var(--rc-sand) 40%, transparent) top / 100% 56px local, linear-gradient(transparent, var(--rc-sand) 60%) bottom / 100% 56px local, linear-gradient(rgba(31, 42, 51, .28), transparent) top / 100% 20px, linear-gradient(transparent, rgba(31, 42, 51, .28)) bottom / 100% 20px, var(--rc-sand); background-repeat: no-repeat; font-size: 15px; line-height: 23px; white-space: pre-line; overflow-wrap: anywhere; }
 .outcome { font-size: 15px; line-height: 23px; }
+.brief { white-space: pre-wrap; font-size: 13px; line-height: 19px; }
 .outcome h3 { margin: 14px 0 4px; font-size: 15px; }
 .outcome ul { margin: 0; padding-left: 20px; }
 

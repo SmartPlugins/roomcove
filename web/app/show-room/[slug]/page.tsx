@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ExampleViewer } from "@/components/ExampleViewer";
 import { RoomPage } from "@/components/RoomPage";
 import { formatCents, toCents } from "@/lib/money";
-import { imageAddress, SHOW_AI_REPLY, visibleExamples } from "@/lib/show-room";
+import { imageAddress, SHOWROOM_SHOW_TECHPANEL, visibleExamples } from "@/lib/show-room";
 import styles from "../show-room.module.css";
 
 // Any other address, such as an unpublished example in production, answers 404.
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/show-room/[slug]"
 
 export default async function ExamplePage({ params }: PageProps<"/show-room/[slug]">) {
   const { example, previous, next } = await findExample(params);
-  const { id, title, published, width, height, alt, words, budgetUsd, instruction, aiReply, result } = example;
+  const { id, title, published, width, height, alt, words, budgetUsd, instruction, brief, result } = example;
   return (
     <RoomPage
       wide
@@ -57,7 +57,7 @@ export default async function ExamplePage({ params }: PageProps<"/show-room/[slu
           </section>
         </div>
 
-        <div className={SHOW_AI_REPLY ? styles.pair : styles.single}>
+        <div className={SHOWROOM_SHOW_TECHPANEL ? styles.pair : styles.single}>
           <section className={styles.card} aria-labelledby="instruction">
             <h2 id="instruction">What RoomCove sent to the AI</h2>
             <p className={styles.source}>The exact instruction, sent with the photo</p>
@@ -67,12 +67,12 @@ export default async function ExamplePage({ params }: PageProps<"/show-room/[slu
             </div>
           </section>
 
-          {SHOW_AI_REPLY && (
+          {SHOWROOM_SHOW_TECHPANEL && (
             <section className={styles.card} aria-labelledby="reply">
-              <h2 id="reply">What the AI sent back</h2>
-              <p className={styles.source}>Technical view, for the build. Hide it with SHOW_AI_REPLY in lib/show-room.ts.</p>
-              <div className={styles.instruction} role="region" aria-labelledby="reply" tabIndex={0}>
-                {aiReply ?? "Not saved for this room yet."}
+              <h2 id="reply">The brief</h2>
+              <p className={styles.source}>The brief that went into the image, for the build. It shows only when SHOWROOM_SHOW_TECHPANEL is on or true in the environment.</p>
+              <div className={`${styles.instruction} ${styles.brief}`} role="region" aria-labelledby="reply" tabIndex={0}>
+                {brief ? JSON.stringify(brief, null, 2) : "No brief saved for this room yet."}
               </div>
             </section>
           )}

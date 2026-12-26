@@ -1,6 +1,8 @@
 // The rooms in the Show Room. To add one, add an entry here and make its
 // images with `npm run show-room-image` (see README.md).
 
+import type { RoomBrief } from "./ai/types.ts";
+
 export type ShowRoomResult = {
   /** The AI model that made the image, as visitors should read it. */
   model: string;
@@ -33,14 +35,14 @@ export type ShowRoomExample = {
   budgetUsd?: number;
   /** Exactly the text that was sent to the AI to make the result. */
   instruction: string;
-  /** What the AI sent back with the image, saved when it was made. Shown in the technical panel. */
-  aiReply?: string;
+  /** The brief from the brief step, the input to the image generator. Shown on the page for the build. */
+  brief?: RoomBrief;
   /** Only for a real image made by AI from this instruction, once checked. Never a sample. */
   result: ShowRoomResult;
 };
 
-/** Shows what the AI sent back on each example page. For the build only: set to false to hide it for visitors. */
-export const SHOW_AI_REPLY = true;
+/** Shows the technical panel (the brief) on the example pages and the Room Studio result page, for the build only. On when SHOWROOM_SHOW_TECHPANEL is set to on or true in the environment (for example in .env.local). */
+export const SHOWROOM_SHOW_TECHPANEL = ["on", "true"].includes(process.env.SHOWROOM_SHOW_TECHPANEL ?? "");
 
 export const SHOW_ROOM: ShowRoomExample[] = [
   {
@@ -65,7 +67,6 @@ Make these changes:
 Overall feel: warm, in the room's current style. New pieces match the room's existing grey window frame and pale concrete floor.
 
 Apart from the changes above, everything looks the same as in image 1. The ceiling keeps its finish, visible wires and pipes stay, and the room has the same number of switches, sockets, lights, doors and drawers. New furniture has the stated size, colour and position, is realistic in size, rests on the floor, and has shadows that match the daylight from the back window.`,
-    aiReply: "Model gemini-nano-banana-3 (Nano Banana 3, through 1min.AI). The image came back in 11.5 seconds. No seed or cost was returned.",
     result: {
       model: "Nano Banana 3",
       alt: "The same kitchen with warm white walls, teal cabinets with brass handles, a pale stone worktop with a sink and brass tap, and a white unit on the right wall",
@@ -189,7 +190,6 @@ Make these changes:
 Overall feel: cosy, in a modern style. New pieces match the room's existing dark, cosy tones, dark wood and soft fabric.
 
 Apart from the changes above, everything looks the same as in image 1. The ceiling keeps its finish, visible wires and pipes stay, and the room has the same number of switches, sockets, lights, doors and drawers. New furniture has the stated size, colour and position, is realistic in size, rests on the floor, and has shadows that match the low, warm light.`,
-    aiReply: "Model gemini-nano-banana-3 (Nano Banana 3, through 1min.AI). The image came back in 13.7 seconds. No seed or cost was returned.",
     result: {
       model: "Nano Banana 3",
       alt: "The same room with three reclining seats facing a large screen on a charcoal wall, a ceiling projector and a wine cabinet",
@@ -233,7 +233,6 @@ Make these changes:
 Overall feel: warm, in the room's current style. New pieces match the room's existing light, airy tones, light oak and soft fabric.
 
 Apart from the changes above, everything looks the same as in image 1. The ceiling keeps its finish, visible wires and pipes stay, and the room has the same number of switches, sockets, lights, doors and drawers. New furniture has the stated size, colour and position, is realistic in size, rests on the floor, and has shadows that match the bright daylight.`,
-    aiReply: "Model gemini-nano-banana-3 (Nano Banana 3, through 1min.AI). The image came back in 11.6 seconds. No seed or cost was returned.",
     result: {
       model: "Nano Banana 3",
       alt: "The same living room with blush pink walls, a sand rug, orange cushions on the grey sofa and a floor lamp",

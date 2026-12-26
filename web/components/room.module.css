@@ -1,5 +1,5 @@
 /* The room form and the saved room page. Colours come from globals.css. */
-.page { position: relative; display: flex; flex-direction: column; min-height: 100svh; background: radial-gradient(ellipse at top right, rgb(58 111 121 / 7%), transparent 60%), var(--rc-sand); }
+.page { position: relative; display: flex; flex-direction: column; min-height: 100svh; }
 .main { width: 100%; max-width: 720px; margin: 0 auto; padding: clamp(8px, 1.5vw, 20px) 24px clamp(48px, 8vw, 96px); }
 .studioTitle { margin: 0 0 24px; }
 .main h1 { max-width: 24ch; font-size: clamp(26px, 3.2vw, 36px); }

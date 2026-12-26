@@ -2,7 +2,7 @@ import Link from "next/link";
 import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { BrandMotion } from "@/components/BrandMotion";
+import Image from "next/image";
 import { LandingTagline } from "@/components/LandingTagline";
 import { visibleExamples } from "@/lib/show-room";
 
@@ -35,7 +35,8 @@ export default function Home() {
             </Link>
           )}
           <div className="landing-reveal glass-panel">
-            <BrandMotion variant="hero" />
+            <Image className="brand-reveal-poster" src="/brand/roomcove-brand-poster.png"
+              alt="RoomCove: Your room, reimagined. Live it!" width={2444} height={735} unoptimized loading="eager" />
           </div>
         </main>
       </div>

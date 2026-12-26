@@ -22,7 +22,7 @@ export function secureWebhookUrl(value: string | undefined): string | null {
 
 /** Reads the image webhook address and its optional secret. */
 export function n8nSettings(env: Record<string, string | undefined>): N8nSettings | null {
-  const url = secureWebhookUrl(env.N8N_IMAGE_WEBHOOK_URL);
+  const url = secureWebhookUrl(env.N8N_REDESIGN_WEBHOOK_URL);
   if (!url) return null;
   return { url, secret: env.N8N_WEBHOOK_SECRET?.trim() || null };
 }

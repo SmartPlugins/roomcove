@@ -13,6 +13,7 @@ import { applyChoice, OPTION_NAMES } from "@/lib/design";
 import { formatCents, toCents } from "@/lib/money";
 import { totalCents } from "@/lib/plan";
 import { findDesign } from "../find-design";
+import { SHOWROOM_SHOW_TECHPANEL } from "@/lib/show-room";
 
 export default async function ResultPage({ params }: PageProps<"/room/[id]/result">) {
   const room = await findDesign(params);
@@ -62,6 +63,15 @@ export default async function ResultPage({ params }: PageProps<"/room/[id]/resul
         </StepButton>
         <p className={styles.hint}>Try again makes a new image of the same changes. It counts as one of today&apos;s redesigns.</p>
       </div>
+      {SHOWROOM_SHOW_TECHPANEL && (
+        <section className={design.option} aria-labelledby="brief">
+          <h2 id="brief">The brief</h2>
+          <p className={styles.hint}>The brief we received, the input to the image generator. Shown only when SHOWROOM_SHOW_TECHPANEL=on is set in the environment.</p>
+          <div role="region" aria-labelledby="brief" tabIndex={0} style={{ whiteSpace: "pre-wrap", fontSize: 13, lineHeight: "19px" }}>
+            {JSON.stringify(brief, null, 2)}
+          </div>
+        </section>
+      )}
     </RoomPage>
   );
 }

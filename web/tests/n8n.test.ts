@@ -12,12 +12,12 @@ const settings = { url: "https://n8n.example.test/webhook/room-image", secret: "
 
 test("the webhook needs https, or http only for a local n8n", () => {
   assert.equal(n8nSettings({}), null);
-  assert.equal(n8nSettings({ N8N_IMAGE_WEBHOOK_URL: "" }), null);
-  assert.equal(n8nSettings({ N8N_IMAGE_WEBHOOK_URL: "not a url" }), null);
-  assert.equal(n8nSettings({ N8N_IMAGE_WEBHOOK_URL: "http://n8n.example.test/webhook/x" }), null);
-  assert.equal(n8nSettings({ N8N_IMAGE_WEBHOOK_URL: "http://localhost:5678/webhook/x" })?.url, "http://localhost:5678/webhook/x");
-  assert.equal(n8nSettings({ N8N_IMAGE_WEBHOOK_URL: "https://n8n.example.test/webhook/x" })?.secret, null);
-  assert.equal(n8nSettings({ N8N_IMAGE_WEBHOOK_URL: "https://n8n.example.test/webhook/x", N8N_WEBHOOK_SECRET: " k " })?.secret, "k");
+  assert.equal(n8nSettings({ N8N_REDESIGN_WEBHOOK_URL: "" }), null);
+  assert.equal(n8nSettings({ N8N_REDESIGN_WEBHOOK_URL: "not a url" }), null);
+  assert.equal(n8nSettings({ N8N_REDESIGN_WEBHOOK_URL: "http://n8n.example.test/webhook/x" }), null);
+  assert.equal(n8nSettings({ N8N_REDESIGN_WEBHOOK_URL: "http://localhost:5678/webhook/x" })?.url, "http://localhost:5678/webhook/x");
+  assert.equal(n8nSettings({ N8N_REDESIGN_WEBHOOK_URL: "https://n8n.example.test/webhook/x" })?.secret, null);
+  assert.equal(n8nSettings({ N8N_REDESIGN_WEBHOOK_URL: "https://n8n.example.test/webhook/x", N8N_WEBHOOK_SECRET: " k " })?.secret, "k");
 });
 
 // --- Request ---

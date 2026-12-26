@@ -31,7 +31,7 @@ Then send me the public domain only. Don't paste passwords or the encryption key
 ## After it is running
 
 - `workflows/.env.local`: set `N8N_BASE_URL` to the public domain, and `N8N_API_KEY` to a key from n8n's settings.
-- `web/.env.local`: set `N8N_IMAGE_WEBHOOK_URL` to `https://<domain>/webhook/room-image` and `N8N_WEBHOOK_SECRET` to the same secret as in n8n.
+- `web/.env.local`: set `N8N_REDESIGN_WEBHOOK_URL` to `https://<domain>/webhook/room-image` and `N8N_WEBHOOK_SECRET` to the same secret as in n8n.
 
 ## Notes
 

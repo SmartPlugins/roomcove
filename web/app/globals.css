@@ -20,7 +20,7 @@
 
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--rc-sand); color: var(--rc-ink); font: 16px/1.6 var(--font-body); font-optical-sizing: none; overflow-x: clip; }
+body { isolation: isolate; margin: 0; background: var(--rc-sand); color: var(--rc-ink); font: 16px/1.6 var(--font-body); font-optical-sizing: none; overflow-x: clip; }
 a { color: inherit; }
 p { margin: 0; }
 :focus-visible { outline: 3px solid var(--rc-teal); outline-offset: 3px; }

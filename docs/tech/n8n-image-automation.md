@@ -6,10 +6,10 @@ The redesign step can send its image job to an n8n workflow instead of calling t
 
 Set these in `web/.env.local` (see `web/.env.example`):
 
-- `N8N_IMAGE_WEBHOOK_URL`: the workflow's production webhook. Must be `https://`, or `http://localhost` for a local n8n.
+- `N8N_REDESIGN_WEBHOOK_URL`: the workflow's production webhook. Must be `https://`, or `http://localhost` for a local n8n.
 - `N8N_WEBHOOK_SECRET`: optional. Sent as the `X-Webhook-Secret` header. Check it in the workflow before doing any work.
 
-When `N8N_IMAGE_WEBHOOK_URL` is empty, the app uses the image model in `web/lib/settings.ts` as before. Briefs and options still come from 1min.AI.
+When `N8N_REDESIGN_WEBHOOK_URL` is empty, the app uses the image model in `web/lib/settings.ts` as before. Briefs and options still come from 1min.AI.
 
 ## Request (app to n8n)
 
