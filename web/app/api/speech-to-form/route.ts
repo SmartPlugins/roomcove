@@ -1,0 +1,48 @@
+import { createOneMinExtractor } from "@/lib/ai/one-min";
+import { oneMinKey, smallestKey } from "@/lib/ai/keys";
+import { transcribeClip } from "@/lib/ai/smallest";
+import { AiError } from "@/lib/ai/types";
+import type { SpokenForm } from "@/lib/ai/speech-form";
+import { ipLimitRefusal } from "@/lib/ip-limit";
+
+export const maxDuration = 120;
+
+const MAX_AUDIO_BYTES = 10 * 1024 * 1024;
+const NO_STORE = { "Cache-Control": "no-store" };
+
+/** Takes one spoken clip and answers with the form fields it could hear. Anything unmatched goes to ideas. */
+export async function POST(request: Request) {
+  const refusal = await ipLimitRefusal(request, "text");
+  if (refusal) return refusal;
+
+  const smallest = smallestKey();
+  const onemin = oneMinKey();
+  if (!smallest || !onemin) return fail("Voice entry isn't set up yet.", 503);
+
+  const form = await request.formData().catch(() => null);
+  const audio = form?.get("audio");
+  if (!(audio instanceof Blob) || audio.size === 0) return fail("No recording was received.", 400);
+  if (audio.size > MAX_AUDIO_BYTES) return fail("That recording is too long. Keep it under a minute.", 413);
+
+  try {
+    const transcript = await transcribeClip(smallest, new Uint8Array(await audio.arrayBuffer()), audio.type);
+    if (!transcript) return Response.json({ form: spokenNothing("") }, { headers: NO_STORE });
+
+    const spoken = await createOneMinExtractor(onemin).extract(transcript);
+    const matched = spoken.budgetUsd !== null || spoken.roomType !== null || spoken.style !== null || spoken.mood !== null;
+    // When nothing matched a field, the whole sentence goes to the change notes, as the person said it.
+    const result: SpokenForm = { ...spoken, ideas: matched ? spoken.ideas : transcript };
+    return Response.json({ form: result }, { headers: NO_STORE });
+  } catch (error) {
+    if (error instanceof AiError) return fail(error.message, 502);
+    throw error;
+  }
+}
+
+function spokenNothing(ideas: string): SpokenForm {
+  return { budgetUsd: null, roomType: null, style: null, mood: null, ideas };
+}
+
+function fail(message: string, status: number) {
+  return Response.json({ errors: { form: message } }, { status, headers: NO_STORE });
+}
