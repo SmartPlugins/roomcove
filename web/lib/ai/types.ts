@@ -99,7 +99,7 @@ export interface ImageEditor {
   edit(request: EditRequest): Promise<EditedImage>;
 }
 
-export type AiErrorReason = "blocked" | "slow" | "failed";
+export type AiErrorReason = "blocked" | "slow" | "failed" | "not_room";
 
 /** A failed AI call. The message is for the server log, and never contains keys or photo addresses. */
 export class AiError extends Error {

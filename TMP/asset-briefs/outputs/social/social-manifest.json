@@ -1,0 +1,20 @@
+{
+  "brief": "asset-briefs\\briefs\\social-share-card.md",
+  "generation": "Built-in image_gen for original illustrations; deterministic layout/type composition for brand elements.",
+  "pillow_version": "11.3.0",
+  "generated_source_sha256": {
+    "hero-desktop.png": "4337bb27c58b74244642f589999fc76d387cbb5c271831e6846859e3ae3b4378",
+    "hero-mobile.png": "176b72fd1a54d92d94d6239176f65e31374059cdece3cb794fd65ce6e2fd168f",
+    "results-empty.png": "67ba355284b0b627e581760242f1c0f08f544f6fbbf298f522fa41bafce9e6cc",
+    "results-saved.png": "036c5e20ef1fdee12d4d6868f2249e018ca7a0dc618c749fd1d3e863e4f317cd",
+    "room-base.png": "65270e1533196a4a712023ea6df95259aa61504f46114e66e62baf308a3b7b96",
+    "spark.png": "689bb1903d64282ea762ffb677b07ad86353bcceb5a57624a937ee8d457ef9fc"
+  },
+  "outputs": {
+    "roomcove-room-thumbnail.png": "787c652b26c6486a11b78fe82409529264210e689a658eecfa44ff08ab585725",
+    "roomcove-social-card-preview-300.png": "2f39c17137a9932e3b47c5f487752ec6302e07ef52438b0a1999f941d611ab38",
+    "roomcove-social-card-preview-600.png": "8351f721ef38df2720f9faf72a89c9b07033926c2aa75120f14326328507c186",
+    "roomcove-social-card.png": "efd1456a478d72b76e2ed23c11bd774403936ad3820ab6fd2838c47996dba817",
+    "roomcove-social-card.svg": "5ca657461375dafc9df1ef9db3b2367c59ccc2e1d15f8b53ff373be53ed0f27e"
+  }
+}

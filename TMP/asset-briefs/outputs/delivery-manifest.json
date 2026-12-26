@@ -1,0 +1,738 @@
+{
+  "date": "2026-12-25",
+  "status": "Created locally; visual review available through index.html",
+  "python": "3.14.7",
+  "pillow": "11.3.0",
+  "numpy": "2.5.1",
+  "encoder": "FFmpeg; exact build recorded in animation/encoder-version.txt",
+  "animation": {
+    "native_dimensions": [
+      2444,
+      735
+    ],
+    "fps": 30,
+    "seconds": 13,
+    "lossless_frames": 390,
+    "final_hold_frames": 75,
+    "primary": "animation/roomcove-brand-reveal.webm",
+    "video_codec": "VP9 with alpha",
+    "webm_settings": {
+      "pixel_format": "yuva420p",
+      "crf": 24,
+      "cpu_used": 3,
+      "threads": 4
+    },
+    "editing_master": "ProRes 4444, yuva444p10le, alpha_bits=16",
+    "gif_duration_ms": 13530,
+    "preview_mp4": "Opaque sand composition; 2444x736 padded for 4:2:0 compatibility."
+  },
+  "verification": {
+    "passed_checks": 100,
+    "actual_browser_webm_alpha": 0,
+    "final_lossless_hold_matches_static_reference": true
+  },
+  "limitations": [
+    "Presentation native source is HTML/CSS, not PPTX.",
+    "Email was browser-tested, not tested in Outlook/Gmail.",
+    "Generated room-base/spark are reconstructed intermediate layers.",
+    "GIF has binary transparency; MP4 preview has an opaque sand background."
+  ],
+  "files": {
+    "animation/animation-manifest.json": {
+      "bytes": 17954,
+      "sha256": "3c203f762b5908b46c8c7d083f2d58e68f478b1e710c355b90012075360fbbc6"
+    },
+    "animation/encoder-version.txt": {
+      "bytes": 516,
+      "sha256": "1d1502a97d67ea8a7cad52de608103c460446d479101e11b8db06e0a4510529c"
+    },
+    "animation/layers/cove-interior-mask.png": {
+      "bytes": 1323,
+      "sha256": "f96b4dff4a02f4891dd618be9d65986076d141d156c4ccfc3f910a2850e9d116"
+    },
+    "animation/layers/floor-mask.png": {
+      "bytes": 2040,
+      "sha256": "e5453282d3d3b9d26569e401b756735255ce48efdb90c887ad644a7d9aafa104"
+    },
+    "animation/layers/glyphs/01-0059.png": {
+      "bytes": 2811,
+      "sha256": "4b59172eafa7562394656be54df0764e27762535d71bcbf3332dc75eb30c812e"
+    },
+    "animation/layers/glyphs/01-0059.svg": {
+      "bytes": 465,
+      "sha256": "4df7ee94f43bfe75a29fe10ee16b8c632aec33adb88b6e8cf6642bf58a5cb45d"
+    },
+    "animation/layers/glyphs/02-006f.png": {
+      "bytes": 3727,
+      "sha256": "1a935747814f3f2fc8ccadb7c7e5df3eacef27c5e28ae170494322f410bcec69"
+    },
+    "animation/layers/glyphs/02-006f.svg": {
+      "bytes": 719,
+      "sha256": "3e0a75b3d83638fc2f871d6eadef87811b72dd27849c83b1a6a12b61d17e4a9a"
+    },
+    "animation/layers/glyphs/03-0075.png": {
+      "bytes": 1057,
+      "sha256": "5f13935409fc8f167a532f61e73417301a90aee06efbc062ea995423b48983fe"
+    },
+    "animation/layers/glyphs/03-0075.svg": {
+      "bytes": 480,
+      "sha256": "250ce5bb4b9db820461ccb986e7d0717e3cde98ff25bcf566b197c17a56de0e0"
+    },
+    "animation/layers/glyphs/04-0072.png": {
+      "bytes": 994,
+      "sha256": "dff2e43fef011f776d33d31b43b39139643c22a0c09e5dff14433a2579d4354d"
+    },
+    "animation/layers/glyphs/04-0072.svg": {
+      "bytes": 474,
+      "sha256": "ddd7611364206839766e300b7249ab45a440fb16dc286cdd087fb56d7736ad83"
+    },
+    "animation/layers/glyphs/05-0072.png": {
+      "bytes": 953,
+      "sha256": "f0b33892ba5fd189e4223b18d577095a1d5af32b5b56f3f0de9da106057c675e"
+    },
+    "animation/layers/glyphs/05-0072.svg": {
+      "bytes": 474,
+      "sha256": "2e91e86a30622e5b5a86e03d08741817aff112f9b3eda427d55999e9f8d654a9"
+    },
+    "animation/layers/glyphs/06-006f.png": {
+      "bytes": 3752,
+      "sha256": "c689118b6c7deeacb8d0d3f6845f3260ddaf011bf329b7550a7ae33a98311c99"
+    },
+    "animation/layers/glyphs/06-006f.svg": {
+      "bytes": 720,
+      "sha256": "3263736750fe33c35044bad0499c5334a3abdc5080ada9788edca0b602f1db0f"
+    },
+    "animation/layers/glyphs/07-006f.png": {
+      "bytes": 3724,
+      "sha256": "438964239ce4ecf5f4244ce1d548b5265db397777942cae780d87a6305811c4c"
+    },
+    "animation/layers/glyphs/07-006f.svg": {
+      "bytes": 720,
+      "sha256": "da5652dd07092551c40e4dc6dcc5a262a67173aac715261f4425f1e870c8feb7"
+    },
+    "animation/layers/glyphs/08-006d.png": {
+      "bytes": 1363,
+      "sha256": "f4bfd994590fe70dda93777944a56c87bc23b1c3cbb39d66edfadf9a3d179fe0"
+    },
+    "animation/layers/glyphs/08-006d.svg": {
+      "bytes": 437,
+      "sha256": "5295744cbe8ca7edc3d91cb2a602707a47c35c144bbd3465cf91cd6dfdbddb1e"
+    },
+    "animation/layers/glyphs/09-002c.png": {
+      "bytes": 1008,
+      "sha256": "1b70e7d0051de95b149f38b2e3cf083d64129dcb8af781e03d2b112a3db91b5a"
+    },
+    "animation/layers/glyphs/09-002c.svg": {
+      "bytes": 366,
+      "sha256": "f16850256567fd6f1b8c8cd6e7547a87ae2628aa00dcbd4033500e5b6e98bd19"
+    },
+    "animation/layers/glyphs/10-0072.png": {
+      "bytes": 917,
+      "sha256": "00d2407a648ac5bf2fd20d7d5f29c1082307149c805c0430142196d7854c2333"
+    },
+    "animation/layers/glyphs/10-0072.svg": {
+      "bytes": 474,
+      "sha256": "da5ff6c81d58be1eed6bbce02ef8acb4e8c05900ebf3e1c08f63fe5bbfa3dcb9"
+    },
+    "animation/layers/glyphs/11-0065.png": {
+      "bytes": 3736,
+      "sha256": "43a99d05485b8e7a7aaeb05526f5dabd03b04ab790f912b188f1d304d2f48dbd"
+    },
+    "animation/layers/glyphs/11-0065.svg": {
+      "bytes": 609,
+      "sha256": "6d737364ce7bd7318856fd7211e373a64069381729fcf6fc849f9ca2db4984b0"
+    },
+    "animation/layers/glyphs/12-0069.png": {
+      "bytes": 1023,
+      "sha256": "72d7eed89b52e28670ef30f2e97598c0d7a6b6a9b16dc25876214a253c8ea7ad"
+    },
+    "animation/layers/glyphs/12-0069.svg": {
+      "bytes": 496,
+      "sha256": "dcb1cf8fc416785660c2f6070305534ddeaedf635cdc6b3b76368e4613fae954"
+    },
+    "animation/layers/glyphs/13-006d.png": {
+      "bytes": 1379,
+      "sha256": "472023320f5fb7ff417bdecae7f7ca1e46bf2a370708aa2fb6e4f280eea19fc8"
+    },
+    "animation/layers/glyphs/13-006d.svg": {
+      "bytes": 437,
+      "sha256": "1950cd34524cb23bf536db7c994a120e310e481297017f183a1ce6eb88c997f2"
+    },
+    "animation/layers/glyphs/14-0061.png": {
+      "bytes": 2552,
+      "sha256": "9bdc0e412958bd2e8787fb1ec31bd2d01927e7ed9967c082654e16d76b56414a"
+    },
+    "animation/layers/glyphs/14-0061.svg": {
+      "bytes": 547,
+      "sha256": "0a19d4ddf3b6bb19ec52fcf3409accee11c54a6173f297f6f90aa4783a1773bf"
+    },
+    "animation/layers/glyphs/15-0067.png": {
+      "bytes": 3756,
+      "sha256": "0300d118296fc4b6aaa92efc0976dff05049a93aba7c68c6887ef7ae78bc75fd"
+    },
+    "animation/layers/glyphs/15-0067.svg": {
+      "bytes": 641,
+      "sha256": "b566b22e0241e70b7079e3e5bf2eb6035d7c7acd2a51090a6d35713d26947715"
+    },
+    "animation/layers/glyphs/16-0069.png": {
+      "bytes": 944,
+      "sha256": "306d5f76b00396f62d58f96b4aef4a3001fa703263db5f64c252555abfec21e9"
+    },
+    "animation/layers/glyphs/16-0069.svg": {
+      "bytes": 496,
+      "sha256": "8931c64dfc9484f30133f383ef77d0b8c004bc2c4ac549285150a4740305afac"
+    },
+    "animation/layers/glyphs/17-006e.png": {
+      "bytes": 1115,
+      "sha256": "1a0d95cc1641cbda891f949a0bb2680e4139cfb91192798569d6c45a317982e1"
+    },
+    "animation/layers/glyphs/17-006e.svg": {
+      "bytes": 487,
+      "sha256": "9cd1ee4d52f19023c755efe3c3a25f4608a0938934b1e7553b5729d8e8df1006"
+    },
+    "animation/layers/glyphs/18-0065.png": {
+      "bytes": 3718,
+      "sha256": "9375c6d95c7cc8c1846fa7777931a1e45ee8f0139195d88e346493d198f2f6fb"
+    },
+    "animation/layers/glyphs/18-0065.svg": {
+      "bytes": 609,
+      "sha256": "62f467927be6f50c3e37aafe5a3437c4d3aa50a55e706c80cefc423f69bb820b"
+    },
+    "animation/layers/glyphs/19-0064.png": {
+      "bytes": 2729,
+      "sha256": "bdc682daecf22c91f77559f3c625e7ea6fafaf53f31bb1415f30151e7367aa3b"
+    },
+    "animation/layers/glyphs/19-0064.svg": {
+      "bytes": 503,
+      "sha256": "2b1872bd77dd1ded8aabc759c190c3716effbbf2651257dc8653444985985d99"
+    },
+    "animation/layers/glyphs/20-002e.png": {
+      "bytes": 518,
+      "sha256": "ad98096d502018eb57936d540ee1225df2a5b1155fbd90564d355a301f001c7d"
+    },
+    "animation/layers/glyphs/20-002e.svg": {
+      "bytes": 431,
+      "sha256": "9ed408ae6f1d4acd74a1dd2926873fe3b3dca7674d56c8aa8c2501d7b8ed5fc0"
+    },
+    "animation/layers/glyphs/21-004c.png": {
+      "bytes": 1238,
+      "sha256": "5b3778f54585ad5871d919122c3ee7dd1ad605d278d226c607f17beb296e3561"
+    },
+    "animation/layers/glyphs/21-004c.svg": {
+      "bytes": 443,
+      "sha256": "695a7d9a7fc956ea5d3bf46b0df676187ceef0fa5b42c8e6a3d2b9bfbb7391ae"
+    },
+    "animation/layers/glyphs/22-0069.png": {
+      "bytes": 992,
+      "sha256": "6ac5981d20bc958a645822df6032a4674334bf0e74712fe34098994eb98cd49d"
+    },
+    "animation/layers/glyphs/22-0069.svg": {
+      "bytes": 497,
+      "sha256": "3d1ae5c9941086163942e20d9f6261076ab836832e7e101cbde1ce22e16566f2"
+    },
+    "animation/layers/glyphs/23-0076.png": {
+      "bytes": 3074,
+      "sha256": "d87b8385d23db2c1ec9b9d1f19de451f146dbb66a8ffd9e0cb6ce734ce242b94"
+    },
+    "animation/layers/glyphs/23-0076.svg": {
+      "bytes": 426,
+      "sha256": "daba78c33da3c9139412660f7dfe092cb5cb16aeb6dbe0b801c2e8576b2589e2"
+    },
+    "animation/layers/glyphs/24-0065.png": {
+      "bytes": 3736,
+      "sha256": "43a99d05485b8e7a7aaeb05526f5dabd03b04ab790f912b188f1d304d2f48dbd"
+    },
+    "animation/layers/glyphs/24-0065.svg": {
+      "bytes": 610,
+      "sha256": "9539b843a0b7cc93c0d88190a060bdbc8fc2fb57851740c31cd05e290d4a6e9b"
+    },
+    "animation/layers/glyphs/25-0069.png": {
+      "bytes": 1026,
+      "sha256": "63bd1457ba993b6ff71719f18f52c4676f50c47ab8edfdf59907b74f39dcea67"
+    },
+    "animation/layers/glyphs/25-0069.svg": {
+      "bytes": 497,
+      "sha256": "be029ec1b9c441be9559c2f525fc862d25b80145b7f884ab278890d98e67ad1c"
+    },
+    "animation/layers/glyphs/26-0074.png": {
+      "bytes": 1615,
+      "sha256": "5e78203ecf6f69c10822464d8a06368d59c9d534e1faac52ae74841cc73d21e5"
+    },
+    "animation/layers/glyphs/26-0074.svg": {
+      "bytes": 452,
+      "sha256": "d9946112249edb0190788af26366b1468594fb1816f7ce945737980168dda6ac"
+    },
+    "animation/layers/glyphs/27-0021.png": {
+      "bytes": 1368,
+      "sha256": "4eeeead918b19ece30669fe4bf130a76e78d04dd7e0817debe35ad011bfe02ed"
+    },
+    "animation/layers/glyphs/27-0021.svg": {
+      "bytes": 590,
+      "sha256": "25681c28378f85a92faa0120e78d247058769a4abd74a1fe2c41ee271ef53ee9"
+    },
+    "animation/layers/halo.png": {
+      "bytes": 180782,
+      "sha256": "c87c4588bfc320bee222141191ba2b3e39a946d05f15b9b6a4da949e6c7b83ef"
+    },
+    "animation/layers/layers-contact-sheet.png": {
+      "bytes": 193505,
+      "sha256": "284a9efbd268912b745ad0cd17f979bc0f7b6295eb4bcecbed399e751412dbdc"
+    },
+    "animation/layers/left-wall-mask.png": {
+      "bytes": 2065,
+      "sha256": "266f85f942bd5653eac7ea352270cf85bad1a868a9b180025757b970276d8166"
+    },
+    "animation/layers/lower-left-mask.png": {
+      "bytes": 1952,
+      "sha256": "cff16557a996f55dee85a3c3e4212b094b6ed3f68e5f6549ec728df1d210a6a7"
+    },
+    "animation/layers/lower-right-mask.png": {
+      "bytes": 1797,
+      "sha256": "b385403eaa17bd534c16b4db73720b43ea23bb5b72097884932431eb24ba3d85"
+    },
+    "animation/layers/registration.json": {
+      "bytes": 17763,
+      "sha256": "dbf5bae4ecbe02cc645f1d14afac4515f2baf1bb4d45eb58cbecdacafeb3e336"
+    },
+    "animation/layers/right-wall-mask.png": {
+      "bytes": 2041,
+      "sha256": "1bb4db509dc120076e269baab9d4f3e2fb9bd0ea373ad4e58185991920c5c962"
+    },
+    "animation/layers/room-base-spark-free.png": {
+      "bytes": 335793,
+      "sha256": "5ad5cb3085fa9128a17cdc2601cfae2586dd55ee0cd50d10a19773e216eca9ae"
+    },
+    "animation/layers/room-outlines.png": {
+      "bytes": 15601,
+      "sha256": "1b31a327dd0f220d05573933edf31b1ca7d08a8dfc86abf01f699edc1274d390"
+    },
+    "animation/layers/room-outlines.svg": {
+      "bytes": 408,
+      "sha256": "24c25b03f05c2c600cf25266acf101f63c3ca146fbee55b226d4bebd5e50f44c"
+    },
+    "animation/layers/room-reference.png": {
+      "bytes": 345298,
+      "sha256": "946f6fcaec97372518dc24e0eba09116d38a12e5f49259ecbe14d5a5391a37c0"
+    },
+    "animation/layers/spark.png": {
+      "bytes": 8916,
+      "sha256": "6cca6fc46f0207a677ad603e80bc3e9ca3291241b7f57db54a6669a115c48dbe"
+    },
+    "animation/layers/tagline-glyphs-contact-sheet.png": {
+      "bytes": 49403,
+      "sha256": "80af9ce665d2787d989bcd0c0c6d45389dea69a676c6e228fac6823ccb6f54ac"
+    },
+    "animation/layers/upper-rim-mask.png": {
+      "bytes": 2737,
+      "sha256": "c8256e82cbed228bb843013283a8ff9c43b57662c730fb7cc5be7d932c996961"
+    },
+    "animation/layers/wordmark-colored.png": {
+      "bytes": 60717,
+      "sha256": "5fb0efca42b4416b77ab43f807e794afc1e86022d27b794fa26fd184d34c6d3f"
+    },
+    "animation/layers/wordmark-outlines.png": {
+      "bytes": 44480,
+      "sha256": "3a5d7b61e7d05eb8a4059e5211ef2753e050acc03ef8c547de16641758725b79"
+    },
+    "animation/layers/wordmark-outlines.svg": {
+      "bytes": 8529,
+      "sha256": "41038f9205e23abfa4a0b9740bf17cdd1de0ace136bc312dc8c1d68e74aa6a85"
+    },
+    "animation/prores-alpha-check.png": {
+      "bytes": 2075368,
+      "sha256": "1d3e76e620e830419d6a07dd95845982fc440873c282e89f0343631ead54ffed"
+    },
+    "animation/review.html": {
+      "bytes": 2331,
+      "sha256": "9d78d073e41fa8b4ed4d8178aa4629e7633a052cb3f74e80e2c168b16aac44a2"
+    },
+    "animation/roomcove-brand-poster.png": {
+      "bytes": 471385,
+      "sha256": "15f1d0d0881ca5d602109bdf10b43f2b7ed60df63fbb95aef8bae4745b47e369"
+    },
+    "animation/roomcove-brand-reveal-alpha-master.mov": {
+      "bytes": 328155147,
+      "sha256": "58109b83eb4a5d79885afe13ae2c45a6a70e6d5edd06b215e9f86d928543906a"
+    },
+    "animation/roomcove-brand-reveal-sand-preview.mp4": {
+      "bytes": 824384,
+      "sha256": "e78c7dcb1c2be32768a95b9979a0cfbae70574c51b19bbf1057832a90730d3ab"
+    },
+    "animation/roomcove-brand-reveal.gif": {
+      "bytes": 3509196,
+      "sha256": "99c70f20cb4bf196b0d94b2509af11f618feadffbace7db1947c85ecda13e073"
+    },
+    "animation/roomcove-brand-reveal.webm": {
+      "bytes": 3242089,
+      "sha256": "426e0a10e2ff00f687a22ebfec590fe8fbb3bbce84e7114c42f711fa3f0946aa"
+    },
+    "animation/roomcove-brand-storyboard.png": {
+      "bytes": 403381,
+      "sha256": "b786edd1c7695eb92c869c86bce8d61f5aa99622755d8a4bae7f832afaf3d90e"
+    },
+    "animation/webm-alpha-check.png": {
+      "bytes": 584650,
+      "sha256": "ce33d6ac93ff5ed6a2d57fbfad51fc70984c7af628bb77279ddece884657ea34"
+    },
+    "delivery-validation.json": {
+      "bytes": 5835,
+      "sha256": "d21fb3edef7d71ff5857e0fc9a107aa44410a9c00113da842a15654f30b009a4"
+    },
+    "email/email-manifest.json": {
+      "bytes": 1225,
+      "sha256": "b06ff52e1d72223dcf58d138c2c3ec65ae0a16bc4039aeafefb1b403d0883d56"
+    },
+    "email/roomcove-email-desktop-preview.png": {
+      "bytes": 31592,
+      "sha256": "70208bc22647f211d6f0dab8d9e9b3c5eae5f5da628177e9ebb814804b2bea89"
+    },
+    "email/roomcove-email-image-blocked-preview.png": {
+      "bytes": 17424,
+      "sha256": "ce08d3c4107c2851bde7619296502477ed4a4840fab4455f1a221439c2d5a512"
+    },
+    "email/roomcove-email-image-blocked.html": {
+      "bytes": 1612,
+      "sha256": "b4ec0d7019deac7a36373c964ede0357201bcfc1cf1f086e5de90d06e0a12b4c"
+    },
+    "email/roomcove-email-logo-2x.png": {
+      "bytes": 49175,
+      "sha256": "82697374c0ed33e35cd4d91c28b85e6aa3967e1b2b72aa412f24d2d4d998ceb1"
+    },
+    "email/roomcove-email-mobile-preview.png": {
+      "bytes": 29717,
+      "sha256": "542e946a35847574e1f4afbdcd728e742a35950dc61bbc2446b5120665cab8d6"
+    },
+    "email/roomcove-email-sample.html": {
+      "bytes": 1607,
+      "sha256": "fb719ebed92150b74a7441fbc7c748b2d34dc1a701f935a28a2a56bb420fbca5"
+    },
+    "email/roomcove-email-template.html": {
+      "bytes": 1502,
+      "sha256": "dc7071eea31ad4a41212cded0fd63115c38a94623c48e35fbe18170e3edec6ea"
+    },
+    "generated-sources/hero-desktop.png": {
+      "bytes": 2277509,
+      "sha256": "4337bb27c58b74244642f589999fc76d387cbb5c271831e6846859e3ae3b4378"
+    },
+    "generated-sources/hero-mobile.png": {
+      "bytes": 2312938,
+      "sha256": "176b72fd1a54d92d94d6239176f65e31374059cdece3cb794fd65ce6e2fd168f"
+    },
+    "generated-sources/results-empty.png": {
+      "bytes": 1049895,
+      "sha256": "67ba355284b0b627e581760242f1c0f08f544f6fbbf298f522fa41bafce9e6cc"
+    },
+    "generated-sources/results-saved.png": {
+      "bytes": 1137977,
+      "sha256": "036c5e20ef1fdee12d4d6868f2249e018ca7a0dc618c749fd1d3e863e4f317cd"
+    },
+    "generated-sources/room-base.png": {
+      "bytes": 1577179,
+      "sha256": "65270e1533196a4a712023ea6df95259aa61504f46114e66e62baf308a3b7b96"
+    },
+    "generated-sources/spark.png": {
+      "bytes": 222942,
+      "sha256": "689bb1903d64282ea762ffb677b07ad86353bcceb5a57624a937ee8d457ef9fc"
+    },
+    "generation-record.md": {
+      "bytes": 7176,
+      "sha256": "b48c9e3ef051b59687c3a0b2a62d918a42f4227faa4b5031858b3c9474450487"
+    },
+    "generation-sources.json": {
+      "bytes": 888,
+      "sha256": "818e9b42b14bf48b079cf4819b87f10cd582e27dfd81326c9600d1adedab4724"
+    },
+    "hero/hero-manifest.json": {
+      "bytes": 1660,
+      "sha256": "dcc0d2b85c383be1c8d15aa55eadf4d935556f40735d1c58f571938cf485f309"
+    },
+    "hero/roomcove-hero-desktop-composition.svg": {
+      "bytes": 2656067,
+      "sha256": "939b421e227bb7b330ee0129c824cf3ccb5a7c17fb6ac49b3d3c62b96d18b08f"
+    },
+    "hero/roomcove-hero-desktop-crop-preview.png": {
+      "bytes": 2001326,
+      "sha256": "ae58e320a4d230533c654d29e944fd1771a17b95f1b02cc556b3a5958d0c5c5b"
+    },
+    "hero/roomcove-hero-desktop.png": {
+      "bytes": 1991863,
+      "sha256": "d657467b839ef5b0881bed167373acd5f42250c28cacdf08c14780b6eb939f36"
+    },
+    "hero/roomcove-hero-desktop.webp": {
+      "bytes": 200884,
+      "sha256": "0c89fd3d7c5837fbf9f9e49034aea465d0d0ce803d19d5c29c937ffc45625d5a"
+    },
+    "hero/roomcove-hero-mobile-composition.svg": {
+      "bytes": 1912751,
+      "sha256": "0386a40ac84e82470dfb047aedad8f921b9e6cd2573b32f1f185ddf1a0247237"
+    },
+    "hero/roomcove-hero-mobile-crop-preview.png": {
+      "bytes": 1439372,
+      "sha256": "2d789122a40e78a05b81b1b81afcfce9b630667ea932877692906ad0349dad6e"
+    },
+    "hero/roomcove-hero-mobile.png": {
+      "bytes": 1434378,
+      "sha256": "29f588be2b2c79386f2992de7badbcad42bad64cee2f7bd132479f52f6cb9ba5"
+    },
+    "hero/roomcove-hero-mobile.webp": {
+      "bytes": 158928,
+      "sha256": "e77328c28d0c790b888bf2ed718cd538fdef3ec5bb9861fcf020888773f48214"
+    },
+    "icons/apple-touch-icon.png": {
+      "bytes": 18619,
+      "sha256": "9baf06264fb4d20a549744664bd558298aef42227f8546bed7230e8754f609d4"
+    },
+    "icons/favicon.ico": {
+      "bytes": 5106,
+      "sha256": "c94b13a51ce077f7350c309a85906c43bdd3682970909a1699cc5b95b8b0cd8b"
+    },
+    "icons/icon-192.png": {
+      "bytes": 20655,
+      "sha256": "257da76ec23ba81191e47c8dd05ada9330e085fb6d9c5b4cc0953c5e2dcb409b"
+    },
+    "icons/icon-512.png": {
+      "bytes": 127255,
+      "sha256": "4e921bc2a572056d4626826e258ca9e3629c7a3e088af345b9de7338283b8454"
+    },
+    "icons/icons-manifest.json": {
+      "bytes": 2119,
+      "sha256": "c106115839076ff20298a3e7ec762acd1b5940fb9f8af8da3f5364067ce430af"
+    },
+    "icons/icons-preview.png": {
+      "bytes": 55681,
+      "sha256": "9905ee2c201d17294b0093c0a9e264108dd55edbc6040f078f343b427518a43f"
+    },
+    "icons/roomcove-icon-ink-1024.png": {
+      "bytes": 448297,
+      "sha256": "254a53521dadce2eaecb15c186284b20a265f810b7cc2a1da9b834995abeefc3"
+    },
+    "icons/roomcove-icon-transparent-1024.png": {
+      "bytes": 525459,
+      "sha256": "714c37e58e0ab027f1742f7091a253103c8195c577a3b6fbaf43b79e8efd8bdd"
+    },
+    "icons/roomcove-icon-transparent-128.png": {
+      "bytes": 12605,
+      "sha256": "37801c51d836ebf78f9678ce04bb7c17b692fb36cbfc0fa7a5d888d37d1d5381"
+    },
+    "icons/roomcove-icon-transparent-16.png": {
+      "bytes": 566,
+      "sha256": "db348e11aa8c74b06114447d3bea4e92cadd542bf9ae65a7c7812c582e50075d"
+    },
+    "icons/roomcove-icon-transparent-192.png": {
+      "bytes": 23831,
+      "sha256": "a048b887aaf70d631a8d0fd01c057f0f976e233e868f05945a6fefbf62d81da1"
+    },
+    "icons/roomcove-icon-transparent-32.png": {
+      "bytes": 1539,
+      "sha256": "4c352fd26e24ce150630c475849abf1a609c09e919a577c4488b182bf9560cb5"
+    },
+    "icons/roomcove-icon-transparent-48.png": {
+      "bytes": 2947,
+      "sha256": "ca0dcb278a7ba58eb54f94bbc1403278a5fb0266febf48f8690b9a6e2da616b8"
+    },
+    "icons/roomcove-icon-transparent-512.png": {
+      "bytes": 147375,
+      "sha256": "818a987777526db1f85e77b643951a299706374204c64ea98cab90cbe39d666d"
+    },
+    "icons/roomcove-icon-transparent-64.png": {
+      "bytes": 4551,
+      "sha256": "9d7ebdcf3899422818c8a448736aa17a242f6cc6ad96408a500b73fd9d505880"
+    },
+    "index.html": {
+      "bytes": 7431,
+      "sha256": "680923721c5b0e51cf0b69535b206fc3722a60d4d041895a7135f03270ad3c40"
+    },
+    "logo-variations/logo-variations-manifest.json": {
+      "bytes": 3244,
+      "sha256": "baad464953691468f2adf6ef48c3c1209a5283e4280b8b4f4585c953e554c274"
+    },
+    "logo-variations/roomcove-logo-horizontal-preview.png": {
+      "bytes": 382685,
+      "sha256": "2f22a1a9d67e5259ead7e1994d178165911a8fb101d68822bff44e9be81cc234"
+    },
+    "logo-variations/roomcove-logo-horizontal-tagline-preview.png": {
+      "bytes": 398078,
+      "sha256": "68bad6d420a05927fbc99aa6a9621968dd906b34f6dc9754b2b840e68234e201"
+    },
+    "logo-variations/roomcove-logo-horizontal-tagline.png": {
+      "bytes": 450640,
+      "sha256": "e37f17020151865ef84d10d724385580df187555876375b4b31d79573837d417"
+    },
+    "logo-variations/roomcove-logo-horizontal-tagline.svg": {
+      "bytes": 507681,
+      "sha256": "b1d9b59790eb70f5207f154a2d2ec5c17ddbdb7011c536c47e28f8bbe2aeefe4"
+    },
+    "logo-variations/roomcove-logo-horizontal.png": {
+      "bytes": 434572,
+      "sha256": "cb37781317e8360a76367fd21157544f237ca52e42983101bde78d937d0e2b52"
+    },
+    "logo-variations/roomcove-logo-horizontal.svg": {
+      "bytes": 500340,
+      "sha256": "f616f9aaaf331a4aaeee9d8b657383e722cf985d424d6446a738a4dcf2e64482"
+    },
+    "logo-variations/roomcove-logo-stacked-preview.png": {
+      "bytes": 333807,
+      "sha256": "615f21669c851191a3b36e66d5441786bc661bb58975df91943cb0127ab2c7fa"
+    },
+    "logo-variations/roomcove-logo-stacked.png": {
+      "bytes": 383086,
+      "sha256": "bbd02a687c89dc39c5975ba557bbf41cc96c6ddff2365555a28d6404bbccb7d2"
+    },
+    "logo-variations/roomcove-logo-stacked.svg": {
+      "bytes": 500348,
+      "sha256": "3d7cf593bb5a509a40c9b2bdb7307b6805a5a3b2932230a5efaa928d5b918163"
+    },
+    "logo-variations/roomcove-logo-variations-preview.png": {
+      "bytes": 416044,
+      "sha256": "a85b7fa65ab01b3abbc761b4a93fda188ee564b473e05a20789ff67471cb7b6b"
+    },
+    "presentations/presentation-manifest.json": {
+      "bytes": 652,
+      "sha256": "0cca554567f4aa12531a931be64424dcee87ed6659697d6abaf057346660a9b8"
+    },
+    "presentations/README.md": {
+      "bytes": 626,
+      "sha256": "4598e84bd3c790d0dcf22d7d43961335c5f9c05192dcf6deda5ba9a66d201ab0"
+    },
+    "presentations/roomcove-slide-01.png": {
+      "bytes": 1511945,
+      "sha256": "2ceccf414dc4a270ac54234e428ae19b4d7613b77bef32e4e3d9cf7d252e510d"
+    },
+    "presentations/roomcove-slide-02.png": {
+      "bytes": 225157,
+      "sha256": "efb639b40ddbbf1bcb83d5182d80a626beb06acb9f8c17a7b31a9c1d4d7d0a32"
+    },
+    "presentations/roomcove-slide-03.png": {
+      "bytes": 67028,
+      "sha256": "44829e6f025309c8f97456328eaa494b5ab894f23aec59cf77d9ce7e8b49fd06"
+    },
+    "presentations/roomcove-slide-04.png": {
+      "bytes": 71320,
+      "sha256": "73309c2befee369b768d7545a9411b7e8deca03bca5bbbd63e20c5f56f26921c"
+    },
+    "presentations/roomcove-slide-05.png": {
+      "bytes": 170327,
+      "sha256": "e303e453b9f2ad2ad4c5a670ee81a35f9d04610f60433d66363cf2d37e50707b"
+    },
+    "presentations/roomcove-slide-template-preview.png": {
+      "bytes": 423933,
+      "sha256": "77b19116d8a62e80a4438584fb626e22d9da77e3e2449a336bb0f77f87a9ec33"
+    },
+    "presentations/roomcove-slide-template-proof.pdf": {
+      "bytes": 2176872,
+      "sha256": "db540031b02610738b474cfbee20bd44527cbc902afdf3f1f1812a48b7ac33d2"
+    },
+    "presentations/roomcove-slide-template.html": {
+      "bytes": 6990549,
+      "sha256": "195bc66df171fb6567e5e744fd41d6d3633be1be94dabafbfcd5b2069d861c71"
+    },
+    "README.md": {
+      "bytes": 3454,
+      "sha256": "8d452c8209d5efec8c248c9ef0f9db9c3966b1a75ba7209b2e6de6d00ae069a3"
+    },
+    "results/results-manifest.json": {
+      "bytes": 1801,
+      "sha256": "34f5446f4e5ac243a76e1bcd1471c645a4719193aede0636d41c8b0e3e3f386f"
+    },
+    "results/roomcove-plan-saved-preview.png": {
+      "bytes": 249394,
+      "sha256": "127b1c7bd9c67ddc63d56154fb06879ef99db23eee3249d7f1dae2d0cbd26c34"
+    },
+    "results/roomcove-plan-saved-raster-composition.svg": {
+      "bytes": 280892,
+      "sha256": "d70c002d630eba62d02a437921009fbb794421eee075cb766ae6cb8d02d69129"
+    },
+    "results/roomcove-plan-saved.png": {
+      "bytes": 210485,
+      "sha256": "df10639f54348ef7addce1423bd328521429ca7fb12e31e16497fc4374c5f45c"
+    },
+    "results/roomcove-plan-saved.webp": {
+      "bytes": 137730,
+      "sha256": "aefa1197db05c6e7845890d5074dc4a584627d50b8a1eadf2591f25788d25a7f"
+    },
+    "results/roomcove-results-empty-preview.png": {
+      "bytes": 223922,
+      "sha256": "9124385674ab7e7250d9cf9d8db128bf4f74e2dca31f18db857f854fffcdeb0f"
+    },
+    "results/roomcove-results-empty-raster-composition.svg": {
+      "bytes": 259552,
+      "sha256": "d14dbe1ab55e0c2be461b44c280e20eb108caf2a50a7f6f0efb74baae8c02b31"
+    },
+    "results/roomcove-results-empty.png": {
+      "bytes": 194480,
+      "sha256": "b9417d9e74b41de8596aca80b184793b4f39d1ede020f0b0f968a1bb61a5e85d"
+    },
+    "results/roomcove-results-empty.webp": {
+      "bytes": 124624,
+      "sha256": "3343474e5d8cc82f98d808fd4d09f91e41561fa293b6a3e6686cc4fccde3977c"
+    },
+    "roomcove-assets-gallery-preview.png": {
+      "bytes": 698546,
+      "sha256": "12dda29dc77153a5b42459a3259aa3f54fc7d9921c5bf15126d51fa7fa1423d6"
+    },
+    "social/roomcove-room-thumbnail.png": {
+      "bytes": 43631,
+      "sha256": "787c652b26c6486a11b78fe82409529264210e689a658eecfa44ff08ab585725"
+    },
+    "social/roomcove-social-card-preview-300.png": {
+      "bytes": 25816,
+      "sha256": "2f39c17137a9932e3b47c5f487752ec6302e07ef52438b0a1999f941d611ab38"
+    },
+    "social/roomcove-social-card-preview-600.png": {
+      "bytes": 71436,
+      "sha256": "8351f721ef38df2720f9faf72a89c9b07033926c2aa75120f14326328507c186"
+    },
+    "social/roomcove-social-card.png": {
+      "bytes": 163795,
+      "sha256": "efd1456a478d72b76e2ed23c11bd774403936ad3820ab6fd2838c47996dba817"
+    },
+    "social/roomcove-social-card.svg": {
+      "bytes": 581768,
+      "sha256": "5ca657461375dafc9df1ef9db3b2367c59ccc2e1d15f8b53ff373be53ed0f27e"
+    },
+    "social/social-manifest.json": {
+      "bytes": 1338,
+      "sha256": "62888dd78442d3141495282b5cd1b7a750db6b871fde4aa635f33b1251fa0c0c"
+    },
+    "tagline/roomcove-tagline-preview.png": {
+      "bytes": 21400,
+      "sha256": "7cb42f66c0957fbedfeceb698dd7a09546ab56f44c2bc3474cdfd111fc51c581"
+    },
+    "tagline/roomcove-tagline.png": {
+      "bytes": 22306,
+      "sha256": "b07da84c5eca4a537e9ac7d97702557645c14ed8af1eb4fa0ed6b9647e77a7dc"
+    },
+    "tagline/roomcove-tagline.svg": {
+      "bytes": 7201,
+      "sha256": "5ce70c67ffdb98236b660b949cd6e92ede23236fa6589e2c10ddf286c958b3b6"
+    },
+    "tagline/roomcove-wordmark-tagline-preview.png": {
+      "bytes": 108441,
+      "sha256": "f26ea70faefe15916993b0ef421c68d72bab2eae03378b81c0355cd8dbf8999e"
+    },
+    "tagline/roomcove-wordmark-tagline.png": {
+      "bytes": 124406,
+      "sha256": "5ee73fab5224efb0be8772ef62eb4ce3abbd0f79ce089c06591380c9f89b034a"
+    },
+    "tagline/tagline-manifest.json": {
+      "bytes": 482,
+      "sha256": "9e0b396e5b59fa88ca87a6214a0f073f0c0d1a32c75232cacb349fa66bc8c638"
+    },
+    "wordmark/roomcove-wordmark-preview.png": {
+      "bytes": 57981,
+      "sha256": "48083110c0d8cdd4fb199f13b9dbd04e1a666a30200a800fb6d216ef8d4b410d"
+    },
+    "wordmark/roomcove-wordmark.png": {
+      "bytes": 61744,
+      "sha256": "abdcebb419b2056af9e5cecbfa3b9a23c7ba68042453ef2ea8645dbce2db948b"
+    },
+    "wordmark/roomcove-wordmark.svg": {
+      "bytes": 17676,
+      "sha256": "027efdb78d5bd5051b06f6ad01559f456b81335d9809be4109e6b77c20a73d5b"
+    },
+    "wordmark/wordmark-manifest.json": {
+      "bytes": 699,
+      "sha256": "b9997d3380063e204696ebe3f01421e037ed38b8b5b5cf2449fa5138e3f165be"
+    }
+  }
+}

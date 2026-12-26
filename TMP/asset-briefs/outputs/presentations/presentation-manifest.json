@@ -1,0 +1,18 @@
+{
+  "native_editable_format": "Self-contained HTML/CSS with contenteditable text and Save edited template button",
+  "authoring": "Local HTML/CSS source built by build_presentation_template.py",
+  "rendered_in": "Headless Microsoft Edge 159.0.4402.78",
+  "slide_size": [
+    1920,
+    1080
+  ],
+  "layouts": [
+    "Title",
+    "Section divider",
+    "Content",
+    "Before and after",
+    "Closing"
+  ],
+  "proof": "PDF, five pages",
+  "limitations": "This is an editable HTML template package, not a PowerPoint PPTX. Image/diagram slots are editable placeholders, not factual exhibits. Brand SVGs are embedded and self-contained."
+}

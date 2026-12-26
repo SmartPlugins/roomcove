@@ -1,0 +1,24 @@
+{
+  "brief": "asset-briefs\\briefs\\results-illustration.md",
+  "generation": "Built-in image_gen for original illustrations; deterministic layout/type composition for brand elements.",
+  "pillow_version": "11.3.0",
+  "generated_source_sha256": {
+    "hero-desktop.png": "4337bb27c58b74244642f589999fc76d387cbb5c271831e6846859e3ae3b4378",
+    "hero-mobile.png": "176b72fd1a54d92d94d6239176f65e31374059cdece3cb794fd65ce6e2fd168f",
+    "results-empty.png": "67ba355284b0b627e581760242f1c0f08f544f6fbbf298f522fa41bafce9e6cc",
+    "results-saved.png": "036c5e20ef1fdee12d4d6868f2249e018ca7a0dc618c749fd1d3e863e4f317cd",
+    "room-base.png": "65270e1533196a4a712023ea6df95259aa61504f46114e66e62baf308a3b7b96",
+    "spark.png": "689bb1903d64282ea762ffb677b07ad86353bcceb5a57624a937ee8d457ef9fc"
+  },
+  "outputs": {
+    "roomcove-plan-saved-preview.png": "127b1c7bd9c67ddc63d56154fb06879ef99db23eee3249d7f1dae2d0cbd26c34",
+    "roomcove-plan-saved-raster-composition.svg": "d70c002d630eba62d02a437921009fbb794421eee075cb766ae6cb8d02d69129",
+    "roomcove-plan-saved.png": "df10639f54348ef7addce1423bd328521429ca7fb12e31e16497fc4374c5f45c",
+    "roomcove-plan-saved.webp": "aefa1197db05c6e7845890d5074dc4a584627d50b8a1eadf2591f25788d25a7f",
+    "roomcove-results-empty-preview.png": "9124385674ab7e7250d9cf9d8db128bf4f74e2dca31f18db857f854fffcdeb0f",
+    "roomcove-results-empty-raster-composition.svg": "d14dbe1ab55e0c2be461b44c280e20eb108caf2a50a7f6f0efb74baae8c02b31",
+    "roomcove-results-empty.png": "b9417d9e74b41de8596aca80b184793b4f39d1ede020f0b0f968a1bb61a5e85d",
+    "roomcove-results-empty.webp": "3343474e5d8cc82f98d808fd4d09f91e41561fa293b6a3e6686cc4fccde3977c"
+  },
+  "editable_source_note": "Composition SVGs embed selected raster illustrations; no claim of editable vector scene geometry."
+}

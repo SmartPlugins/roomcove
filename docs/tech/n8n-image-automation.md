@@ -9,7 +9,18 @@ Set these in `web/.env.local` (see `web/.env.example`):
 - `N8N_REDESIGN_WEBHOOK_URL`: the workflow's production webhook. Must be `https://`, or `http://localhost` for a local n8n.
 - `N8N_WEBHOOK_SECRET`: optional. Sent as the `X-Webhook-Secret` header. Check it in the workflow before doing any work.
 
-When `N8N_REDESIGN_WEBHOOK_URL` is empty, the app uses the image model in `web/lib/settings.ts` as before. Briefs and options still come from 1min.AI.
+The app needs all three AI webhooks set, or redesigns stay off:
+
+- `N8N_BRIEF_WEBHOOK_URL`: the room brief (brief-generation workflow).
+- `N8N_ASK_WEBHOOK_URL`: the three options and the voice text (ask-model workflow, `POST /room-ask`).
+- `N8N_REDESIGN_WEBHOOK_URL`: the redesign image (image-generation workflow).
+
+The ask workflow sends prompts to Google's Gemini with the same Google key the other workflows use. The app builds and checks every prompt and reply. 1min.AI is not used yet. A fallback to 1min.AI inside the ask workflow is planned but not built.
+
+### Ask request and reply (`room-ask`)
+
+`POST` with `Content-Type: application/json`: `{ "prompt": "<text>", "photo": "<base64 JPEG or null>" }`.
+Reply: `200` with `{ "text": "<the model's text>" }`. Any other status is a failure, and the app shows its general message.
 
 ## Request (app to n8n)
 
@@ -40,7 +51,7 @@ Any other status is a failure. The app shows the visitor a general message, coun
 
 ## Not yet decided
 
-- The brief and options steps still use 1min.AI. Moving the briefing into n8n would need its own contract.
+- The 1min.AI fallback for the ask workflow needs its own steps: the photo must be uploaded to 1min.AI first, and long requests are polled.
 - Email delivery has its own webhook, described below. Its workflow is not built or pushed yet.
 
 ## Email the redesign

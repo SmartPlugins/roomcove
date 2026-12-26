@@ -1,0 +1,20 @@
+{
+  "text": "Your room, reimagined. Live it!",
+  "font": "Baumans Regular 400",
+  "font_sha256": "fc224bf301c1c9204ab89fff5a8962472aea25af01a20223d8fe2aa69d06d6b9",
+  "font_size_px": 160,
+  "color": "#6B7780",
+  "dimensions": [
+    2142,
+    230
+  ],
+  "padding_px": 40,
+  "visible_glyphs": 27,
+  "pillow_version": "11.3.0",
+  "fonttools_version": "4.69.1",
+  "pair_layout": {
+    "tagline_visible_width_ratio": 0.84,
+    "gap_px": 48,
+    "margin_px": 80
+  }
+}

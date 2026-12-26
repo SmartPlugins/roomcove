@@ -1,0 +1,23 @@
+{
+  "brief": "asset-briefs\\briefs\\hero-image.md",
+  "generation": "Built-in image_gen for original illustrations; deterministic layout/type composition for brand elements.",
+  "pillow_version": "11.3.0",
+  "generated_source_sha256": {
+    "hero-desktop.png": "4337bb27c58b74244642f589999fc76d387cbb5c271831e6846859e3ae3b4378",
+    "hero-mobile.png": "176b72fd1a54d92d94d6239176f65e31374059cdece3cb794fd65ce6e2fd168f",
+    "results-empty.png": "67ba355284b0b627e581760242f1c0f08f544f6fbbf298f522fa41bafce9e6cc",
+    "results-saved.png": "036c5e20ef1fdee12d4d6868f2249e018ca7a0dc618c749fd1d3e863e4f317cd",
+    "room-base.png": "65270e1533196a4a712023ea6df95259aa61504f46114e66e62baf308a3b7b96",
+    "spark.png": "689bb1903d64282ea762ffb677b07ad86353bcceb5a57624a937ee8d457ef9fc"
+  },
+  "outputs": {
+    "roomcove-hero-desktop-composition.svg": "939b421e227bb7b330ee0129c824cf3ccb5a7c17fb6ac49b3d3c62b96d18b08f",
+    "roomcove-hero-desktop-crop-preview.png": "ae58e320a4d230533c654d29e944fd1771a17b95f1b02cc556b3a5958d0c5c5b",
+    "roomcove-hero-desktop.png": "d657467b839ef5b0881bed167373acd5f42250c28cacdf08c14780b6eb939f36",
+    "roomcove-hero-desktop.webp": "0c89fd3d7c5837fbf9f9e49034aea465d0d0ce803d19d5c29c937ffc45625d5a",
+    "roomcove-hero-mobile-composition.svg": "0386a40ac84e82470dfb047aedad8f921b9e6cd2573b32f1f185ddf1a0247237",
+    "roomcove-hero-mobile-crop-preview.png": "2d789122a40e78a05b81b1b81afcfce9b630667ea932877692906ad0349dad6e",
+    "roomcove-hero-mobile.png": "29f588be2b2c79386f2992de7badbcad42bad64cee2f7bd132479f52f6cb9ba5",
+    "roomcove-hero-mobile.webp": "e77328c28d0c790b888bf2ed718cd538fdef3ec5bb9861fcf020888773f48214"
+  }
+}

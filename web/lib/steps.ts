@@ -15,6 +15,7 @@ export type Providers = { sample: boolean; reader: RoomReader; writer: OptionWri
 export type StepContext = { store: RoomStore; usage: Usage; ai: Providers; visitorId: string };
 
 const FAILED: Record<AiErrorReason, string> = {
+  not_room: "This doesn't look like the inside of a room. Try a photo of an indoor room, with its walls and floor in view.",
   blocked: "The AI service wouldn't work with this photo or request. Try a different photo, or change your ideas.",
   slow: "This is taking longer than usual, so we stopped. Your answers are saved. Try again in a few minutes.",
   failed: "Something went wrong on our side. Your answers are saved, and this didn't use up a try. Try again.",

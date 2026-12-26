@@ -1,0 +1,120 @@
+{
+  "brief": "asset-briefs/briefs/logo-variations.md",
+  "source_sha256": {
+    "assets\\marks\\roomcove-logomark.png": "8c3d7c8d0a4475083e86d8c8c2686e555b1f1dca6bc491d2fbff9acc6ec736d7",
+    "asset-briefs\\outputs\\wordmark\\roomcove-wordmark.svg": "027efdb78d5bd5051b06f6ad01559f456b81335d9809be4109e6b77c20a73d5b",
+    "asset-briefs\\outputs\\tagline\\roomcove-tagline.svg": "5ce70c67ffdb98236b660b949cd6e92ede23236fa6589e2c10ddf286c958b3b6"
+  },
+  "visible_source_bounds_px": {
+    "mark": [
+      0,
+      0,
+      504,
+      592
+    ],
+    "wordmark": [
+      48,
+      48,
+      1865,
+      277
+    ],
+    "tagline": [
+      40,
+      40,
+      2103,
+      191
+    ]
+  },
+  "reference_mark_height": 592.0,
+  "outer_padding": 71.03999999999999,
+  "renderer": "resvg-py 0.6.0",
+  "pillow_version": "11.3.0",
+  "raster_settings": {
+    "image_rendering": "optimize_quality",
+    "shape_rendering": "geometric_precision",
+    "canvas_rounding": "ceil",
+    "positions": "fractional"
+  },
+  "svg_content": "Outlined text paths and embedded canonical raster room mark",
+  "variations": {
+    "roomcove-logo-horizontal-tagline": {
+      "dimensions": [
+        2444,
+        735
+      ],
+      "placements": [
+        {
+          "component": "mark",
+          "x": 71.2199126637554,
+          "y": 71.5,
+          "width": 504.0,
+          "height": 592.0
+        },
+        {
+          "component": "wordmark",
+          "x": 681.7799126637553,
+          "y": 185.27588411161935,
+          "width": 1691.0001746724893,
+          "height": 213.12
+        },
+        {
+          "component": "tagline",
+          "x": 681.7799126637553,
+          "y": 445.75588411161937,
+          "width": 1420.4401467248908,
+          "height": 103.96823177676127
+        }
+      ],
+      "svg_sha256": "b1d9b59790eb70f5207f154a2d2ec5c17ddbdb7011c536c47e28f8bbe2aeefe4",
+      "png_sha256": "e37f17020151865ef84d10d724385580df187555876375b4b31d79573837d417"
+    },
+    "roomcove-logo-horizontal": {
+      "dimensions": [
+        2444,
+        735
+      ],
+      "placements": [
+        {
+          "component": "mark",
+          "x": 71.2199126637554,
+          "y": 71.5,
+          "width": 504.0,
+          "height": 592.0
+        },
+        {
+          "component": "wordmark",
+          "x": 681.7799126637553,
+          "y": 260.94,
+          "width": 1691.0001746724893,
+          "height": 213.12
+        }
+      ],
+      "svg_sha256": "f616f9aaaf331a4aaeee9d8b657383e722cf985d424d6446a738a4dcf2e64482",
+      "png_sha256": "cb37781317e8360a76367fd21157544f237ca52e42983101bde78d937d0e2b52"
+    },
+    "roomcove-logo-stacked": {
+      "dimensions": [
+        1050,
+        920
+      ],
+      "placements": [
+        {
+          "component": "mark",
+          "x": 273.0,
+          "y": 71.3119207484865,
+          "width": 504.0,
+          "height": 592.0
+        },
+        {
+          "component": "wordmark",
+          "x": 71.39999999999998,
+          "y": 734.3519207484865,
+          "width": 907.2,
+          "height": 114.33615850302698
+        }
+      ],
+      "svg_sha256": "3d7cf593bb5a509a40c9b2bdb7307b6805a5a3b2932230a5efaa928d5b918163",
+      "png_sha256": "bbd02a687c89dc39c5975ba557bbf41cc96c6ddff2365555a28d6404bbccb7d2"
+    }
+  }
+}

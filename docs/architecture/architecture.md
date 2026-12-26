@@ -1,5 +1,7 @@
 # RoomCove Architecture
 
+Flow and sequence diagrams for each step are in [diagrams.md](diagrams.md).
+
 ## System overview
 
 RoomCove is a web application that transforms a room photo into a photorealistic redesign and generates costed improvement options—all powered by AI and constrained by a user's budget. Features are labelled with their phase; [Phase 0](../features/phase-0.md) is built first.
