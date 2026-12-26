@@ -26,6 +26,7 @@ export default async function ExamplePage({ params }: PageProps<"/show-room/[slu
     <RoomPage
       wide
       title={title}
+      titleEnd={<ExamplePager previous={previous} next={next} className={styles.titleNav} />}
       before={
         <Link className={styles.back} href={`/show-room#${id}`}>
           ← Show Room
@@ -85,10 +86,7 @@ export default async function ExamplePage({ params }: PageProps<"/show-room/[slu
         <Link className="button big" href="/start">
           Try it with your room
         </Link>
-        <nav className={styles.others} aria-label="Other examples">
-          {previous && <Link href={`/show-room/${previous.id}`}>← {previous.title}</Link>}
-          {next && <Link href={`/show-room/${next.id}`}>{next.title} →</Link>}
-        </nav>
+        <ExamplePager previous={previous} next={next} className={styles.others} />
       </div>
     </RoomPage>
   );
@@ -100,6 +98,16 @@ async function findExample(params: Promise<{ slug: string }>) {
   const index = examples.findIndex(({ id }) => id === slug);
   if (index === -1) notFound();
   return { example: examples[index], previous: examples[index - 1], next: examples[index + 1] };
+}
+
+/** Previous and next example links. The same pair is used at the title and at the bottom of the page. */
+function ExamplePager({ previous, next, className }: { previous?: { id: string }; next?: { id: string }; className: string }) {
+  return (
+    <nav className={className} aria-label="Other examples">
+      {previous && <Link href={`/show-room/${previous.id}`}>← Previous</Link>}
+      {next && <Link href={`/show-room/${next.id}`}>Next →</Link>}
+    </nav>
+  );
 }
 
 function List({ items }: { items: string[] }) {

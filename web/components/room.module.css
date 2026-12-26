@@ -82,6 +82,8 @@
 .steps { margin-bottom: 28px; }
 /* The stage name under the page title "Room Studio" on the wizard pages */
 .stageTitle { max-width: 24ch; margin: 0 0 12px; font: 400 clamp(22px, 2.4vw, 28px)/1.2 var(--font-tagline); letter-spacing: -.01em; }
+/* A page title with links at its right end, such as the previous and next examples. */
+.titleRow { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; }
 .steps ol { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 0; padding: 0; list-style: none; }
 .steps li { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 22px; white-space: nowrap; color: var(--text-soft); }
 .steps li[data-state="done"], .steps li[data-state="current"] { color: var(--rc-ink); }
