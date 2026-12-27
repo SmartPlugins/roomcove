@@ -206,9 +206,15 @@ const makeSteps = (page) => ({
     await snap(page, beat.id);
   },
 
-  // Back to the first slide of the intro, for the promise.
+  // Back through the deck to the first slide of the intro, for the promise. Presses Previous, so the move is visible.
   top: async () => {
-    await page.goto(`${baseUrl}/intro`);
+    const previous = page.getByRole("button", { name: "Previous slide" });
+    const hero = page.getByRole("heading", { name: "See what the room can become" }).first();
+    for (let step = 0; step < 12 && !(await hero.isVisible()); step += 1) {
+      await moveMouseTo(page, previous);
+      await previous.click();
+      await sleep(900);
+    }
     await sleep(800);
   },
 
