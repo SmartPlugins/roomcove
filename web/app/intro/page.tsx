@@ -63,6 +63,25 @@ export default function IntroPage() {
       </div>
     </section>,
 
+    <section key="promise" className={styles.deckSlide} aria-labelledby="promise-title">
+      <p className={styles.eyebrow}>The promise</p>
+      <h2 id="promise-title">One photo and a budget in. Three costed options out.</h2>
+      <div className={styles.cards}>
+        <article className={styles.card}>
+          <h3>Three costed options</h3>
+          <p>Quick refresh, Balanced or Full budget, each with an itemized total.</p>
+        </article>
+        <article className={styles.card}>
+          <h3>A redesigned image</h3>
+          <p>A picture of the one you pick, with walls, windows and doors left in place.</p>
+        </article>
+        <article className={styles.card}>
+          <h3>See it before you spend</h3>
+          <p>A before and after slider, so you see the change before you buy anything.</p>
+        </article>
+      </div>
+    </section>,
+
     <section key="who" className={styles.deckSlide} aria-labelledby="who-title">
       <p className={styles.eyebrow}>Who it is for</p>
       <h2 id="who-title">Anyone who has a room to change and a budget to keep.</h2>

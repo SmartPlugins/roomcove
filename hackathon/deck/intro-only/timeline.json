@@ -1,14 +1,14 @@
 {
-  "recordingStart": "2026-12-27T02:03:49.059Z",
-  "videoOffsetMs": 4,
+  "recordingStart": "2026-12-27T02:10:54.555Z",
+  "videoOffsetMs": 5,
   "beats": [
     {
       "id": "problem",
       "section": "0:00 to 0:25",
       "sectionStartMs": 0,
       "sectionEndMs": 25000,
-      "startMs": 1,
-      "endMs": 25005,
+      "startMs": 0,
+      "endMs": 25008,
       "screen": "Landing page at /intro, you on camera"
     },
     {
@@ -16,17 +16,17 @@
       "section": "0:25 to 0:35",
       "sectionStartMs": 25000,
       "sectionEndMs": 35000,
-      "startMs": 25005,
-      "endMs": 35015,
-      "screen": "Landing page, top of the page"
+      "startMs": 25009,
+      "endMs": 35003,
+      "screen": "Landing page, the promise card"
     },
     {
       "id": "who",
       "section": "0:35 to 0:50",
       "sectionStartMs": 35000,
       "sectionEndMs": 50000,
-      "startMs": 35015,
-      "endMs": 50012,
+      "startMs": 35004,
+      "endMs": 50011,
       "screen": "Landing page scrolled to Who it is for"
     },
     {
@@ -35,7 +35,7 @@
       "sectionStartMs": 50000,
       "sectionEndMs": 62000,
       "startMs": 50012,
-      "endMs": 62002,
+      "endMs": 62003,
       "screen": "Landing page scrolled to What it does"
     },
     {
@@ -43,8 +43,8 @@
       "section": "1:02 to 1:12",
       "sectionStartMs": 62000,
       "sectionEndMs": 72000,
-      "startMs": 62002,
-      "endMs": 72004,
+      "startMs": 62004,
+      "endMs": 72013,
       "screen": "Landing page scrolled to the two small features"
     },
     {
@@ -52,8 +52,8 @@
       "section": "1:12 to 1:22",
       "sectionStartMs": 72000,
       "sectionEndMs": 82000,
-      "startMs": 72005,
-      "endMs": 82005,
+      "startMs": 72013,
+      "endMs": 82014,
       "screen": "Landing page scrolled to What the app checks"
     }
   ]

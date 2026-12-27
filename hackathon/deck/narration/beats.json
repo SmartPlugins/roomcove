@@ -14,8 +14,9 @@
     {
       "id": "promise",
       "section": "0:25 to 0:35",
-      "step": "top",
-      "screen": "Landing page, top of the page",
+      "step": "scrollTo",
+      "heading": "One photo and a budget in. Three costed options out.",
+      "screen": "Landing page, the promise card",
       "text": "The promise. RoomCove turns one photo and a budget into three costed options and a redesigned image."
     },
     {
