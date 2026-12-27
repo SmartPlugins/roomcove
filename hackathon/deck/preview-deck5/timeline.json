@@ -1,0 +1,24 @@
+{
+  "recordingStart": "2026-12-27T00:30:39.697Z",
+  "videoOffsetMs": 47,
+  "beats": [
+    {
+      "id": "problem",
+      "section": "0:00 to 0:25",
+      "sectionStartMs": 0,
+      "sectionEndMs": 25000,
+      "startMs": 1,
+      "endMs": 25003,
+      "screen": "Landing page at /intro, you on camera"
+    },
+    {
+      "id": "features",
+      "section": "1:02 to 1:12",
+      "sectionStartMs": 62000,
+      "sectionEndMs": 72000,
+      "startMs": 25004,
+      "endMs": 72006,
+      "screen": "Landing page scrolled to the two small features"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+.page { display: flex; flex-direction: column; min-height: 100svh; }
+
+/* Background at 25% opacity, only while the intro page is shown. The about page keeps full strength. */
+:global(body:has([data-landing])) [data-site-background] img,
+:global(body:has([data-landing])) [data-site-background][data-state="playing"] video,
+:global(body:has([data-landing])) [data-site-background][data-state="paused"] video {
+  opacity: 0.25;
+}
+
+/* Numbered card label, used on the coming-soon page. */
+.index { display: block; margin-bottom: 12px; color: var(--rc-teal-deep); font-size: 13px; font-weight: 600; letter-spacing: .09em; }
+
+/* Sticky header band: the animated logo stays visible as the page scrolls, over a sand band so it never sits on the text. */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  padding: 12px max(24px, calc((100vw - 1120px) / 2));
+  background: rgb(243 237 228 / 92%);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+  border-bottom: 1px solid var(--line-card);
+}
+.mark { display: block; width: 380px; max-width: 100%; }
+.mark img { display: block; width: 100%; height: auto; }
+
+.main { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+.hero { padding: 56px 0 64px; max-width: 760px; }
+.hero h1 { font-family: var(--font-tagline); font-weight: 400; font-size: clamp(36px, 5vw, 60px); line-height: 1.1; letter-spacing: -.01em; }
+.lead { max-width: 44ch; margin-top: 24px; color: var(--text-lead); font-size: 19px; line-height: 1.65; }
+.cta { margin-top: 8px; }
+
+.block { padding: 56px 0; border-top: 1px solid var(--line-card); }
+/* Large headings use the same Baumans face and size as the hero title. */
+.block h2, .closing h2, .deckSlide h2 { margin: 0; font-family: var(--font-tagline); font-weight: 400; font-size: clamp(36px, 5vw, 60px); line-height: 1.1; letter-spacing: -.01em; max-width: 26ch; }
+.eyebrow { margin-bottom: 14px; color: var(--rc-teal-deep); font-family: var(--font-eagle), var(--font-body), sans-serif; font-size: 28px; line-height: 1.2; }
+.muted { margin-top: 16px; color: var(--text-lead); }
+.note { margin-top: 16px; color: var(--text-soft); font-size: 14px; }
+
+.cards { display: grid; gap: 16px; margin-top: 32px; grid-template-columns: minmax(0, 1fr); }
+.card {
+  padding: 24px;
+  border: 1px solid var(--line-card);
+  border-radius: var(--rc-radius);
+  background: var(--rc-white);
+}
+.card h3 { font-size: 18px; }
+.card p { margin-top: 8px; color: var(--text-lead); }
+.card strong { display: block; font-size: 18px; }
+.share { display: block; margin-top: 6px; color: var(--text-soft); font-size: 14px; }
+
+.list { display: grid; gap: 0; margin: 24px 0 0; padding: 0; list-style: none; }
+.list li { padding: 14px 0; border-top: 1px solid var(--line-card); color: var(--text-lead); }
+.list li strong { color: var(--rc-ink); }
+
+.closing { padding: 56px 0 72px; border-top: 1px solid var(--line-card); }
+.closing .muted { max-width: 52ch; }
+.closing p:last-child { margin-top: 24px; }
+
+@media (min-width: 720px) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cards.tiers { margin-top: 16px; }
+  .block .cards:not(.tiers) .card:only-child { grid-column: 1 / -1; }
+  .top { padding-top: 16px; padding-bottom: 16px; }
+}
+
+@media (max-width: 560px) {
+  .mark { width: 260px; }
+  .hero { padding-top: 32px; }
+  .lead { font-size: 17px; }
+}
+
+/* Full-height card for each intro point, so the page reads like a slide deck. */
+.slide { display: flex; flex-direction: column; justify-content: center; min-height: 100svh; }
+
+/* One deck slide: fills the stage, and its cards sit together on one screen. */
+.deckSlide { padding: 24px 0; }
+.deckSlide h2 { margin-top: 0; }
+.deckSlide .eyebrow { margin-top: 0; }
+.cardsTwo { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) {
+  .cardsTwo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

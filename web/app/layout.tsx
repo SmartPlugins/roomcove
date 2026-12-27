@@ -18,8 +18,13 @@ const baumans = localFont({
   display: "swap",
 });
 
-// Eagle Lake (./fonts/eagle-lake) is the wordmark font. The header uses the
-// outlined logo file instead of live text, so the font is not loaded here.
+// Eagle Lake: the small section labels on the intro and coming-soon pages.
+const eagleLake = localFont({
+  src: "./fonts/eagle-lake/EagleLake-Regular.ttf",
+  weight: "400",
+  variable: "--font-eagle",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "RoomCove: your room, reimagined",
@@ -31,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${baumans.variable}`}
+      className={`${inter.variable} ${baumans.variable} ${eagleLake.variable}`}
       data-scroll-behavior="smooth"
     >
       <body><SiteBackground />{children}</body>

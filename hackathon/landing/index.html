@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoomCove: see the room before you spend</title>
+  <meta name="description" content="RoomCove turns one photo of a room, a budget and a few answers into a costed redesign plan.">
+  <style>
+    /* Brand colours from DESIGN.md and AGENTS.md. Inter is the UI font. */
+    :root {
+      --ink: #1F2A33;
+      --sand: #F3EDE4;
+      --terracotta: #C9735A;
+      --teal: #3A6F79;
+      --amber: #F2A65A;
+      --slate: #6B7780;
+      --card: #FBF8F3;
+      --line: #E2D8C8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--sand);
+      line-height: 1.55;
+    }
+
+    main { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    section { padding: 56px 0; border-top: 1px solid var(--line); }
+    section:first-of-type { border-top: 0; }
+
+    h1, h2, h3 { line-height: 1.2; margin: 0 0 12px; }
+    h1 { font-size: clamp(2rem, 6vw, 3.2rem); }
+    h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); }
+    h3 { font-size: 1.1rem; }
+
+    p { margin: 0 0 12px; }
+    .muted { color: var(--slate); }
+    .eyebrow { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal); margin-bottom: 8px; }
+
+    /* Background: the same fixed backdrop as the About page (poster, looping video, sand fade). */
+    .backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--sand); }
+    .backdrop img, .backdrop video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+    .backdrop { --backdrop-strength: 0.25; } /* lower = lighter background */
+    .backdrop img { opacity: var(--backdrop-strength); }
+    .backdrop video { opacity: 0; transition: opacity 0.6s ease; }
+    .backdrop video.visible { opacity: var(--backdrop-strength); }
+    .backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgb(243 237 228 / 98%) 0%, rgb(243 237 228 / 94%) 36%, rgb(243 237 228 / 35%) 65%, transparent);
+    }
+    @media (prefers-reduced-motion: reduce) { .backdrop video { display: none; } }
+
+    /* Header: the horizontal logo file only, as on the About page. */
+    /* Header band: sits over the content as it scrolls, so the logo never overlaps the headline. */
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 -20px;
+      padding: 12px 20px;
+      background: rgb(243 237 228 / 92%);
+      -webkit-backdrop-filter: blur(12px) saturate(1.2);
+      backdrop-filter: blur(12px) saturate(1.2);
+      border-bottom: 1px solid var(--line);
+    }
+    .top .mark { display: block; width: 380px; max-width: 100%; }
+    .top .mark img { display: block; width: 100%; height: auto; }
+
+    /* Hero */
+    .hero { padding: 40px 0 56px; }
+    .tagline { color: var(--slate); font-size: 1.05rem; margin-bottom: 20px; }
+    .spark { color: var(--amber); }
+
+    .btn {
+      display: inline-block;
+      background: var(--terracotta);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 14px 22px;
+      border-radius: 10px;
+      min-height: 48px;
+    }
+    .btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+    .btn.secondary { background: transparent; color: var(--teal); border: 2px solid var(--teal); }
+
+    /* Cards and lists */
+    .grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .card .num { color: var(--teal); font-weight: 600; font-size: 0.9rem; }
+    ul.plain { list-style: none; padding: 0; margin: 0; }
+    ul.plain li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+    ul.plain li:last-child { border-bottom: 0; }
+
+    .tiers .card strong { display: block; font-size: 1.05rem; }
+    .tiers .card .share { color: var(--slate); font-size: 0.9rem; }
+
+    .note {
+      font-size: 0.9rem;
+      color: var(--slate);
+      margin-top: 12px;
+    }
+
+    .foot { padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--slate); font-size: 0.9rem; }
+
+    @media (min-width: 720px) {
+      .grid.three { grid-template-columns: repeat(3, 1fr); }
+      .grid.two { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true">
+  <img src="assets/spark-rooms-poster.svg" alt="">
+  <video src="assets/spark-rooms.mp4" width="1600" height="900" muted loop playsinline autoplay preload="auto"
+    onplaying="this.classList.add('visible')"></video>
+</div>
+<main>
+
+  <header class="top">
+    <!-- Animated logo, GIF version of the heart loop (heart-loop-v2 derivative). -->
+    <a class="mark" href="#top" aria-label="RoomCove">
+      <img src="assets/roomcove-logo-animated.gif" alt="RoomCove" width="1222" height="368">
+    </a>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title" style="border-top:0">
+    <h1 id="hero-title">See what the room can become, and what it costs, before you spend a cent.</h1>
+    <p class="muted" style="font-size:1.1rem; max-width: 40em;">
+      RoomCove turns one photo of a room, a budget and a few answers into a costed redesign plan:
+      a short room brief, three priced options, and a redesigned image of the one you pick.
+    </p>
+    <p><a class="btn" href="/start">Start with a room photo</a></p>
+    <!-- The link above points to the local app route. Change it to the live address once the app is deployed. -->
+  </section>
+
+  <!-- Problem -->
+  <section aria-labelledby="problem-title">
+    <p class="eyebrow">The problem</p>
+    <h2 id="problem-title">People struggle to see past what is there today, and bad assumptions get pricey.</h2>
+    <div class="grid three">
+      <div class="card">
+        <p class="num">How often</p>
+        <p>Every listing, staging job, or redesign hits this wall.</p>
+      </div>
+      <div class="card">
+        <p class="num">What it costs</p>
+        <p>Paying for staging, or buying the wrong piece before knowing what works.</p>
+      </div>
+      <div class="card">
+        <p class="num">What they do today</p>
+        <p>Guessing from photos, texting a friend, or waiting on a quote.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who it is for -->
+  <section aria-labelledby="who-title">
+    <p class="eyebrow">Who it is for</p>
+    <h2 id="who-title">Anyone who has a room to change and a budget to keep.</h2>
+    <ul class="plain">
+      <li><strong>Landlords and property managers</strong> who want to stage a furnished unit before listing it or showing it to tenants.</li>
+      <li><strong>Home sellers and agents</strong> who want a room to look its best for viewings, without paying for a staging visit up front.</li>
+      <li><strong>Renters and homeowners</strong> who want to refresh a bedroom, kitchen, or living room on a budget and see the result before they buy anything.</li>
+      <li><strong>Designers and home stagers</strong> who want quick, cost-effective concept options to show clients.</li>
+      <li><strong>Anyone unsure what a room could become</strong> who wants a clear plan instead of guesswork.</li>
+    </ul>
+  </section>
+
+  <!-- Core feature -->
+  <section aria-labelledby="core-title">
+    <p class="eyebrow">What it does</p>
+    <h2 id="core-title">One photo and a budget in. A costed plan out.</h2>
+    <p class="muted">Start with one room photo, a budget, and a few constraints. You get:</p>
+    <div class="grid three">
+      <div class="card">
+        <h3>A room brief</h3>
+        <p>A draft written from your photo and answers. Correct it before you continue.</p>
+      </div>
+      <div class="card">
+        <h3>Three costed tiers</h3>
+        <p>Changes ranked by impact, grouped into three options with an itemized breakdown that adds up to the total.</p>
+      </div>
+      <div class="card">
+        <h3>A visual of your pick</h3>
+        <p>A redesigned image of the direction you choose, with walls, windows and doors left in place.</p>
+      </div>
+    </div>
+
+    <div class="grid three tiers" style="margin-top:16px">
+      <div class="card">
+        <strong>Quick refresh</strong>
+        <span class="share">About a third of the budget</span>
+      </div>
+      <div class="card">
+        <strong>Balanced</strong>
+        <span class="share">About two-thirds of the budget</span>
+      </div>
+      <div class="card">
+        <strong>Full budget</strong>
+        <span class="share">The whole budget</span>
+      </div>
+    </div>
+    <p class="note">Costs are estimates. The image is an impression, not a drawing to scale.</p>
+  </section>
+
+  <!-- Small features -->
+  <section aria-labelledby="small-title">
+    <p class="eyebrow">Two small features</p>
+    <h2 id="small-title">Compare it, and describe it by voice.</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3>Before and after slider</h3>
+        <p>See the original and the redesign side by side in one view. Works with touch, mouse, and keyboard.</p>
+      </div>
+      <div class="card">
+        <h3>Voice entry</h3>
+        <p>Dictate the room details in one pass, then check the pre-filled inputs before anything is generated.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust rules -->
+  <section aria-labelledby="rules-title">
+    <p class="eyebrow">What the app checks</p>
+    <h2 id="rules-title">The AI draws and drafts. The code keeps the numbers honest.</h2>
+    <ul class="plain">
+      <li>Costs are added in whole cents, and the budget is enforced. Items that do not fit are dropped, lowest-ranked paid items first.</li>
+      <li>Walls, windows and doors stay where they are in the redesigned image.</li>
+      <li>Items you say must stay are protected.</li>
+      <li>A photo that is not an indoor room is rejected.</li>
+    </ul>
+  </section>
+
+  <!-- What's next -->
+  <section aria-labelledby="next-title">
+    <p class="eyebrow">What comes next</p>
+    <h2 id="next-title">Where RoomCove goes from here.</h2>
+    <ul class="plain">
+      <li>A published Show Room example, so you can see checked results before you upload.</li>
+      <li>A shareable plan link, so a visitor can send their plan to someone else.</li>
+      <li>An assistant chat that changes the plan with you.</li>
+      <li>Sample rooms for people who do not have a photo yet.</li>
+    </ul>
+  </section>
+
+  <section style="padding-bottom:0">
+    <h2>Start with one room.</h2>
+    <p class="muted">Upload a photo, set a budget, and see the plan before you buy anything.</p>
+    <p><a class="btn" href="/start">Start with a room photo</a></p>
+  </section>
+
+  <footer class="foot">
+    <p>RoomCove</p>
+  </footer>
+
+</main>
+</body>
+</html>

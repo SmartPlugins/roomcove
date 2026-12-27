@@ -1,0 +1,22 @@
+.carousel { margin-top: 32px; }
+
+/* A fixed height keeps the controls in the same place as the cards change. */
+.viewport { min-height: 210px; }
+.viewport > * { height: 100%; }
+
+.controls { display: flex; align-items: center; gap: 16px; margin-top: 20px; }
+
+.button {
+  padding: 10px 20px;
+  border: 1px solid var(--line-card);
+  border-radius: 999px;
+  background: var(--rc-white);
+  color: var(--rc-ink);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.button:hover { border-color: var(--rc-teal-deep); }
+.button:focus-visible { outline: 2px solid var(--rc-teal-deep); outline-offset: 2px; }
+
+.count { min-width: 72px; color: var(--text-soft); font-size: 14px; text-align: center; }

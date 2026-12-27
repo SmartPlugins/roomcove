@@ -1,0 +1,78 @@
+{
+  "recordingStart": "2026-12-27T00:37:31.283Z",
+  "videoOffsetMs": 12,
+  "beats": [
+    {
+      "id": "problem",
+      "section": "0:00 to 0:25",
+      "sectionStartMs": 0,
+      "sectionEndMs": 25000,
+      "startMs": 0,
+      "endMs": 25014,
+      "screen": "Landing page at /intro, you on camera"
+    },
+    {
+      "id": "promise",
+      "section": "0:25 to 0:35",
+      "sectionStartMs": 25000,
+      "sectionEndMs": 35000,
+      "startMs": 25018,
+      "endMs": 35005,
+      "screen": "Landing page, top of the page"
+    },
+    {
+      "id": "who",
+      "section": "0:35 to 0:50",
+      "sectionStartMs": 35000,
+      "sectionEndMs": 50000,
+      "startMs": 35005,
+      "endMs": 50005,
+      "screen": "Landing page scrolled to Who it is for"
+    },
+    {
+      "id": "does",
+      "section": "0:50 to 1:02",
+      "sectionStartMs": 50000,
+      "sectionEndMs": 62000,
+      "startMs": 50005,
+      "endMs": 62003,
+      "screen": "Landing page scrolled to What it does"
+    },
+    {
+      "id": "features",
+      "section": "1:02 to 1:12",
+      "sectionStartMs": 62000,
+      "sectionEndMs": 72000,
+      "startMs": 62004,
+      "endMs": 72004,
+      "screen": "Landing page scrolled to the two small features"
+    },
+    {
+      "id": "checks",
+      "section": "1:12 to 1:22",
+      "sectionStartMs": 72000,
+      "sectionEndMs": 82000,
+      "startMs": 72004,
+      "endMs": 82003,
+      "screen": "Landing page scrolled to What the app checks"
+    },
+    {
+      "id": "home",
+      "section": "1:22 to 1:34",
+      "sectionStartMs": 82000,
+      "sectionEndMs": 94000,
+      "startMs": 82003,
+      "endMs": 103906,
+      "screen": "Click Start with a room photo, a two-second brief on the home page, scroll to From one photo to a plan, scroll to the bottom, then Room Studio"
+    },
+    {
+      "id": "studio",
+      "section": "1:34 to 1:52",
+      "sectionStartMs": 94000,
+      "sectionEndMs": 112000,
+      "startMs": 103906,
+      "endMs": 170098,
+      "screen": "Room Studio at /start: room type, style, mood, budget and the change notes filled in"
+    }
+  ]
+}

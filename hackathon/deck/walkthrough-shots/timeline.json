@@ -1,0 +1,168 @@
+{
+  "recordingStart": "2026-12-27T00:58:54.166Z",
+  "videoOffsetMs": 2,
+  "beats": [
+    {
+      "id": "problem",
+      "section": "0:00 to 0:25",
+      "sectionStartMs": 0,
+      "sectionEndMs": 25000,
+      "startMs": 1,
+      "endMs": 25001,
+      "screen": "Landing page at /intro, you on camera"
+    },
+    {
+      "id": "promise",
+      "section": "0:25 to 0:35",
+      "sectionStartMs": 25000,
+      "sectionEndMs": 35000,
+      "startMs": 25002,
+      "endMs": 35012,
+      "screen": "Landing page, top of the page"
+    },
+    {
+      "id": "who",
+      "section": "0:35 to 0:50",
+      "sectionStartMs": 35000,
+      "sectionEndMs": 50000,
+      "startMs": 35014,
+      "endMs": 50012,
+      "screen": "Landing page scrolled to Who it is for"
+    },
+    {
+      "id": "does",
+      "section": "0:50 to 1:02",
+      "sectionStartMs": 50000,
+      "sectionEndMs": 62000,
+      "startMs": 50012,
+      "endMs": 62010,
+      "screen": "Landing page scrolled to What it does"
+    },
+    {
+      "id": "features",
+      "section": "1:02 to 1:12",
+      "sectionStartMs": 62000,
+      "sectionEndMs": 72000,
+      "startMs": 62011,
+      "endMs": 72009,
+      "screen": "Landing page scrolled to the two small features"
+    },
+    {
+      "id": "checks",
+      "section": "1:12 to 1:22",
+      "sectionStartMs": 72000,
+      "sectionEndMs": 82000,
+      "startMs": 72009,
+      "endMs": 82003,
+      "screen": "Landing page scrolled to What the app checks"
+    },
+    {
+      "id": "home",
+      "section": "1:22 to 1:34",
+      "sectionStartMs": 82000,
+      "sectionEndMs": 94000,
+      "startMs": 82003,
+      "endMs": 103884,
+      "screen": "Click Start with a room photo, a two-second brief on the home page, scroll to From one photo to a plan, scroll to the bottom, then Room Studio"
+    },
+    {
+      "id": "studio",
+      "section": "1:34 to 1:52",
+      "sectionStartMs": 94000,
+      "sectionEndMs": 112000,
+      "startMs": 103884,
+      "endMs": 169880,
+      "screen": "Room Studio at /start: room type, style, mood, budget and the change notes filled in"
+    },
+    {
+      "id": "upload",
+      "section": "1:52 to 2:07",
+      "sectionStartMs": 112000,
+      "sectionEndMs": 127000,
+      "startMs": 169880,
+      "endMs": 172806,
+      "screen": "Upload a room photo on desktop, then save the room"
+    },
+    {
+      "id": "voice",
+      "section": "2:07 to 2:19",
+      "sectionStartMs": 127000,
+      "sectionEndMs": 139000,
+      "startMs": 172806,
+      "endMs": 172807,
+      "screen": "Press to speak; the form fields fill in. Recorded as a separate take, not driven by Playwright."
+    },
+    {
+      "id": "brief",
+      "section": "2:19 to 2:33",
+      "sectionStartMs": 139000,
+      "sectionEndMs": 153000,
+      "startMs": 172807,
+      "endMs": 178435,
+      "screen": "Room brief, correct one line"
+    },
+    {
+      "id": "options",
+      "section": "2:33 to 2:50",
+      "sectionStartMs": 153000,
+      "sectionEndMs": 170000,
+      "startMs": 178435,
+      "endMs": 185396,
+      "screen": "Three options; untick one item and watch the total and budget left update"
+    },
+    {
+      "id": "result",
+      "section": "2:50 to 3:08",
+      "sectionStartMs": 170000,
+      "sectionEndMs": 188000,
+      "startMs": 185396,
+      "endMs": 201056,
+      "screen": "Before-and-after slider on desktop; drag it across the room; change list and total"
+    },
+    {
+      "id": "mobile",
+      "section": "3:08 to 3:20",
+      "sectionStartMs": 188000,
+      "sectionEndMs": 200000,
+      "startMs": 201056,
+      "endMs": 205091,
+      "screen": "Same result screen at phone width; slider dragged with a thumb"
+    },
+    {
+      "id": "ai",
+      "section": "3:20 to 3:40",
+      "sectionStartMs": 200000,
+      "sectionEndMs": 220000,
+      "startMs": 205091,
+      "endMs": 220011,
+      "screen": "Back to the desktop recording; slides 4, 5 and 6"
+    },
+    {
+      "id": "showroom",
+      "section": "3:40 to 4:00",
+      "sectionStartMs": 220000,
+      "sectionEndMs": 240000,
+      "startMs": 220011,
+      "endMs": 240003,
+      "screen": "Show Room gallery, then one checked example"
+    },
+    {
+      "id": "status",
+      "section": "4:00 to 4:20",
+      "sectionStartMs": 240000,
+      "sectionEndMs": 260000,
+      "startMs": 240003,
+      "endMs": 260006,
+      "screen": "Coming-soon page at /coming-soon"
+    },
+    {
+      "id": "close",
+      "section": "4:20 to 4:30",
+      "sectionStartMs": 260000,
+      "sectionEndMs": 270000,
+      "startMs": 260006,
+      "endMs": 270003,
+      "screen": "Coming-soon page"
+    }
+  ]
+}

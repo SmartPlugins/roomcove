@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoomCove narration</title>
+<style>
+  :root { --sand: #F3EDE4; --ink: #1F2A33; --slate: #6B7780; --terracotta: #C9735A; --teal: #3A6F79; --amber: #F2A65A; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--sand); color: var(--ink); font: 20px/1.6 "Inter", system-ui, sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; background: rgba(243, 237, 228, 0.96); border-bottom: 1px solid #d9d0c2; padding: 14px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  header h1 { font-size: 18px; margin: 0 16px 0 0; font-weight: 600; }
+  button { font: inherit; font-size: 16px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; }
+  button.primary { background: var(--ink); color: #fff; }
+  #clock { font-variant-numeric: tabular-nums; font-size: 18px; min-width: 110px; }
+  #bar { flex: 1 1 200px; height: 8px; background: #e2d9cb; border-radius: 4px; overflow: hidden; min-width: 160px; }
+  #bar span { display: block; height: 100%; width: 0; background: var(--teal); }
+  #hint { color: var(--slate); font-size: 14px; width: 100%; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 24px 120px; }
+  .beat { margin: 0 0 36px; padding: 18px 20px; border-radius: 14px; opacity: 0.45; transition: opacity 0.3s, background 0.3s; }
+  .beat.active { opacity: 1; background: #fff; box-shadow: 0 4px 18px rgba(31, 42, 51, 0.08); }
+  .beat.done { opacity: 0.7; }
+  .beat h2 { font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); margin: 0 0 8px; cursor: pointer; }
+  .beat p { margin: 0; font-size: 24px; line-height: 1.55; }
+  .w { color: var(--slate); transition: color 0.15s; }
+  .beat.done .w { color: var(--ink); }
+  /* The lead is the spoken label. It stays bold and teal, even after the beat has been read. */
+  .beat .w.lead { color: var(--teal); font-weight: 700; }
+  .beat.active .w.lead.said { color: var(--teal); }
+  .beat.active .w.lead.now { color: var(--terracotta); }
+  .beat.active .w.now { color: var(--terracotta); font-weight: 600; }
+  .beat.active .w.said { color: var(--ink); }
+  .note { color: var(--slate); font-size: 14px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>RoomCove narration</h1>
+  <button id="toggle" class="primary">Start</button>
+  <button id="reset">Reset</button>
+  <button id="speakToggle">Speak: on</button>
+  <button id="measure">Measure voice</button>
+  <div id="clock">0:00.0</div>
+  <div id="bar"><span></span></div>
+  <div id="hint">Space starts or pauses. Click a beat heading to jump to it. Start this when you press Enter in the walkthrough. The browser voice is for timing checks only; the final narration uses ElevenLabs.</div>
+</header>
+<main id="script"></main>
+<section id="report" hidden style="max-width:760px;margin:0 auto 60px;padding:0 24px;"><h2 style="font-size:16px">Browser voice timing per beat</h2><pre id="reportText" style="font:14px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap"></pre></section>
+<script type="application/json" id="beats">[{"id":"problem","section":"0:00 to 0:25","startMs":0,"endMs":25000,"speakMs":19200,"paceSource":"estimate","leadCount":2,"lead":"Problem statement.","body":"Landlords, home sellers and designers all have to decide what to change in a room before they spend anything. Today they guess, or they pay for a staging visit before they know the cost. Picturing a room's future is hard, and a wrong guess costs money.","words":["Problem","statement.","Landlords,","home","sellers","and","designers","all","have","to","decide","what","to","change","in","a","room","before","they","spend","anything.","Today","they","guess,","or","they","pay","for","a","staging","visit","before","they","know","the","cost.","Picturing","a","room's","future","is","hard,","and","a","wrong","guess","costs","money."]},{"id":"promise","section":"0:25 to 0:35","startMs":25000,"endMs":35000,"speakMs":6800,"paceSource":"estimate","leadCount":2,"lead":"The promise.","body":"RoomCove turns one photo and a budget into three costed options and a redesigned image.","words":["The","promise.","RoomCove","turns","one","photo","and","a","budget","into","three","costed","options","and","a","redesigned","image."]},{"id":"who","section":"0:35 to 0:50","startMs":35000,"endMs":50000,"speakMs":12400,"paceSource":"estimate","leadCount":4,"lead":"Who it is for.","body":"landlords staging a unit before they list it, home sellers before viewings, renters and homeowners on a budget, designers, and anyone unsure what a room could become.","words":["Who","it","is","for.","landlords","staging","a","unit","before","they","list","it,","home","sellers","before","viewings,","renters","and","homeowners","on","a","budget,","designers,","and","anyone","unsure","what","a","room","could","become."]},{"id":"does","section":"0:50 to 1:02","startMs":50000,"endMs":62000,"speakMs":12000,"paceSource":"estimate","leadCount":3,"lead":"What it does.","body":"You give one photo, a budget and a few answers. You get a room brief, three costed options, and a redesigned image of the one you pick.","words":["What","it","does.","You","give","one","photo,","a","budget","and","a","few","answers.","You","get","a","room","brief,","three","costed","options,","and","a","redesigned","image","of","the","one","you","pick."]},{"id":"features","section":"1:02 to 1:12","startMs":62000,"endMs":72000,"speakMs":5200,"paceSource":"estimate","leadCount":3,"lead":"Two small features.","body":"A before-and-after slider, and voice entry for the room details.","words":["Two","small","features.","A","before-and-after","slider,","and","voice","entry","for","the","room","details."]},{"id":"checks","section":"1:12 to 1:22","startMs":72000,"endMs":82000,"speakMs":9600,"paceSource":"estimate","leadCount":4,"lead":"What the app checks.","body":"Code adds up every cost, enforces the budget, keeps the must-stay items, and rejects photos that are not indoor rooms.","words":["What","the","app","checks.","Code","adds","up","every","cost,","enforces","the","budget,","keeps","the","must-stay","items,","and","rejects","photos","that","are","not","indoor","rooms."]},{"id":"home","section":"1:22 to 1:34","startMs":82000,"endMs":94000,"speakMs":6400,"paceSource":"estimate","leadCount":2,"lead":"Home page.","body":"Scroll through the steps, from one photo to a plan. Then open Room Studio.","words":["Home","page.","Scroll","through","the","steps,","from","one","photo","to","a","plan.","Then","open","Room","Studio."]},{"id":"studio","section":"1:34 to 1:52","startMs":94000,"endMs":112000,"speakMs":16800,"paceSource":"estimate","leadCount":2,"lead":"Room Studio.","body":"Describe the room in your own words. This one is a media room: a projector, theatre seating for five, a darker feel, blinds to block the light, a rug under the seating, a 7.2 speaker system, and a wine cabinet.","words":["Room","Studio.","Describe","the","room","in","your","own","words.","This","one","is","a","media","room:","a","projector,","theatre","seating","for","five,","a","darker","feel,","blinds","to","block","the","light,","a","rug","under","the","seating,","a","7.2","speaker","system,","and","a","wine","cabinet."]},{"id":"upload","section":"1:52 to 2:07","startMs":112000,"endMs":127000,"speakMs":5600,"paceSource":"estimate","leadCount":1,"lead":"Upload.","body":"Add a photo. It shrinks and removes location data before it is saved.","words":["Upload.","Add","a","photo.","It","shrinks","and","removes","location","data","before","it","is","saved."]},{"id":"voice","section":"2:07 to 2:19","startMs":127000,"endMs":139000,"speakMs":9600,"paceSource":"estimate","leadCount":2,"lead":"Voice entry.","body":"Or press to speak once and say the same brief. The fields fill in, and I check each one before I generate.","words":["Voice","entry.","Or","press","to","speak","once","and","say","the","same","brief.","The","fields","fill","in,","and","I","check","each","one","before","I","generate."]},{"id":"brief","section":"2:19 to 2:33","startMs":139000,"endMs":153000,"speakMs":7200,"paceSource":"estimate","leadCount":2,"lead":"The brief.","body":"It's a summary the AI wrote from the photo. If it's wrong, I can change it.","words":["The","brief.","It's","a","summary","the","AI","wrote","from","the","photo.","If","it's","wrong,","I","can","change","it."]},{"id":"options","section":"2:33 to 2:50","startMs":153000,"endMs":170000,"speakMs":12800,"paceSource":"estimate","leadCount":1,"lead":"Options.","body":"Here are three options: Quick refresh, Balanced, and Full budget. Each one stays within the budget. I untick one item, and the total and what is left of the budget update.","words":["Options.","Here","are","three","options:","Quick","refresh,","Balanced,","and","Full","budget.","Each","one","stays","within","the","budget.","I","untick","one","item,","and","the","total","and","what","is","left","of","the","budget","update."]},{"id":"result","section":"2:50 to 3:08","startMs":170000,"endMs":188000,"speakMs":12800,"paceSource":"estimate","leadCount":2,"lead":"Your redesign.","body":"Drag the slider across the room. The change list and the total sit under the picture. Costs are estimates, and the image is an impression, not a drawing to scale.","words":["Your","redesign.","Drag","the","slider","across","the","room.","The","change","list","and","the","total","sit","under","the","picture.","Costs","are","estimates,","and","the","image","is","an","impression,","not","a","drawing","to","scale."]},{"id":"mobile","section":"3:08 to 3:20","startMs":188000,"endMs":200000,"speakMs":8800,"paceSource":"estimate","leadCount":2,"lead":"Mobile view.","body":"The same result works on a phone. The screen stacks to one column, and the slider works with a thumb.","words":["Mobile","view.","The","same","result","works","on","a","phone.","The","screen","stacks","to","one","column,","and","the","slider","works","with","a","thumb."]},{"id":"ai","section":"3:20 to 3:40","startMs":200000,"endMs":220000,"speakMs":18000,"paceSource":"estimate","leadCount":3,"lead":"The AI steps.","body":"Three run through n8n: the room brief, the three options, and the image. The AI reads the photo and draws the room. Code adds up the costs, enforces the budget, keeps the must-stay items, and rejects photos that are not indoor rooms.","words":["The","AI","steps.","Three","run","through","n8n:","the","room","brief,","the","three","options,","and","the","image.","The","AI","reads","the","photo","and","draws","the","room.","Code","adds","up","the","costs,","enforces","the","budget,","keeps","the","must-stay","items,","and","rejects","photos","that","are","not","indoor","rooms."]},{"id":"showroom","section":"3:40 to 4:00","startMs":220000,"endMs":240000,"speakMs":10400,"paceSource":"estimate","leadCount":2,"lead":"Show Room.","body":"It is a gallery of checked examples. Each one shows the request, the result, and what the AI got wrong, with the model used.","words":["Show","Room.","It","is","a","gallery","of","checked","examples.","Each","one","shows","the","request,","the","result,","and","what","the","AI","got","wrong,","with","the","model","used."]},{"id":"status","section":"4:00 to 4:20","startMs":240000,"endMs":260000,"speakMs":16800,"paceSource":"estimate","leadCount":3,"lead":"What is next.","body":"The full flow runs on the computer. The image step has been tested on three real rooms. Next, on screen: projects and a personal space, a LiDAR phone app, a shareable plan link, an assistant chat, and home planning.","words":["What","is","next.","The","full","flow","runs","on","the","computer.","The","image","step","has","been","tested","on","three","real","rooms.","Next,","on","screen:","projects","and","a","personal","space,","a","LiDAR","phone","app,","a","shareable","plan","link,","an","assistant","chat,","and","home","planning."]},{"id":"close","section":"4:20 to 4:30","startMs":260000,"endMs":270000,"speakMs":3200,"paceSource":"estimate","leadCount":2,"lead":"To finish.","body":"RoomCove: your room, reimagined. Live it!","words":["To","finish.","RoomCove:","your","room,","reimagined.","Live","it!"]}]</script>
+<script>
+  const beats = JSON.parse(document.getElementById("beats").textContent);
+  const script = document.getElementById("script");
+  const clock = document.getElementById("clock");
+  const bar = document.querySelector("#bar span");
+  const toggle = document.getElementById("toggle");
+  const totalMs = Math.max(...beats.map((b) => b.endMs));
+
+  const blocks = beats.map((beat) => {
+    const el = document.createElement("section");
+    el.className = "beat";
+    const heading = document.createElement("h2");
+    heading.textContent = beat.section + "  ·  " + beat.id + (beat.paceSource === "estimate" ? "  ·  estimated timing" : "");
+    heading.addEventListener("click", () => seek(beat.startMs));
+    const paragraph = document.createElement("p");
+    const spans = beat.words.map((word, index) => {
+      const span = document.createElement("span");
+      span.className = index < beat.leadCount ? "w lead" : "w";
+      span.textContent = word + (index < beat.words.length - 1 ? " " : "");
+      paragraph.appendChild(span);
+      return span;
+    });
+    el.append(heading, paragraph);
+    script.appendChild(el);
+    return { el, spans, beat };
+  });
+
+  let startedAt = null; // performance.now() when the clock last started
+  let offset = 0;       // milliseconds already played before the last start
+  let frame = null;
+  let activeId = null;
+
+  const now = () => (startedAt === null ? offset : offset + (performance.now() - startedAt));
+
+  const format = (ms) => {
+    const total = Math.max(0, ms) / 1000;
+    const minutes = Math.floor(total / 60);
+    const seconds = (total % 60).toFixed(1).padStart(4, "0");
+    return minutes + ":" + seconds;
+  };
+
+  const render = () => {
+    const t = now();
+    clock.textContent = format(t);
+    bar.style.width = Math.min(100, (t / totalMs) * 100) + "%";
+
+    let current = null;
+    for (const block of blocks) {
+      const { beat } = block;
+      if (t >= beat.startMs && t < beat.endMs) current = block;
+    }
+
+    blocks.forEach((block, index) => {
+      const { beat, el, spans } = block;
+      const before = t >= beat.endMs;
+      const isActive = block === current;
+      el.classList.toggle("active", isActive);
+      el.classList.toggle("done", before);
+
+      if (before) {
+        spans.forEach((s) => { s.classList.add("said"); s.classList.remove("now"); });
+      } else if (!isActive) {
+        spans.forEach((s) => { s.classList.remove("said", "now"); });
+      } else {
+        // Light the words in step with the clip: word k of n is lit from k/n of the clip's length.
+        const perWord = beat.speakMs / spans.length;
+        const local = t - beat.startMs;
+        const lit = Math.min(spans.length - 1, Math.floor(local / perWord));
+        spans.forEach((s, k) => {
+          s.classList.toggle("said", k < lit);
+          s.classList.toggle("now", k === lit);
+        });
+      }
+
+      if (isActive && activeId !== beat.id) {
+        activeId = beat.id;
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (startedAt !== null) speakBeat(beat);
+      }
+    });
+
+    if (current === null) activeId = null;
+    if (startedAt !== null) frame = requestAnimationFrame(render);
+  };
+
+  // Browser speech for timing checks. The lead is read a little slower and higher, then the body.
+  const synth = window.speechSynthesis;
+  let speakOn = true;
+  const utterFor = (text, lead) => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = lead ? 0.95 : 1;
+    u.pitch = lead ? 1.1 : 1;
+    return u;
+  };
+  const speakBeat = (beat) => {
+    if (!synth || !speakOn) return;
+    synth.cancel();
+    if (beat.lead) synth.speak(utterFor(beat.lead, true));
+    if (beat.body) synth.speak(utterFor(beat.body, false));
+  };
+
+  const start = () => {
+    startedAt = performance.now();
+    toggle.textContent = "Pause";
+    if (synth && synth.paused) synth.resume();
+    else if (activeId) {
+      const current = beats.find((b) => b.id === activeId);
+      if (current) speakBeat(current);
+    }
+    frame = requestAnimationFrame(render);
+  };
+  const pause = () => {
+    offset = now();
+    startedAt = null;
+    toggle.textContent = "Start";
+    if (synth) synth.pause();
+    cancelAnimationFrame(frame);
+    render();
+  };
+  const seek = (ms) => {
+    offset = ms;
+    if (startedAt !== null) startedAt = performance.now();
+    activeId = null;
+    if (synth) synth.cancel();
+    render();
+  };
+
+  // Reads each beat alone and reports how long the browser voice takes, against its section length.
+  const measure = async () => {
+    if (!synth) return;
+    pause();
+    seek(0);
+    synth.cancel();
+    synth.resume();
+    const rows = [];
+    for (const beat of beats) {
+      const began = performance.now();
+      await new Promise((resolve) => {
+        const parts = [[beat.lead, true], [beat.body, false]].filter(([text]) => text);
+        let left = parts.length;
+        const done = () => { if (--left === 0) resolve(); };
+        for (const [text, lead] of parts) {
+          const u = utterFor(text, lead);
+          u.onend = done;
+          u.onerror = done;
+          synth.speak(u);
+        }
+      });
+      const spoken = (performance.now() - began) / 1000;
+      const slot = (beat.endMs - beat.startMs) / 1000;
+      rows.push(beat.id.padEnd(9) + " spoken " + spoken.toFixed(1).padStart(5) + "s  slot " + slot.toFixed(1).padStart(5) + "s  " + (spoken > slot ? "OVER by " + (spoken - slot).toFixed(1) + "s" : "fits"));
+    }
+    document.getElementById("reportText").textContent = rows.join("\n");
+    document.getElementById("report").hidden = false;
+  };
+  document.getElementById("speakToggle").addEventListener("click", (event) => {
+    speakOn = !speakOn;
+    event.target.textContent = "Speak: " + (speakOn ? "on" : "off");
+    if (!speakOn && synth) synth.cancel();
+  });
+  document.getElementById("measure").addEventListener("click", measure);
+  const reset = () => {
+    pause();
+    offset = 0;
+    activeId = null;
+    render();
+  };
+
+  toggle.addEventListener("click", () => (startedAt === null ? start() : pause()));
+  document.getElementById("reset").addEventListener("click", reset);
+  document.addEventListener("keydown", (event) => {
+    if (event.code === "Space" && event.target === document.body) {
+      event.preventDefault();
+      startedAt === null ? start() : pause();
+    }
+  });
+  render();
+</script>
+</body>
+</html>
