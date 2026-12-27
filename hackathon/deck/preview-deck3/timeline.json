@@ -1,0 +1,42 @@
+{
+  "recordingStart": "2026-12-27T00:28:41.788Z",
+  "videoOffsetMs": 2,
+  "beats": [
+    {
+      "id": "problem",
+      "section": "0:00 to 0:25",
+      "sectionStartMs": 0,
+      "sectionEndMs": 25000,
+      "startMs": 0,
+      "endMs": 25010,
+      "screen": "Landing page at /intro, you on camera"
+    },
+    {
+      "id": "promise",
+      "section": "0:25 to 0:35",
+      "sectionStartMs": 25000,
+      "sectionEndMs": 35000,
+      "startMs": 25011,
+      "endMs": 35008,
+      "screen": "Landing page, top of the page"
+    },
+    {
+      "id": "who",
+      "section": "0:35 to 0:50",
+      "sectionStartMs": 35000,
+      "sectionEndMs": 50000,
+      "startMs": 35008,
+      "endMs": 50014,
+      "screen": "Landing page scrolled to Who it is for"
+    },
+    {
+      "id": "does",
+      "section": "0:50 to 1:02",
+      "sectionStartMs": 50000,
+      "sectionEndMs": 62000,
+      "startMs": 50016,
+      "endMs": 62006,
+      "screen": "Landing page scrolled to What it does"
+    }
+  ]
+}

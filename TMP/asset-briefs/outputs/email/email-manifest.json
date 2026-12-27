@@ -1,0 +1,19 @@
+{
+  "brief": "asset-briefs\\briefs\\email-branding.md",
+  "generation": "Built-in image_gen for original illustrations; deterministic layout/type composition for brand elements.",
+  "pillow_version": "11.3.0",
+  "generated_source_sha256": {
+    "hero-desktop.png": "4337bb27c58b74244642f589999fc76d387cbb5c271831e6846859e3ae3b4378",
+    "hero-mobile.png": "176b72fd1a54d92d94d6239176f65e31374059cdece3cb794fd65ce6e2fd168f",
+    "results-empty.png": "67ba355284b0b627e581760242f1c0f08f544f6fbbf298f522fa41bafce9e6cc",
+    "results-saved.png": "036c5e20ef1fdee12d4d6868f2249e018ca7a0dc618c749fd1d3e863e4f317cd",
+    "room-base.png": "65270e1533196a4a712023ea6df95259aa61504f46114e66e62baf308a3b7b96",
+    "spark.png": "689bb1903d64282ea762ffb677b07ad86353bcceb5a57624a937ee8d457ef9fc"
+  },
+  "outputs": {
+    "roomcove-email-image-blocked.html": "b4ec0d7019deac7a36373c964ede0357201bcfc1cf1f086e5de90d06e0a12b4c",
+    "roomcove-email-logo-2x.png": "82697374c0ed33e35cd4d91c28b85e6aa3967e1b2b72aa412f24d2d4d998ceb1",
+    "roomcove-email-sample.html": "fb719ebed92150b74a7441fbc7c748b2d34dc1a701f935a28a2a56bb420fbca5",
+    "roomcove-email-template.html": "dc7071eea31ad4a41212cded0fd63115c38a94623c48e35fbe18170e3edec6ea"
+  }
+}

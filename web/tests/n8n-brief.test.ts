@@ -51,6 +51,14 @@ test("the reader sends the photo and only the answers the workflow uses, then re
   assert.equal("budgetUsd" in body.answers, false);
 });
 
+test("a photo that is not an indoor room is refused with its own reason, and a reply without the answer is still checked", async () => {
+  const tree = { ...brief, is_room: false };
+  await assert.rejects(createN8nBriefReader(settings, fakeNetwork([{ brief: tree }]).network).read(photo, answers), (error: Error) => error instanceof AiError && error.reason === "not_room");
+  // An older workflow reply has no is_room, so it goes through the normal checks, which pass here.
+  const result = await createN8nBriefReader(settings, fakeNetwork([{ brief }]).network).read(photo, answers);
+  assert.equal(result.room.type, "living room");
+});
+
 test("a reply without a brief, or with one the app can't use, is refused", async () => {
   await assert.rejects(createN8nBriefReader(settings, fakeNetwork([{}]).network).read(photo, answers), AiError);
   await assert.rejects(createN8nBriefReader(settings, fakeNetwork([{ brief: { type: "castle" } }]).network).read(photo, answers), AiError);

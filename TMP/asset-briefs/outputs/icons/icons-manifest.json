@@ -1,0 +1,47 @@
+{
+  "source": "assets\\marks\\roomcove-logomark.png",
+  "source_sha256": "8c3d7c8d0a4475083e86d8c8c2686e555b1f1dca6bc491d2fbff9acc6ec736d7",
+  "pillow_version": "11.3.0",
+  "resize": "LANCZOS",
+  "mark_max_dimension_ratio": 0.75,
+  "small_size_adjustments": "16 px only: strengthen existing spark center with one #FFE3B8 pixel; larger sizes are direct source derivatives.",
+  "formats": {
+    "ICO": [
+      16,
+      32,
+      48
+    ],
+    "transparent_png": [
+      16,
+      32,
+      48,
+      64,
+      128,
+      192,
+      512,
+      1024
+    ],
+    "opaque_png": [
+      180,
+      192,
+      512,
+      1024
+    ]
+  },
+  "outputs": {
+    "apple-touch-icon.png": "9baf06264fb4d20a549744664bd558298aef42227f8546bed7230e8754f609d4",
+    "favicon.ico": "c94b13a51ce077f7350c309a85906c43bdd3682970909a1699cc5b95b8b0cd8b",
+    "icon-192.png": "257da76ec23ba81191e47c8dd05ada9330e085fb6d9c5b4cc0953c5e2dcb409b",
+    "icon-512.png": "4e921bc2a572056d4626826e258ca9e3629c7a3e088af345b9de7338283b8454",
+    "icons-preview.png": "9905ee2c201d17294b0093c0a9e264108dd55edbc6040f078f343b427518a43f",
+    "roomcove-icon-ink-1024.png": "254a53521dadce2eaecb15c186284b20a265f810b7cc2a1da9b834995abeefc3",
+    "roomcove-icon-transparent-1024.png": "714c37e58e0ab027f1742f7091a253103c8195c577a3b6fbaf43b79e8efd8bdd",
+    "roomcove-icon-transparent-128.png": "37801c51d836ebf78f9678ce04bb7c17b692fb36cbfc0fa7a5d888d37d1d5381",
+    "roomcove-icon-transparent-16.png": "db348e11aa8c74b06114447d3bea4e92cadd542bf9ae65a7c7812c582e50075d",
+    "roomcove-icon-transparent-192.png": "a048b887aaf70d631a8d0fd01c057f0f976e233e868f05945a6fefbf62d81da1",
+    "roomcove-icon-transparent-32.png": "4c352fd26e24ce150630c475849abf1a609c09e919a577c4488b182bf9560cb5",
+    "roomcove-icon-transparent-48.png": "ca0dcb278a7ba58eb54f94bbc1403278a5fb0266febf48f8690b9a6e2da616b8",
+    "roomcove-icon-transparent-512.png": "818a987777526db1f85e77b643951a299706374204c64ea98cab90cbe39d666d",
+    "roomcove-icon-transparent-64.png": "9d7ebdcf3899422818c8a448736aa17a242f6cc6ad96408a500b73fd9d505880"
+  }
+}

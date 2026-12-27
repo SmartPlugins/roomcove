@@ -1,0 +1,164 @@
+{
+  "duration_seconds": 13,
+  "fps": 30,
+  "frames": 390,
+  "canvas": [
+    2444,
+    735
+  ],
+  "audio": false,
+  "gif_fps": 25,
+  "gif_duration_ms": 13000,
+  "gif_stored_frames": 275,
+  "gif_max_stored_delay_ms": 400,
+  "gif_palette": "shared 255 colors; binary alpha at index 255",
+  "gif_emergence": "Spark grows at full binary coverage; WebM retains smooth opacity emergence.",
+  "time_map_playback_to_baseline": [
+    [
+      0,
+      0
+    ],
+    [
+      0.6,
+      0.8
+    ],
+    [
+      0.85,
+      1.5
+    ],
+    [
+      1.9,
+      2.5
+    ],
+    [
+      2.1,
+      3
+    ],
+    [
+      3.3,
+      4.2
+    ],
+    [
+      5.1,
+      6
+    ],
+    [
+      5.9,
+      7
+    ],
+    [
+      10.5,
+      10.5
+    ]
+  ],
+  "room_outline_width": [
+    2.4,
+    3.2
+  ],
+  "wordmark_outline_width": [
+    13,
+    18
+  ],
+  "color_reveal_starts_seconds": 5.9,
+  "glyph_count": 27,
+  "glyph_seed": 20261225,
+  "heart_glyph_sentence_index": 24,
+  "heart_ending_starts_seconds": 10.5,
+  "ending_matches_original_rgba": true,
+  "supersedes": "heart-loop-v1; preserved alongside this revision",
+  "source_sha256": {
+    "asset-briefs\\tools\\build_reveal_v2.py": "3050d45e971a45eaaf99ab9abe4ba65a897e89df32a9e3675cf4c64d705dc578",
+    "asset-briefs\\outputs\\animation\\layers\\registration.json": "dbf5bae4ecbe02cc645f1d14afac4515f2baf1bb4d45eb58cbecdacafeb3e336",
+    "asset-briefs\\outputs\\animation\\layers\\room-outlines.svg": "24c25b03f05c2c600cf25266acf101f63c3ca146fbee55b226d4bebd5e50f44c",
+    "asset-briefs\\outputs\\animation\\layers\\wordmark-outlines.svg": "41038f9205e23abfa4a0b9740bf17cdd1de0ace136bc312dc8c1d68e74aa6a85",
+    "asset-briefs\\outputs\\animation\\roomcove-brand-poster.png": "15f1d0d0881ca5d602109bdf10b43f2b7ed60df63fbb95aef8bae4745b47e369",
+    "asset-briefs\\outputs\\animation\\layers\\room-reference.png": "946f6fcaec97372518dc24e0eba09116d38a12e5f49259ecbe14d5a5391a37c0",
+    "asset-briefs\\outputs\\animation\\layers\\room-base-spark-free.png": "5ad5cb3085fa9128a17cdc2601cfae2586dd55ee0cd50d10a19773e216eca9ae",
+    "asset-briefs\\outputs\\animation\\layers\\wordmark-colored.png": "5fb0efca42b4416b77ab43f807e794afc1e86022d27b794fa26fd184d34c6d3f",
+    "asset-briefs\\outputs\\animation\\layers\\halo.png": "c87c4588bfc320bee222141191ba2b3e39a946d05f15b9b6a4da949e6c7b83ef",
+    "asset-briefs\\outputs\\animation\\heart-loop-v1\\heart.svg": "1f81e1ac529b82adc99042b96e4075418ed754a12662308da412405dea406091",
+    "asset-briefs\\outputs\\generated-sources\\spark.png": "689bb1903d64282ea762ffb677b07ad86353bcceb5a57624a937ee8d457ef9fc",
+    "asset-briefs\\outputs\\animation\\layers\\glyphs\\01-0059.png": "4b59172eafa7562394656be54df0764e27762535d71bcbf3332dc75eb30c812e",
+    "asset-briefs\\outputs\\animation\\layers\\glyphs\\02-006f.png": "1a935747814f3f2fc8ccadb7c7e5df3eacef27c5e28ae170494322f410bcec69",
+    "asset-briefs\\outputs\\animation\\layers\\glyphs\\03-0075.png": "5f13935409fc8f167a532f61e73417301a90aee06efbc062ea995423b48983fe",
+    "asset-briefs\\outputs\\animation\\layers\\glyphs\\04-0072.png": "dff2e43fef011f776d33d31b43b39139643c22a0c09e5dff14433a2579d4354d",
+    "asset-briefs\\outputs\\animation\\layers\\glyphs\\05-0072.png": "f0b33892ba5fd189e4223b18d577095a1d5af32b5b56f3f0de9da106057c675e",
+    "asset-briefs\\outputs\\animation\\layers\\glyphs\\06-006f.png": "c689118b6c7deeacb8d0d3f6845f3260ddaf011bf329b7550a7ae33a98311c99",
+    "asset-briefs\\outputs\\animation\\layers\\glyphs\\07-006f.png": "438964239ce4ecf5f4244ce1d548b5265db397777942cae780d87a6305811c4c",
+    "asset-briefs\\outputs\\animation\\layers\\glyphs\\08-006d.png": "f4bfd994590fe70dda93777944a56c87bc23b1c3cbb39d66edfadf9a3d179fe0",
+    "asset-briefs\\outputs\\animation\\layers\\glyphs\\09-002c.png": "1b70e7d0051de95b149f38b2e3cf083d64129dcb8af781e03d2b112a3db91b5a",
+    "asset-briefs\\outputs\\animation\\layers\\glyphs\\10-0072.png": "00d2407a648ac5bf2fd20d7d5f29c1082307149c805c0430142196d7854c2333",
+    "asset-briefs\\outputs\\animation\\layers\\glyphs\\11-0065.png": "43a99d05485b8e7a7aaeb05526f5dabd03b04ab790f912b188f1d304d2f48dbd",
+    "asset-briefs\\outputs\\animation\\layers\\glyphs\\12-0069.png": "72d7eed89b52e28670ef30f2e97598c0d7a6b6a9b16dc25876214a253c8ea7ad",
+    "asset-briefs\\outputs\\animation\\layers\\glyphs\\13-006d.png": "472023320f5fb7ff417bdecae7f7ca1e46bf2a370708aa2fb6e4f280eea19fc8",
+    "asset-briefs\\outputs\\animation\\layers\\glyphs\\14-0061.png": "9bdc0e412958bd2e8787fb1ec31bd2d01927e7ed9967c082654e16d76b56414a",
+    "asset-briefs\\outputs\\animation\\layers\\glyphs\\15-0067.png": "0300d118296fc4b6aaa92efc0976dff05049a93aba7c68c6887ef7ae78bc75fd",
+    "asset-briefs\\outputs\\animation\\layers\\glyphs\\16-0069.png": "306d5f76b00396f62d58f96b4aef4a3001fa703263db5f64c252555abfec21e9",
+    "asset-briefs\\outputs\\animation\\layers\\glyphs\\17-006e.png": "1a0d95cc1641cbda891f949a0bb2680e4139cfb91192798569d6c45a317982e1",
+    "asset-briefs\\outputs\\animation\\layers\\glyphs\\18-0065.png": "9375c6d95c7cc8c1846fa7777931a1e45ee8f0139195d88e346493d198f2f6fb",
+    "asset-briefs\\outputs\\animation\\layers\\glyphs\\19-0064.png": "bdc682daecf22c91f77559f3c625e7ea6fafaf53f31bb1415f30151e7367aa3b",
+    "asset-briefs\\outputs\\animation\\layers\\glyphs\\20-002e.png": "ad98096d502018eb57936d540ee1225df2a5b1155fbd90564d355a301f001c7d",
+    "asset-briefs\\outputs\\animation\\layers\\glyphs\\21-004c.png": "5b3778f54585ad5871d919122c3ee7dd1ad605d278d226c607f17beb296e3561",
+    "asset-briefs\\outputs\\animation\\layers\\glyphs\\22-0069.png": "6ac5981d20bc958a645822df6032a4674334bf0e74712fe34098994eb98cd49d",
+    "asset-briefs\\outputs\\animation\\layers\\glyphs\\23-0076.png": "d87b8385d23db2c1ec9b9d1f19de451f146dbb66a8ffd9e0cb6ce734ce242b94",
+    "asset-briefs\\outputs\\animation\\layers\\glyphs\\24-0065.png": "43a99d05485b8e7a7aaeb05526f5dabd03b04ab790f912b188f1d304d2f48dbd",
+    "asset-briefs\\outputs\\animation\\layers\\glyphs\\25-0069.png": "63bd1457ba993b6ff71719f18f52c4676f50c47ab8edfdf59907b74f39dcea67",
+    "asset-briefs\\outputs\\animation\\layers\\glyphs\\26-0074.png": "5e78203ecf6f69c10822464d8a06368d59c9d534e1faac52ae74841cc73d21e5",
+    "asset-briefs\\outputs\\animation\\layers\\glyphs\\27-0021.png": "4eeeead918b19ece30669fe4bf130a76e78d04dd7e0817debe35ad011bfe02ed"
+  },
+  "runtime": {
+    "python": "3.14.7",
+    "pillow": "13.0.0",
+    "numpy": "2.5.1",
+    "resvg_py": "0.6.0",
+    "ffmpeg": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "encoder_command": [
+    "ffmpeg",
+    "-y",
+    "-v",
+    "error",
+    "-f",
+    "rawvideo",
+    "-pixel_format",
+    "rgba",
+    "-video_size",
+    "2444x735",
+    "-framerate",
+    "30",
+    "-i",
+    "pipe:0",
+    "-an",
+    "-c:v",
+    "libvpx-vp9",
+    "-pix_fmt",
+    "yuva420p",
+    "-crf",
+    "24",
+    "-b:v",
+    "0",
+    "-deadline",
+    "good",
+    "-cpu-used",
+    "4",
+    "-row-mt",
+    "1",
+    "-threads",
+    "4",
+    "D:\\Code\\SmartPlugins\\repos\\ai-orchestrator\\asset-briefs\\outputs\\animation\\heart-loop-v2\\roomcove-brand-reveal-heart-loop.webm"
+  ],
+  "outputs": {
+    "roomcove-brand-reveal-heart-loop.webm": {
+      "bytes": 4064961,
+      "sha256": "b04b12b20f638808ce832e72b3015a8bea8d39d7d1e037f7b25c24edeeba39ba"
+    },
+    "roomcove-brand-reveal-heart-loop.gif": {
+      "bytes": 4994529,
+      "sha256": "e195d31ec5fb3731f22069ba6b65345f8f9bed50f45542a319434b7b006dbd52"
+    },
+    "poster.png": {
+      "bytes": 453745,
+      "sha256": "1323e04e9a52d43aab17a9e5fd7190103c6b0b7f1fdbad13c70b8b3ddc80707d"
+    }
+  }
+}

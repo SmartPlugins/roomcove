@@ -1,14 +1,5 @@
 // The settings to change when testing or launching.
 
-import type { BflModel } from "./ai/bfl.ts";
-import type { OneMinEditorModel } from "./ai/one-min.ts";
-
-/**
- * The model that makes the redesigned image. Nano Banana 3 did best in docs/tech/image-model-test.md.
- * To use another, change `model` to "black-forest-labs/flux-2-pro" or "black-forest-labs/flux-kontext-pro".
- * "bfl" is FLUX direct, which needs credits at Black Forest Labs.
- */
-export const IMAGE_MODEL: { provider: "bfl"; model: BflModel } | { provider: "1min"; model: OneMinEditorModel } = { provider: "1min", model: "gemini-nano-banana-3" };
 
 export type PaidStep = "image" | "text";
 export type Limit = { perVisitor: number; wholeApp: number };

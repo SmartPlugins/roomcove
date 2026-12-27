@@ -48,6 +48,7 @@ Use the current source artwork for exact reproduction. A future fully vector rec
 - `brand/tokens.css`: colours, gradients, glows, radii and type for the website and any app UI.
 - `brand/email-template.html`: starting email template using the same colours. Use a PNG of the current horizontal lockup in emails, as specified by `asset-briefs/briefs/email-branding.md`.
 - `brand/slides-theme.md`: colours, type, layouts and rules for presentations.
+- `brand/docs-theme.md`: colours, type, components and layouts for Google Docs.
 
 ## Core colours
 | Name | Hex | Use |

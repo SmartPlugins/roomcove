@@ -1,0 +1,31 @@
+{
+  "text": "RoomCove",
+  "font": "Eagle Lake Regular 400",
+  "font_sha256": "53a4e929c9ea3584f2432157fd549c7604e6be7e6c4b39873f34fae7f6823928",
+  "font_size_px": 300,
+  "padding_px": 48,
+  "dimensions": [
+    1914,
+    325
+  ],
+  "palette": {
+    "Room": [
+      "#E0825F",
+      "#C0604A"
+    ],
+    "Cove": [
+      "#4C8A94",
+      "#2E5560"
+    ]
+  },
+  "svg": "outlined glyphs; no font installation required",
+  "png": "transparent RGBA",
+  "pillow_version": "11.3.0",
+  "fonttools_version": "4.69.1",
+  "center_gradient": {
+    "color": "#F2A65A",
+    "peak_opacity": 0.44,
+    "center": "Room/Cove junction",
+    "extent": "elliptical, clipped to glyphs"
+  }
+}

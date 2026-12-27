@@ -1,0 +1,53 @@
+{
+  "source": "asset-briefs/tools/build_heart_loop.py",
+  "source_frames": [
+    315,
+    386
+  ],
+  "frames": 72,
+  "fps": 30,
+  "seconds": 2.4,
+  "canvas": [
+    2444,
+    735
+  ],
+  "audio": false,
+  "glyph_sentence_index": 24,
+  "cycles": 2,
+  "ending_matches_poster_rgba": true,
+  "sha256": "71ce0ab658a56574af92809712add001642d6cf653bbc43484367a1b90b69a05",
+  "encoder_command": [
+    "ffmpeg",
+    "-y",
+    "-v",
+    "error",
+    "-f",
+    "rawvideo",
+    "-pixel_format",
+    "rgba",
+    "-video_size",
+    "2444x735",
+    "-framerate",
+    "30",
+    "-i",
+    "pipe:0",
+    "-an",
+    "-c:v",
+    "libvpx-vp9",
+    "-pix_fmt",
+    "yuva420p",
+    "-crf",
+    "24",
+    "-b:v",
+    "0",
+    "-deadline",
+    "good",
+    "-cpu-used",
+    "4",
+    "-row-mt",
+    "1",
+    "-threads",
+    "4",
+    "D:\\Code\\SmartPlugins\\repos\\ai-orchestrator\\asset-briefs\\outputs\\animation\\header-heart-v1\\roomcove-header-heart.webm"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "served_webm_hash_matches_v2": true,
+  "hero": {
+    "visible_after_alpha_check": true,
+    "default_loop": true,
+    "pause_works": true
+  },
+  "about": {
+    "visible_after_alpha_check": true,
+    "default_loop": true,
+    "pause_works": true
+  },
+  "gif_browser_spill_samples": {
+    "samples": 15,
+    "unique_displayed_frames": 15,
+    "minimum_interval_ms": 50
+  },
+  "page_errors": []
+}

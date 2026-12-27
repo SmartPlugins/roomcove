@@ -1,0 +1,15 @@
+{
+  "recordingStart": "2026-12-27T00:28:10.014Z",
+  "videoOffsetMs": 9,
+  "beats": [
+    {
+      "id": "problem",
+      "section": "0:00 to 0:25",
+      "sectionStartMs": 0,
+      "sectionEndMs": 25000,
+      "startMs": 0,
+      "endMs": 25014,
+      "screen": "Landing page at /intro, you on camera"
+    }
+  ]
+}

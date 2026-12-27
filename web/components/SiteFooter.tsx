@@ -7,6 +7,7 @@ export function SiteFooter() {
       <div className="in">
         <Wordmark tagline />
         <div className="footer-links">
+          <Link href="/">Home</Link>
           <Link href="/about">About RoomCove</Link>
           <Link href="/start">Room Studio</Link>
         </div>

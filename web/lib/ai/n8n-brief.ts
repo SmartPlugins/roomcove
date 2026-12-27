@@ -34,6 +34,8 @@ export function createN8nBriefReader(settings: N8nBriefSettings, network: Networ
 
       const brief = dig(reply, "brief");
       if (brief === undefined || brief === null) throw new AiError(`${PROVIDER} sent no brief.`);
+      // Only an explicit "no" stops the step. A reply without the field is checked as before.
+      if (dig(brief, "is_room") === false) throw new AiError("The photo doesn't show an indoor room.", "not_room");
       const checked = parseBrief(JSON.stringify(brief), answers);
       if (!checked.ok) throw new AiError(`${PROVIDER} sent a brief we can't use.`);
       return checked.value;

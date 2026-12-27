@@ -1,0 +1,8 @@
+FFmpeg version 9.1-full_build-www.gyan.dev
+Built with gcc 16.2.0 (Rev6, Built by MSYS2 project)
+libavcodec 63.24.100; libavformat 63.16.100; libavfilter 12.8.100
+
+WebM: libvpx-vp9, yuva420p, CRF 24, bitrate 0, deadline good, cpu-used 3, row-mt 1, threads 4, 30 fps.
+Editing master: prores_ks profile 4 (4444), yuva444p10le, alpha_bits 16, threads 4, 30 fps.
+Sand MP4 preview: libx264, preset fast, CRF 20, yuv420p, threads 4, 30 fps. Canvas padded to 2444x736 for even chroma dimensions.
+No audio tracks were added.

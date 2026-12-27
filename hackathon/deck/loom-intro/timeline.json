@@ -1,0 +1,60 @@
+{
+  "recordingStart": "2026-12-27T02:17:26.003Z",
+  "videoOffsetMs": 13424,
+  "beats": [
+    {
+      "id": "problem",
+      "section": "0:00 to 0:25",
+      "sectionStartMs": 0,
+      "sectionEndMs": 25000,
+      "startMs": 1,
+      "endMs": 25012,
+      "screen": "Landing page at /intro, you on camera"
+    },
+    {
+      "id": "promise",
+      "section": "0:25 to 0:35",
+      "sectionStartMs": 25000,
+      "sectionEndMs": 35000,
+      "startMs": 25013,
+      "endMs": 35011,
+      "screen": "Landing page, the promise card"
+    },
+    {
+      "id": "who",
+      "section": "0:35 to 0:50",
+      "sectionStartMs": 35000,
+      "sectionEndMs": 50000,
+      "startMs": 35012,
+      "endMs": 50011,
+      "screen": "Landing page scrolled to Who it is for"
+    },
+    {
+      "id": "does",
+      "section": "0:50 to 1:02",
+      "sectionStartMs": 50000,
+      "sectionEndMs": 62000,
+      "startMs": 50012,
+      "endMs": 62011,
+      "screen": "Landing page scrolled to What it does"
+    },
+    {
+      "id": "features",
+      "section": "1:02 to 1:12",
+      "sectionStartMs": 62000,
+      "sectionEndMs": 72000,
+      "startMs": 62016,
+      "endMs": 72014,
+      "screen": "Landing page scrolled to the two small features"
+    },
+    {
+      "id": "checks",
+      "section": "1:12 to 1:22",
+      "sectionStartMs": 72000,
+      "sectionEndMs": 82000,
+      "startMs": 72015,
+      "endMs": 82003,
+      "screen": "Landing page scrolled to What the app checks"
+    }
+  ]
+}
